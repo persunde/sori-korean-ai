@@ -1,8 +1,12 @@
 import { View, Text } from "react-native";
-import type { Message } from "@ai-sdk/react";
+import type { UIMessage, TextUIPart } from "ai";
 
-export function MessageBubble({ message }: { message: Message }) {
+export function MessageBubble({ message }: { message: UIMessage }) {
   const isUser = message.role === "user";
+  const text = message.parts
+    .filter((p): p is TextUIPart => p.type === "text")
+    .map((p) => p.text)
+    .join("");
 
   return (
     <View
@@ -21,7 +25,7 @@ export function MessageBubble({ message }: { message: Message }) {
           }`}
           selectable
         >
-          {message.content}
+          {text}
         </Text>
       </View>
     </View>

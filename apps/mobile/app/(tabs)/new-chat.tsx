@@ -10,11 +10,7 @@ import {
 } from "react-native";
 import { router } from "expo-router";
 import type { ChatMode, Level } from "@language-app/shared";
-import {
-  ChatModeLabels,
-  ChatModeDescriptions,
-  LevelDescriptions,
-} from "@language-app/shared";
+import { ChatModeLabels } from "@language-app/shared";
 import { apiClient } from "@/lib/api-client";
 import { ModePicker } from "@/components/ui/ModePicker";
 import { LevelPicker } from "@/components/ui/LevelPicker";

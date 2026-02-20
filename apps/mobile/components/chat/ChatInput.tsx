@@ -1,4 +1,5 @@
 import { View, TextInput, Pressable, Text } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { ChatMode } from "@language-app/shared";
 
 const PLACEHOLDERS: Record<ChatMode, string> = {
@@ -25,8 +26,12 @@ export function ChatInput({
   mode,
   placeholder,
 }: Props) {
+  const insets = useSafeAreaInsets();
   return (
-    <View className="flex-row items-end px-4 py-3 bg-white border-t border-gray-100 gap-x-3">
+    <View
+      className="flex-row items-end px-4 pt-3 bg-white border-t border-gray-100 gap-x-3"
+      style={{ paddingBottom: Math.max(insets.bottom, 12) }}
+    >
       <TextInput
         className="flex-1 border border-gray-200 rounded-2xl px-4 py-3 bg-gray-50 text-gray-900 text-base max-h-32"
         placeholder={placeholder ?? PLACEHOLDERS[mode]}

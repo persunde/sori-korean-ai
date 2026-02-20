@@ -1,4 +1,4 @@
-import { supabase } from "./supabase";
+import { useAuthStore } from "@/store/authStore";
 import {
   ChatListResponseSchema,
   ChatResponseSchema,
@@ -16,9 +16,8 @@ if (!BACKEND_URL) {
   throw new Error("Missing EXPO_PUBLIC_BACKEND_URL");
 }
 
-async function getAccessToken(): Promise<string> {
-  const { data } = await supabase.auth.getSession();
-  const token = data.session?.access_token;
+export function getAccessToken(): string {
+  const token = useAuthStore.getState().token;
   if (!token) throw new Error("Not authenticated");
   return token;
 }
@@ -28,7 +27,7 @@ async function apiFetch<T>(
   options: RequestInit,
   schema: { parse: (data: unknown) => T }
 ): Promise<T> {
-  const token = await getAccessToken();
+  const token = getAccessToken();
   const res = await fetch(`${BACKEND_URL}${path}`, {
     ...options,
     headers: {
@@ -87,20 +86,3 @@ export const apiClient = {
   },
 };
 
-/**
- * Returns a fetch-compatible function with the Supabase Bearer token pre-injected.
- * Used by useChat / useObject so streaming requests are authenticated.
- * Must be called once and the result memoized — creating it repeatedly will cause
- * useChat to reinitialize on every render.
- */
-export async function createAuthenticatedFetch(): Promise<typeof fetch> {
-  const token = await getAccessToken();
-  return (url: RequestInfo | URL, init?: RequestInit) =>
-    fetch(url, {
-      ...init,
-      headers: {
-        ...(init?.headers ?? {}),
-        Authorization: `Bearer ${token}`,
-      },
-    });
-}

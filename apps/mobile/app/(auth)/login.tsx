@@ -10,12 +10,11 @@ import {
   Alert,
 } from "react-native";
 import { router, Link } from "expo-router";
-import { GoogleSignin } from "@react-native-google-signin/google-signin";
+import * as WebBrowser from "expo-web-browser";
+import { makeRedirectUri } from "expo-auth-session";
 import { supabase } from "@/lib/supabase";
 
-GoogleSignin.configure({
-  webClientId: process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID,
-});
+WebBrowser.maybeCompleteAuthSession();
 
 export default function LoginScreen() {
   const [email, setEmail] = useState("");
@@ -42,16 +41,31 @@ export default function LoginScreen() {
 
   async function signInWithGoogle() {
     try {
-      await GoogleSignin.hasPlayServices();
-      const userInfo = await GoogleSignin.signIn();
-      const idToken = userInfo.data?.idToken;
-      if (!idToken) throw new Error("No ID token received");
-
-      const { error } = await supabase.auth.signInWithIdToken({
+      const redirectTo = makeRedirectUri();
+      const { data, error } = await supabase.auth.signInWithOAuth({
         provider: "google",
-        token: idToken,
+        options: { redirectTo, skipBrowserRedirect: true },
       });
       if (error) throw error;
+      if (!data.url) throw new Error("No OAuth URL returned");
+
+      const result = await WebBrowser.openAuthSessionAsync(data.url, redirectTo);
+      if (result.type !== "success") return;
+
+      const params = new URLSearchParams(
+        result.url.includes("#")
+          ? result.url.split("#")[1]
+          : result.url.split("?")[1] ?? ""
+      );
+      const accessToken = params.get("access_token");
+      const refreshToken = params.get("refresh_token");
+      if (!accessToken || !refreshToken) throw new Error("No tokens in redirect URL");
+
+      const { error: sessionError } = await supabase.auth.setSession({
+        access_token: accessToken,
+        refresh_token: refreshToken,
+      });
+      if (sessionError) throw sessionError;
       router.replace("/(tabs)");
     } catch (error) {
       Alert.alert(
