@@ -134,29 +134,11 @@ function StandardChat({
     if (error) console.error("Chat error:", error);
   }, [error]);
 
-  // if (error) console.error("Chat error:", error);
-
-  // useEffect(() => {
-  //   if (status === "ready") {
-  //     flatListRef.current?.scrollToEnd({ animated: true });
-  //   }
-  // }, [status]);
-
   function handleSubmit() {
     if (!inputText.trim() || isLoading) return;
     sendMessage({ text: inputText });
     setInputText("");
   }
-
-
-  // const fullText = messages.map(msg => {
-  //   return msg.parts.map(p => {
-  //     return p.text
-  //   }).join('')
-  // })
-
-  // console.log('Status:', status)
-  // console.log("AI text:", fullText)
   
   return (
     <KeyboardAvoidingView
