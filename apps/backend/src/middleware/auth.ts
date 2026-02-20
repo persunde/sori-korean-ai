@@ -1,9 +1,19 @@
 import { createMiddleware } from "hono/factory";
-import { verify } from "jsonwebtoken";
+import { jwtVerify, createRemoteJWKSet } from "jose";
 import { db } from "../db";
 import { users } from "../db/schema";
 import { env } from "../env";
 import { eq } from "drizzle-orm";
+
+const urlMatch = env.SUPABASE_PROJECT_URL.match(/https:\/\/([^.]+)\.supabase\.co/);
+if (!urlMatch) {
+  throw new Error("Invalid SUPABASE_PROJECT_URL format. Expected: https://<project-ref>.supabase.co");
+}
+
+const PROJECT_REF = urlMatch[1];
+const JWKS = createRemoteJWKSet(
+  new URL(`https://${PROJECT_REF}.supabase.co/auth/v1/.well-known/jwks.json`)
+);
 
 export type AuthVariables = {
   userId: string;
@@ -13,9 +23,10 @@ export type AuthVariables = {
 
 interface SupabaseJwtPayload {
   sub: string;
-  email: string;
+  email?: string;
   aud: string;
   exp: number;
+  [key: string]: unknown;
 }
 
 export const authMiddleware = createMiddleware<{
@@ -30,8 +41,13 @@ export const authMiddleware = createMiddleware<{
   let payload: SupabaseJwtPayload;
 
   try {
-    payload = verify(token, env.SUPABASE_JWT_SECRET) as SupabaseJwtPayload;
-  } catch {
+    const { payload: decoded } = await jwtVerify(token, JWKS, {
+      issuer: `https://${PROJECT_REF}.supabase.co/auth/v1`,
+      audience: "authenticated",
+    });
+    payload = decoded as SupabaseJwtPayload;
+  } catch (err) {
+    console.error(err);
     return c.json({ error: "Invalid token" }, 401);
   }
 
@@ -48,7 +64,7 @@ export const authMiddleware = createMiddleware<{
       .insert(users)
       .values({
         supabaseId: payload.sub,
-        email: payload.email,
+        email: payload.email ?? "",
       })
       .returning();
     user = newUser;
@@ -56,7 +72,7 @@ export const authMiddleware = createMiddleware<{
 
   c.set("userId", user.id);
   c.set("supabaseId", payload.sub);
-  c.set("userEmail", payload.email);
+  c.set("userEmail", payload.email ?? "");
 
   await next();
 });
