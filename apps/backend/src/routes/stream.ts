@@ -1,9 +1,7 @@
-import { streamObject, streamText, convertToModelMessages, type UIMessage } from "ai";
+import { streamText, convertToModelMessages } from "ai";
 import { openai } from "@ai-sdk/openai";
 import { Hono } from "hono";
-import { zValidator } from "@hono/zod-validator";
 import { and, eq } from "drizzle-orm";
-import { ChatRequestSchema, FlashcardSetSchema } from "@language-app/shared";
 import { db } from "../db";
 import { chats, messages } from "../db/schema";
 import { buildSystemPrompt } from "../ai/prompts";
@@ -73,7 +71,6 @@ app.post(
           content: text,
         });
 
-        console.log(`ChatID: ${chatId}:`, text);
         await db
           .update(chats)
           .set({ updatedAt: new Date() })
