@@ -1,55 +1,40 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { fetch } from 'expo/fetch';
 import {
   View,
   Text,
   FlatList,
   KeyboardAvoidingView,
-  Platform,
   ActivityIndicator,
   Pressable,
 } from "react-native";
-import { useLocalSearchParams, router, Stack } from "expo-router";
-import { useChat } from "@ai-sdk/react";
-import { useObject } from "@ai-sdk/react";
+import { useLocalSearchParams, Stack } from "expo-router";
+import { experimental_useObject, useChat } from "@ai-sdk/react";
+import { DefaultChatTransport } from "ai";
 import type { ChatResponse, MessageResponse } from "@language-app/shared";
 import { ChatModeLabels, FlashcardSetSchema } from "@language-app/shared";
-import { apiClient, createAuthenticatedFetch } from "@/lib/api-client";
 import { MessageBubble } from "@/components/chat/MessageBubble";
 import { ChatInput } from "@/components/chat/ChatInput";
 import { FlashcardView } from "@/components/chat/FlashcardView";
 import { LevelPicker } from "@/components/ui/LevelPicker";
+import { useAuthStore } from "@/store/authStore";
+import { useChatStore } from "@/store/chatStore";
 
 const BACKEND_URL = process.env.EXPO_PUBLIC_BACKEND_URL!;
 
 export default function ChatScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const [chat, setChat] = useState<ChatResponse | null>(null);
-  const [history, setHistory] = useState<MessageResponse[]>([]);
-  const [authFetch, setAuthFetch] = useState<typeof fetch | null>(null);
-  const [showLevelPicker, setShowLevelPicker] = useState(false);
+  const { chat, history, load, updateLevel, reset } = useChatStore();
+  const { token: accessToken } = useAuthStore();
   const flatListRef = useRef<FlatList>(null);
 
   useEffect(() => {
     if (!id) return;
-    Promise.all([
-      apiClient.chats.get(id),
-      apiClient.messages.list(id),
-      createAuthenticatedFetch(),
-    ]).then(([chatData, messagesData, fetchFn]) => {
-      setChat(chatData);
-      setHistory(messagesData.messages);
-      setAuthFetch(() => fetchFn);
-    });
-  }, [id]);
+    load(id);
+    return reset;
+  }, [id, load, reset]);
 
-  async function handleLevelChange(level: number) {
-    if (!chat || !id) return;
-    const updated = await apiClient.chats.update(id, { level: level as 1 | 2 | 3 | 4 | 5 | 6 });
-    setChat(updated);
-    setShowLevelPicker(false);
-  }
-
-  if (!chat || !authFetch) {
+  if (!chat || !accessToken) {
     return (
       <View className="flex-1 items-center justify-center bg-white">
         <ActivityIndicator size="large" color="#0ea5e9" />
@@ -61,11 +46,7 @@ export default function ChatScreen() {
     return (
       <WordLearningChat
         chat={chat}
-        authFetch={authFetch}
-        onLevelPress={() => setShowLevelPicker(true)}
-        showLevelPicker={showLevelPicker}
-        onLevelChange={handleLevelChange}
-        onLevelPickerClose={() => setShowLevelPicker(false)}
+        onLevelChange={(level) => updateLevel(id!, level as 1 | 2 | 3 | 4 | 5 | 6)}
       />
     );
   }
@@ -74,12 +55,8 @@ export default function ChatScreen() {
     <StandardChat
       chat={chat}
       history={history}
-      authFetch={authFetch}
       flatListRef={flatListRef}
-      onLevelPress={() => setShowLevelPicker(true)}
-      showLevelPicker={showLevelPicker}
-      onLevelChange={handleLevelChange}
-      onLevelPickerClose={() => setShowLevelPicker(false)}
+      onLevelChange={(level) => updateLevel(id!, level as 1 | 2 | 3 | 4 | 5 | 6)}
     />
   );
 }
@@ -113,43 +90,81 @@ function ChatHeader({
 function StandardChat({
   chat,
   history,
-  authFetch,
   flatListRef,
-  onLevelPress,
-  showLevelPicker,
   onLevelChange,
-  onLevelPickerClose,
 }: {
   chat: ChatResponse;
   history: MessageResponse[];
-  authFetch: typeof fetch;
   flatListRef: React.RefObject<FlatList>;
-  onLevelPress: () => void;
-  showLevelPicker: boolean;
   onLevelChange: (level: number) => void;
-  onLevelPickerClose: () => void;
 }) {
-  const { messages, input, setInput, handleSubmit, isLoading } = useChat({
-    api: `${BACKEND_URL}/stream`,
-    body: { chatId: chat.id },
-    fetch: authFetch,
-    initialMessages: history.map((m) => ({
-      id: m.id,
-      role: m.role as "user" | "assistant",
-      content: m.content,
-    })),
-    onFinish: () => {
-      flatListRef.current?.scrollToEnd({ animated: true });
-    },
+  const [inputText, setInputText] = useState("");
+  const [showLevelPicker, setShowLevelPicker] = useState(false);
+  const { token: accessToken } = useAuthStore();
+
+  function handleLevelChange(level: number) {
+    onLevelChange(level);
+    setShowLevelPicker(false);
+  }
+
+  const initialMessages = useMemo(
+    () =>
+      history.map((m) => ({
+        id: m.id,
+        role: m.role as "user" | "assistant",
+        parts: [{ type: "text" as const, text: m.content }],
+      })),
+    [history]
+  );
+
+  const { messages, sendMessage, status, error } = useChat({
+    transport: new DefaultChatTransport({
+      api: `${BACKEND_URL}/stream`,
+      // @ts-expect-error expo/fetch interface is slightly different, but works
+      fetch: fetch,
+      body: { chatId: chat.id },
+      headers: { Authorization: `Bearer ${accessToken}` },
+    }),
+    messages: initialMessages,
   });
 
+  const isLoading = status === "submitted" || status === "streaming";
+
+  useEffect(() => {
+    if (error) console.error("Chat error:", error);
+  }, [error]);
+
+  // if (error) console.error("Chat error:", error);
+
+  // useEffect(() => {
+  //   if (status === "ready") {
+  //     flatListRef.current?.scrollToEnd({ animated: true });
+  //   }
+  // }, [status]);
+
+  function handleSubmit() {
+    if (!inputText.trim() || isLoading) return;
+    sendMessage({ text: inputText });
+    setInputText("");
+  }
+
+
+  // const fullText = messages.map(msg => {
+  //   return msg.parts.map(p => {
+  //     return p.text
+  //   }).join('')
+  // })
+
+  // console.log('Status:', status)
+  // console.log("AI text:", fullText)
+  
   return (
     <KeyboardAvoidingView
       className="flex-1 bg-gray-50"
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      behavior="padding"
       keyboardVerticalOffset={90}
     >
-      <ChatHeader chat={chat} onLevelPress={onLevelPress} />
+      <ChatHeader chat={chat} onLevelPress={() => setShowLevelPicker(true)} />
 
       {showLevelPicker && (
         <View className="absolute inset-0 bg-black/50 z-10 justify-end">
@@ -159,11 +174,11 @@ function StandardChat({
             </Text>
             <LevelPicker
               selected={chat.level as 1 | 2 | 3 | 4 | 5 | 6}
-              onSelect={onLevelChange}
+              onSelect={handleLevelChange}
             />
             <Pressable
               className="mt-4 py-3 items-center"
-              onPress={onLevelPickerClose}
+              onPress={() => setShowLevelPicker(false)}
             >
               <Text className="text-gray-500">Cancel</Text>
             </Pressable>
@@ -190,9 +205,15 @@ function StandardChat({
         </View>
       )}
 
+      {error && (
+        <View className="mx-4 mb-2 px-4 py-3 bg-red-50 rounded-xl border border-red-200">
+          <Text className="text-red-600 text-sm">{error.message}</Text>
+        </View>
+      )}
+
       <ChatInput
-        value={input}
-        onChange={setInput}
+        value={inputText}
+        onChange={setInputText}
         onSubmit={handleSubmit}
         disabled={isLoading}
         mode={chat.mode}
@@ -203,31 +224,40 @@ function StandardChat({
 
 function WordLearningChat({
   chat,
-  authFetch,
-  onLevelPress,
-  showLevelPicker,
   onLevelChange,
-  onLevelPickerClose,
 }: {
   chat: ChatResponse;
-  authFetch: typeof fetch;
-  onLevelPress: () => void;
-  showLevelPicker: boolean;
   onLevelChange: (level: number) => void;
-  onLevelPickerClose: () => void;
 }) {
+  const { token: accessToken } = useAuthStore();
   const [topic, setTopic] = useState("");
-  const { object, submit, isLoading } = useObject({
+  const [showLevelPicker, setShowLevelPicker] = useState(false);
+
+  function handleLevelChange(level: number) {
+    onLevelChange(level);
+    setShowLevelPicker(false);
+  }
+  const { object, submit, isLoading, error } = experimental_useObject({
     api: `${BACKEND_URL}/stream`,
     schema: FlashcardSetSchema,
-    fetch: authFetch,
+    headers: { Authorization: `Bearer ${accessToken}` },
   });
+
+  useEffect(() => {
+    if (error) console.error("Word learning error:", error);
+  }, [error]);
 
   function handleGenerate() {
     if (!topic.trim()) return;
     submit({
       chatId: chat.id,
-      messages: [{ role: "user", content: topic }],
+      messages: [
+        {
+          id: `msg-${Date.now()}`,
+          role: "user" as const,
+          parts: [{ type: "text" as const, text: topic }],
+        },
+      ],
     });
     setTopic("");
   }
@@ -235,10 +265,10 @@ function WordLearningChat({
   return (
     <KeyboardAvoidingView
       className="flex-1 bg-gray-50"
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      behavior="padding"
       keyboardVerticalOffset={90}
     >
-      <ChatHeader chat={chat} onLevelPress={onLevelPress} />
+      <ChatHeader chat={chat} onLevelPress={() => setShowLevelPicker(true)} />
 
       {showLevelPicker && (
         <View className="absolute inset-0 bg-black/50 z-10 justify-end">
@@ -248,11 +278,11 @@ function WordLearningChat({
             </Text>
             <LevelPicker
               selected={chat.level as 1 | 2 | 3 | 4 | 5 | 6}
-              onSelect={onLevelChange}
+              onSelect={handleLevelChange}
             />
             <Pressable
               className="mt-4 py-3 items-center"
-              onPress={onLevelPickerClose}
+              onPress={() => setShowLevelPicker(false)}
             >
               <Text className="text-gray-500">Cancel</Text>
             </Pressable>
@@ -283,6 +313,12 @@ function WordLearningChat({
           </View>
         )}
       </View>
+
+      {error && (
+        <View className="mx-4 mb-2 px-4 py-3 bg-red-50 rounded-xl border border-red-200">
+          <Text className="text-red-600 text-sm">{error.message}</Text>
+        </View>
+      )}
 
       <ChatInput
         value={topic}
