@@ -2,7 +2,7 @@
   "name": "language-app",
   "private": true,
   "scripts": {
-    "dev": "turbo run dev",
+    "dev": "trap 'kill 0' SIGINT; turbo run dev",
     "build": "turbo run build",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck"
