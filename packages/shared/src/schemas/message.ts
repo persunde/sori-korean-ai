@@ -3,15 +3,19 @@ import { z } from "zod";
 export const MessageRoleSchema = z.enum(["user", "assistant", "system"]);
 export type MessageRole = z.infer<typeof MessageRoleSchema>;
 
-export const ChatMessageSchema = z.object({
+export const UIMessagePartSchema = z.object({ type: z.string() }).passthrough();
+
+export const UIMessageSchema = z.object({
+  id: z.string().optional(),
   role: MessageRoleSchema,
-  content: z.string().min(1),
+  parts: z.array(UIMessagePartSchema),
+  metadata: z.unknown().optional(),
 });
-export type ChatMessage = z.infer<typeof ChatMessageSchema>;
+export type UIMessageInput = z.infer<typeof UIMessageSchema>;
 
 export const ChatRequestSchema = z.object({
   chatId: z.string().uuid(),
-  messages: z.array(ChatMessageSchema).min(1),
+  messages: z.array(UIMessageSchema).min(1),
 });
 export type ChatRequest = z.infer<typeof ChatRequestSchema>;
 
