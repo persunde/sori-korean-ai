@@ -61,6 +61,17 @@ export default function ChatScreen() {
   );
 }
 
+function ThinkingIndicator() {
+
+  return (
+    <View className="px-4 py-2">
+      <View className="bg-white rounded-2xl rounded-tl-sm px-4 py-3 self-start flex-row items-baseline">
+        <Text className="text-gray-400 text-sm italic animate-pulse">{"Thinking..."}</Text>
+      </View>
+    </View>
+  );
+}
+
 function ChatHeader({
   chat,
   onLevelPress,
@@ -126,9 +137,19 @@ function StandardChat({
       headers: { Authorization: `Bearer ${accessToken}` },
     }),
     messages: initialMessages,
+    onError: (error) => {
+      console.error("ERROR in useChat:", error)
+    }
   });
 
   const isLoading = status === "submitted" || status === "streaming";
+
+  const lastMessage = messages[messages.length - 1];
+  const isThinking = isLoading && (
+    !lastMessage ||
+    lastMessage.role === "user" ||
+    !lastMessage.parts.some((p) => p.type === "text" && "text" in p && (p as { type: "text"; text: string }).text.length > 0)
+  );
 
   useEffect(() => {
     if (error) console.error("Chat error:", error);
@@ -179,13 +200,7 @@ function StandardChat({
         }
       />
 
-      {isLoading && (
-        <View className="px-4 py-2">
-          <View className="bg-white rounded-2xl rounded-tl-sm px-4 py-3 self-start">
-            <ActivityIndicator size="small" color="#0ea5e9" />
-          </View>
-        </View>
-      )}
+      {isThinking && <ThinkingIndicator />}
 
       {error && (
         <View className="mx-4 mb-2 px-4 py-3 bg-red-50 rounded-xl border border-red-200">
@@ -223,11 +238,11 @@ function WordLearningChat({
     api: `${BACKEND_URL}/stream`,
     schema: FlashcardSetSchema,
     headers: { Authorization: `Bearer ${accessToken}` },
+    onError: (error) => {
+      console.error("ERROR in experimental_useObject:", error)
+    }
   });
 
-  useEffect(() => {
-    if (error) console.error("Word learning error:", error);
-  }, [error]);
 
   function handleGenerate() {
     if (!topic.trim()) return;

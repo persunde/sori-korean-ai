@@ -8,6 +8,8 @@ export function MessageBubble({ message }: { message: UIMessage }) {
     .map((p) => p.text)
     .join("");
 
+  if (!text) return null;
+
   return (
     <View
       className={`mb-3 flex-row ${isUser ? "justify-end" : "justify-start"}`}
