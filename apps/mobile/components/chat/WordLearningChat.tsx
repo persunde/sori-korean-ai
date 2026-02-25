@@ -9,8 +9,9 @@ import { ChatInput } from "@/components/chat/ChatInput";
 import { LevelPickerModal } from "@/components/chat/LevelPickerModal";
 import { FlashcardView } from "@/components/chat/FlashcardView";
 import { useAuthStore } from "@/store/authStore";
+import { ENV } from "@/constants/env";
 
-const BACKEND_URL = process.env.EXPO_PUBLIC_BACKEND_URL!;
+const BACKEND_URL = ENV.EXPO_PUBLIC_BACKEND_URL!;
 
 export function WordLearningChat({
   chat,

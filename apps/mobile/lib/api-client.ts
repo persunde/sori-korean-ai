@@ -1,3 +1,4 @@
+import { ENV } from "@/constants/env";
 import { useAuthStore } from "@/store/authStore";
 import {
   ChatListResponseSchema,
@@ -10,7 +11,7 @@ import {
   type UpdateChat,
 } from "@language-app/shared";
 
-const BACKEND_URL = process.env.EXPO_PUBLIC_BACKEND_URL;
+const BACKEND_URL = ENV.EXPO_PUBLIC_BACKEND_URL;
 
 if (!BACKEND_URL) {
   throw new Error("Missing EXPO_PUBLIC_BACKEND_URL");
