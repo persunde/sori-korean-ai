@@ -6,7 +6,9 @@ import {
   KeyboardGestureArea,
   KeyboardStickyView,
   useKeyboardState,
+  useReanimatedKeyboardAnimation,
 } from "react-native-keyboard-controller";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
 
@@ -20,11 +22,24 @@ import { useAuthStore } from "@/store/authStore";
 import { ENV } from "@/constants/env";
 
 const BACKEND_URL = ENV.EXPO_PUBLIC_BACKEND_URL;
+const BOTTOM_MARGIN = 12;
 
+/**
+ * Grows in sync with the keyboard so the last messages aren't hidden
+ * behind the translated input. `height` from useReanimatedKeyboardAnimation
+ * is a SharedValue that goes 0 → -keyboardHeight, updated on the native
+ * thread every frame — unlike useKeyboardState, which only updates
+ * after the animation via a React re-render.
+ */
 function KeyboardBottomSpacer() {
-  const keyboardHeight = useKeyboardState((state) => state.height);
+  const { height } = useReanimatedKeyboardAnimation();
+  const { bottom } = useSafeAreaInsets();
+  // Must match KeyboardStickyView's `opened` offset: the spacer should equal
+  // the distance the input actually travels, not the full keyboard height.
+  const stickyOffset = Math.max(bottom - BOTTOM_MARGIN, 0);
+
   const spacerStyle = useAnimatedStyle(() => ({
-    height: keyboardHeight,
+    height: Math.max(-height.value - stickyOffset, 0),
   }));
 
   return <Animated.View style={spacerStyle} />;
@@ -46,7 +61,9 @@ export function StandardChat({
   const [inputText, setInputText] = useState("");
   const { token: accessToken } = useAuthStore();
   const flatListRef = useRef<FlatList<UIMessage>>(null);
-  const hasScrolledInitially = useRef(false);
+  const { bottom } = useSafeAreaInsets();
+  // isVisible only flips on open/close — far fewer re-renders than height
+  const isKeyboardVisible = useKeyboardState((state) => state.isVisible);
 
   function handleLevelChange(level: number) {
     onLevelChange(level);
@@ -68,12 +85,8 @@ export function StandardChat({
       api: `${BACKEND_URL}/stream`,
       // @ts-expect-error expo/fetch interface is slightly different
       fetch,
-      body: {
-        chatId: chat.id,
-      },
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-      },
+      body: { chatId: chat.id },
+      headers: { Authorization: `Bearer ${accessToken}` },
     }),
     messages: initialMessages,
     onError: (error) => {
@@ -84,7 +97,6 @@ export function StandardChat({
   const isLoading = status === "submitted" || status === "streaming";
 
   const lastMessage = messages[messages.length - 1];
-
   const isThinking =
     isLoading &&
     (!lastMessage ||
@@ -97,26 +109,25 @@ export function StandardChat({
       ));
 
   useEffect(() => {
-    if (error) {
-      console.error("Chat error:", error);
-    }
+    if (error) console.error("Chat error:", error);
   }, [error]);
 
-  // First content render scrolls instantly (history already loaded); subsequent
-  // scrolls (new messages, streaming, keyboard open expanding the spacer) animate.
-  const handleContentSizeChange = useCallback(() => {
-    const animated = hasScrolledInitially.current;
-    hasScrolledInitially.current = true;
+  const scrollToBottom = useCallback((animated = true) => {
     requestAnimationFrame(() => {
       flatListRef.current?.scrollToEnd({ animated });
     });
   }, []);
 
-  function handleSubmit() {
-    if (!inputText.trim() || isLoading) {
-      return;
-    }
+  useEffect(() => {
+    if (messages.length > 0) scrollToBottom();
+  }, [messages.length, scrollToBottom]);
 
+  useEffect(() => {
+    if (isKeyboardVisible) scrollToBottom(true);
+  }, [isKeyboardVisible, scrollToBottom]);
+
+  function handleSubmit() {
+    if (!inputText.trim() || isLoading) return;
     sendMessage({ text: inputText });
     setInputText("");
   }
@@ -142,22 +153,32 @@ export function StandardChat({
           data={messages}
           keyExtractor={(m) => m.id}
           renderItem={({ item }) => <MessageBubble message={item} />}
-          contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16 }}
+          contentContainerStyle={{
+            paddingHorizontal: 16,
+            paddingTop: 16,
+          }}
           ListFooterComponent={KeyboardBottomSpacer}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="interactive"
-          onContentSizeChange={handleContentSizeChange}
+          onContentSizeChange={() => scrollToBottom(true)}
         />
 
-        {isThinking && <ThinkingIndicator />}
+        {/* Everything that must stay visible above the keyboard goes
+            inside the sticky view, so it translates together */}
+        <KeyboardStickyView
+          offset={{
+            closed: 0,
+            opened: Math.max(bottom - BOTTOM_MARGIN, 0),
+          }}
+        >
+          {isThinking && <ThinkingIndicator />}
 
-        {error && (
-          <View className="mx-4 mb-2 px-4 py-3 bg-red-50 rounded-xl border border-red-200">
-            <Text className="text-red-600 text-sm">{error.message}</Text>
-          </View>
-        )}
+          {error && (
+            <View className="mx-4 mb-2 px-4 py-3 bg-red-50 rounded-xl border border-red-200">
+              <Text className="text-red-600 text-sm">{error.message}</Text>
+            </View>
+          )}
 
-        <KeyboardStickyView offset={{ closed: 0, opened: 0 }}>
           <ChatInput
             value={inputText}
             onChange={setInputText}
