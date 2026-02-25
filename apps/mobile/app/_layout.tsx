@@ -2,10 +2,12 @@ import "../global.css";
 import { Stack } from "expo-router";
 import { AuthProvider } from "@/lib/auth-context";
 import { StatusBar } from "expo-status-bar";
+import { KeyboardProvider } from "react-native-keyboard-controller";
 
 export default function RootLayout() {
   return (
     <AuthProvider>
+    <KeyboardProvider>
       <StatusBar style="dark" />
       <Stack
         screenOptions={{
@@ -16,6 +18,7 @@ export default function RootLayout() {
           headerBackButtonDisplayMode: "minimal",
         }}
       />
+      </KeyboardProvider>
     </AuthProvider>
   );
 }

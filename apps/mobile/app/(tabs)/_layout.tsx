@@ -10,6 +10,7 @@ export default function TabsLayout() {
         headerShown: true,
         tabBarActiveTintColor: "#0ea5e9",
         tabBarInactiveTintColor: "#9ca3af",
+        tabBarHideOnKeyboard: true
       }}
     >
       <Tabs.Screen

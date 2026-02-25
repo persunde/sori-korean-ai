@@ -1,10 +1,22 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { fetch } from "expo/fetch";
-import { View, Text, FlatList, KeyboardAvoidingView } from "react-native";
-import { useHeaderHeight } from "@react-navigation/elements";
+import {
+  View,
+  Text,
+  FlatList,
+} from "react-native";
+import Animated, { useAnimatedStyle } from "react-native-reanimated";
+import {
+  KeyboardGestureArea,
+  KeyboardStickyView,
+  useKeyboardState,
+} from "react-native-keyboard-controller";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useChat } from "@ai-sdk/react";
-import { DefaultChatTransport } from "ai";
+import { DefaultChatTransport, type UIMessage } from "ai";
+
 import type { ChatResponse, MessageResponse } from "@language-app/shared";
+
 import { MessageBubble } from "@/components/chat/MessageBubble";
 import { ChatInput } from "@/components/chat/ChatInput";
 import { LevelPickerModal } from "@/components/chat/LevelPickerModal";
@@ -13,6 +25,16 @@ import { useAuthStore } from "@/store/authStore";
 import { ENV } from "@/constants/env";
 
 const BACKEND_URL = ENV.EXPO_PUBLIC_BACKEND_URL;
+const BOTTOM_MARGIN = 12;
+
+function KeyboardBottomSpacer() {
+  const keyboardHeight = useKeyboardState((state) => state.height);
+  const spacerStyle = useAnimatedStyle(() => ({
+    height: keyboardHeight,
+  }));
+
+  return <Animated.View style={spacerStyle} />;
+}
 
 export function StandardChat({
   chat,
@@ -29,8 +51,9 @@ export function StandardChat({
 }) {
   const [inputText, setInputText] = useState("");
   const { token: accessToken } = useAuthStore();
-  const flatListRef = useRef<FlatList>(null);
-  const headerHeight = useHeaderHeight();
+  const flatListRef = useRef<FlatList<UIMessage>>(null);
+  const { bottom } = useSafeAreaInsets();
+  const keyboardHeight = useKeyboardState((state) => state.height);
 
   function handleLevelChange(level: number) {
     onLevelChange(level);
@@ -50,10 +73,14 @@ export function StandardChat({
   const { messages, sendMessage, status, error } = useChat({
     transport: new DefaultChatTransport({
       api: `${BACKEND_URL}/stream`,
-      // @ts-expect-error expo/fetch interface is slightly different, but works
-      fetch: fetch,
-      body: { chatId: chat.id },
-      headers: { Authorization: `Bearer ${accessToken}` },
+      // @ts-expect-error expo/fetch interface is slightly different
+      fetch,
+      body: {
+        chatId: chat.id,
+      },
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+      },
     }),
     messages: initialMessages,
     onError: (error) => {
@@ -61,9 +88,12 @@ export function StandardChat({
     },
   });
 
-  const isLoading = status === "submitted" || status === "streaming";
+  const isLoading =
+    status === "submitted" ||
+    status === "streaming";
 
   const lastMessage = messages[messages.length - 1];
+
   const isThinking =
     isLoading &&
     (!lastMessage ||
@@ -76,14 +106,42 @@ export function StandardChat({
       ));
 
   useEffect(() => {
-    if (error) console.error("Chat error:", error);
+    if (error) {
+      console.error("Chat error:", error);
+    }
   }, [error]);
 
+  const scrollToBottom = useCallback((animated = true) => {
+    requestAnimationFrame(() => {
+      flatListRef.current?.scrollToEnd({ animated });
+    });
+  }, []);
+
+  useEffect(() => {
+    if (messages.length > 0) {
+      scrollToBottom();
+    }
+  }, [messages.length, scrollToBottom]);
+
+  useEffect(() => {
+    if (keyboardHeight > 0) {
+      scrollToBottom(true);
+    }
+  }, [keyboardHeight, scrollToBottom]);
+
   function handleSubmit() {
-    if (!inputText.trim() || isLoading) return;
-    sendMessage({ text: inputText });
+    if (!inputText.trim() || isLoading) {
+      return;
+    }
+
+    sendMessage({
+      text: inputText,
+    });
+
     setInputText("");
   }
+
+  // const listPaddingBottom = keyboardHeight;
 
   return (
     <View className="flex-1 bg-gray-50">
@@ -95,39 +153,55 @@ export function StandardChat({
         />
       )}
 
-      <KeyboardAvoidingView
-        className="flex-1"
-        behavior="padding"
-        keyboardVerticalOffset={headerHeight}
+      <KeyboardGestureArea
+        interpolator="ios"
+        style={{ flex: 1 }}
+        textInputNativeID="chat-input"
       >
         <FlatList
           ref={flatListRef}
           className="flex-1"
           data={messages}
           keyExtractor={(m) => m.id}
-          renderItem={({ item }) => <MessageBubble message={item} />}
-          contentContainerClassName="px-4 py-4"
-          onContentSizeChange={() =>
-            flatListRef.current?.scrollToEnd({ animated: false })
-          }
+          renderItem={({ item }) => (
+            <MessageBubble message={item} />
+          )}
+          contentContainerStyle={{
+            paddingHorizontal: 16,
+            paddingTop: 16,
+            // paddingBottom: listPaddingBottom,
+          }}
+          ListFooterComponent={KeyboardBottomSpacer}
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="interactive"
+          onContentSizeChange={() => scrollToBottom(true)}
         />
 
         {isThinking && <ThinkingIndicator />}
 
         {error && (
           <View className="mx-4 mb-2 px-4 py-3 bg-red-50 rounded-xl border border-red-200">
-            <Text className="text-red-600 text-sm">{error.message}</Text>
+            <Text className="text-red-600 text-sm">
+              {error.message}
+            </Text>
           </View>
         )}
 
-        <ChatInput
-          value={inputText}
-          onChange={setInputText}
-          onSubmit={handleSubmit}
-          disabled={isLoading}
-          mode={chat.mode}
-        />
-      </KeyboardAvoidingView>
+        <KeyboardStickyView
+          offset={{
+            closed: 0,
+            opened: Math.max(bottom - BOTTOM_MARGIN, 0),
+          }}
+        >
+          <ChatInput
+            value={inputText}
+            onChange={setInputText}
+            onSubmit={handleSubmit}
+            disabled={isLoading}
+            mode={chat.mode}
+          />
+        </KeyboardStickyView>
+      </KeyboardGestureArea>
     </View>
   );
 }
