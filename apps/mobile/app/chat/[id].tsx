@@ -43,21 +43,29 @@ export default function ChatScreen() {
         <View className="flex-1 items-center justify-center bg-white">
           <ActivityIndicator size="large" color="#0ea5e9" />
         </View>
-      ) : chat.mode === "word_learning" ? (
-        <WordLearningChat
-          chat={chat}
-          showLevelPicker={showLevelPicker}
-          onLevelPickerClose={() => setShowLevelPicker(false)}
-          onLevelChange={(level) => updateLevel(id!, level as 1 | 2 | 3 | 4 | 5 | 6)}
-        />
       ) : (
-        <StandardChat
-          chat={chat}
-          history={history}
-          showLevelPicker={showLevelPicker}
-          onLevelPickerClose={() => setShowLevelPicker(false)}
-          onLevelChange={(level) => updateLevel(id!, level as 1 | 2 | 3 | 4 | 5 | 6)}
-        />
+        <View className="flex-1">
+          {chat.mode === "word_learning" ? (
+            <WordLearningChat
+              chat={chat}
+              showLevelPicker={showLevelPicker}
+              onLevelPickerClose={() => setShowLevelPicker(false)}
+              onLevelChange={(level) =>
+                updateLevel(id!, level as 1 | 2 | 3 | 4 | 5 | 6)
+              }
+            />
+          ) : (
+            <StandardChat
+              chat={chat}
+              history={history}
+              showLevelPicker={showLevelPicker}
+              onLevelPickerClose={() => setShowLevelPicker(false)}
+              onLevelChange={(level) =>
+                updateLevel(id!, level as 1 | 2 | 3 | 4 | 5 | 6)
+              }
+            />
+          )}
+        </View>
       )}
     </>
   );
