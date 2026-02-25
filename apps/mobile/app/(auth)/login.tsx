@@ -16,6 +16,25 @@ import { supabase } from "@/lib/supabase";
 
 WebBrowser.maybeCompleteAuthSession();
 
+function friendlyAuthError(error: unknown): string {
+  const msg =
+    error instanceof Error ? error.message : typeof error === "string" ? error : "";
+  const lower = msg.toLowerCase();
+  if (lower.includes("invalid login credentials") || lower.includes("invalid email or password")) {
+    return "Incorrect email or password. Please try again.";
+  }
+  if (lower.includes("email not confirmed")) {
+    return "Please verify your email address before signing in.";
+  }
+  if (lower.includes("too many requests") || lower.includes("rate limit")) {
+    return "Too many sign-in attempts. Please wait a moment and try again.";
+  }
+  if (lower.includes("network") || lower.includes("fetch")) {
+    return "Network error. Please check your connection and try again.";
+  }
+  return "Unable to sign in. Please try again.";
+}
+
 export default function LoginScreen() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -33,7 +52,8 @@ export default function LoginScreen() {
     });
     setLoading(false);
     if (error) {
-      Alert.alert("Sign In Error", error.message);
+      console.error("[signInWithEmail]", error);
+      Alert.alert("Sign In Error", friendlyAuthError(error));
     } else {
       router.replace("/(tabs)");
     }
@@ -68,10 +88,8 @@ export default function LoginScreen() {
       if (sessionError) throw sessionError;
       router.replace("/(tabs)");
     } catch (error) {
-      Alert.alert(
-        "Google Sign In Error",
-        error instanceof Error ? error.message : "Unknown error"
-      );
+      console.error("[signInWithGoogle]", error);
+      Alert.alert("Google Sign In Error", friendlyAuthError(error));
     }
   }
 
