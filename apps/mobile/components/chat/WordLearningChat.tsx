@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { View, Text, KeyboardAvoidingView, ActivityIndicator } from "react-native";
+import { View, Text, ActivityIndicator } from "react-native";
+import { KeyboardAvoidingView } from "react-native-keyboard-controller";
 import { useHeaderHeight } from "@react-navigation/elements";
 import { experimental_useObject } from "@ai-sdk/react";
 import type { ChatResponse } from "@language-app/shared";
