@@ -5,9 +5,11 @@ export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{
+        headerStyle: { backgroundColor: "#ffffff" },
+        headerTitleStyle: { fontWeight: "600", color: "#111827" },
+        headerShown: true,
         tabBarActiveTintColor: "#0ea5e9",
         tabBarInactiveTintColor: "#9ca3af",
-        headerShown: true,
       }}
     >
       <Tabs.Screen

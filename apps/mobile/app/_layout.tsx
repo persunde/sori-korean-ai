@@ -6,8 +6,16 @@ import { StatusBar } from "expo-status-bar";
 export default function RootLayout() {
   return (
     <AuthProvider>
-      <StatusBar style="auto" />
-      <Stack screenOptions={{ headerShown: false }} />
+      <StatusBar style="dark" />
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          headerStyle: { backgroundColor: "#ffffff" },
+          headerTintColor: "#0ea5e9",
+          headerTitleStyle: { fontWeight: "600", color: "#111827" },
+          headerBackButtonDisplayMode: "minimal",
+        }}
+      />
     </AuthProvider>
   );
 }

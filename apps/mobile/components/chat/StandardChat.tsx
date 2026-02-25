@@ -1,35 +1,40 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { fetch } from "expo/fetch";
 import { View, Text, FlatList, KeyboardAvoidingView } from "react-native";
+import { useHeaderHeight } from "@react-navigation/elements";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
 import type { ChatResponse, MessageResponse } from "@language-app/shared";
 import { MessageBubble } from "@/components/chat/MessageBubble";
 import { ChatInput } from "@/components/chat/ChatInput";
-import { ChatHeader } from "@/components/chat/ChatHeader";
 import { LevelPickerModal } from "@/components/chat/LevelPickerModal";
 import { ThinkingIndicator } from "@/components/chat/ThinkingIndicator";
 import { useAuthStore } from "@/store/authStore";
+import { ENV } from "@/constants/env";
 
-const BACKEND_URL = process.env.EXPO_PUBLIC_BACKEND_URL!;
+const BACKEND_URL = ENV.EXPO_PUBLIC_BACKEND_URL;
 
 export function StandardChat({
   chat,
   history,
+  showLevelPicker,
+  onLevelPickerClose,
   onLevelChange,
 }: {
   chat: ChatResponse;
   history: MessageResponse[];
+  showLevelPicker: boolean;
+  onLevelPickerClose: () => void;
   onLevelChange: (level: number) => void;
 }) {
   const [inputText, setInputText] = useState("");
-  const [showLevelPicker, setShowLevelPicker] = useState(false);
   const { token: accessToken } = useAuthStore();
   const flatListRef = useRef<FlatList>(null);
+  const headerHeight = useHeaderHeight();
 
   function handleLevelChange(level: number) {
     onLevelChange(level);
-    setShowLevelPicker(false);
+    onLevelPickerClose();
   }
 
   const initialMessages = useMemo(
@@ -81,47 +86,48 @@ export function StandardChat({
   }
 
   return (
-    <KeyboardAvoidingView
-      className="flex-1 bg-gray-50"
-      behavior="padding"
-      keyboardVerticalOffset={90}
-    >
-      <ChatHeader chat={chat} onLevelPress={() => setShowLevelPicker(true)} />
-
+    <View className="flex-1 bg-gray-50">
       {showLevelPicker && (
         <LevelPickerModal
           currentLevel={chat.level as 1 | 2 | 3 | 4 | 5 | 6}
           onSelect={handleLevelChange}
-          onCancel={() => setShowLevelPicker(false)}
+          onCancel={onLevelPickerClose}
         />
       )}
 
-      <FlatList
-        ref={flatListRef}
-        data={messages}
-        keyExtractor={(m) => m.id}
-        renderItem={({ item }) => <MessageBubble message={item} />}
-        contentContainerClassName="px-4 py-4"
-        onContentSizeChange={() =>
-          flatListRef.current?.scrollToEnd({ animated: false })
-        }
-      />
+      <KeyboardAvoidingView
+        className="flex-1"
+        behavior="padding"
+        keyboardVerticalOffset={headerHeight}
+      >
+        <FlatList
+          ref={flatListRef}
+          className="flex-1"
+          data={messages}
+          keyExtractor={(m) => m.id}
+          renderItem={({ item }) => <MessageBubble message={item} />}
+          contentContainerClassName="px-4 py-4"
+          onContentSizeChange={() =>
+            flatListRef.current?.scrollToEnd({ animated: false })
+          }
+        />
 
-      {isThinking && <ThinkingIndicator />}
+        {isThinking && <ThinkingIndicator />}
 
-      {error && (
-        <View className="mx-4 mb-2 px-4 py-3 bg-red-50 rounded-xl border border-red-200">
-          <Text className="text-red-600 text-sm">{error.message}</Text>
-        </View>
-      )}
+        {error && (
+          <View className="mx-4 mb-2 px-4 py-3 bg-red-50 rounded-xl border border-red-200">
+            <Text className="text-red-600 text-sm">{error.message}</Text>
+          </View>
+        )}
 
-      <ChatInput
-        value={inputText}
-        onChange={setInputText}
-        onSubmit={handleSubmit}
-        disabled={isLoading}
-        mode={chat.mode}
-      />
-    </KeyboardAvoidingView>
+        <ChatInput
+          value={inputText}
+          onChange={setInputText}
+          onSubmit={handleSubmit}
+          disabled={isLoading}
+          mode={chat.mode}
+        />
+      </KeyboardAvoidingView>
+    </View>
   );
 }
