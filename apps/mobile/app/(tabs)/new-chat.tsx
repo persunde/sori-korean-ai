@@ -31,7 +31,7 @@ export default function NewChatScreen() {
         mode,
         level,
       });
-      router.replace(`/chat/${chat.id}`);
+      router.push(`/chat/${chat.id}`);
     } catch (err) {
       Alert.alert(
         "Error",
