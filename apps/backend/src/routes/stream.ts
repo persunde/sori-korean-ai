@@ -6,9 +6,9 @@ import { db } from "../db";
 import { chats, messages } from "../db/schema";
 import { buildSystemPrompt } from "../ai/prompts";
 import { authMiddleware, type AuthVariables } from "../middleware/auth";
-import { chatValidator } from "../middleware/aiChatValidator";
+import { chatValidator, type FormalityLevel } from "../middleware/aiChatValidator";
 
-const app = new Hono<{ Variables: AuthVariables }>();
+const app = new Hono<{ Variables: AuthVariables & { chatId: string; messages: import("ai").UIMessage[]; formality: FormalityLevel } }>();
 
 function getTextFromParts(parts: Array<{ type: string; [key: string]: unknown }>): string {
   return parts
@@ -37,7 +37,8 @@ app.post(
       return c.json({ error: "Chat not found" }, 404);
     }
 
-    const systemPrompt = await buildSystemPrompt(chat.mode, chat.level);
+    const formality = c.get("formality");
+    const systemPrompt = await buildSystemPrompt(chat.mode, chat.level, formality);
 
     const lastMessage = clientMessages[clientMessages.length - 1];
     const lastMessageText = lastMessage ? getTextFromParts(lastMessage.parts) : "";

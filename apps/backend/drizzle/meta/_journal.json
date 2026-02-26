@@ -8,6 +8,13 @@
       "when": 1779967405507,
       "tag": "0000_equal_wildside",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1780241092796,
+      "tag": "0001_salty_lady_deathstrike",
+      "breakpoints": true
     }
   ]
 }

@@ -1,0 +1,1 @@
+ALTER TABLE "vocabulary" ALTER COLUMN "romanization" DROP NOT NULL;
