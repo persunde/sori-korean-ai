@@ -13,7 +13,7 @@ const PLACEHOLDERS: Record<ChatMode, string> = {
   conversation: "Message in Korean or English...",
   translation: "Enter text to translate...",
   improve: "Write Korean text to improve...",
-  word_learning: "Enter a topic (e.g. food, travel)...",
+  // word_learning: "Enter a topic (e.g. food, travel)...",
 };
 
 type Props = {

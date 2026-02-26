@@ -1,28 +1,32 @@
 import { View, Text, Pressable } from "react-native";
-import type { ChatMode } from "@language-app/shared";
-import { ChatModeLabels, ChatModeDescriptions } from "@language-app/shared";
+import { ChatModeLabels, ChatModeDescriptions, ChatMode } from "@language-app/shared";
 
-const MODES: ChatMode[] = ["conversation", "translation", "improve", "word_learning"];
+const MODES: ChatMode[] = [
+  "conversation",
+  "translation",
+  "improve",
+  // "word_learning"
+];
 
 const MODE_ICONS: Record<ChatMode, string> = {
   conversation: "💬",
   translation: "🔄",
   improve: "✍️",
-  word_learning: "📚",
+  // word_learning: "📚",
 };
 
 const MODE_COLORS: Record<ChatMode, string> = {
   conversation: "border-blue-400 bg-blue-50",
   translation: "border-green-400 bg-green-50",
   improve: "border-orange-400 bg-orange-50",
-  word_learning: "border-purple-400 bg-purple-50",
+  // word_learning: "border-purple-400 bg-purple-50",
 };
 
 const MODE_SELECTED_COLORS: Record<ChatMode, string> = {
   conversation: "border-blue-600 bg-blue-100",
   translation: "border-green-600 bg-green-100",
   improve: "border-orange-600 bg-orange-100",
-  word_learning: "border-purple-600 bg-purple-100",
+  // word_learning: "border-purple-600 bg-purple-100",
 };
 
 type Props = {

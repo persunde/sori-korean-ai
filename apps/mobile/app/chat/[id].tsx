@@ -45,7 +45,7 @@ export default function ChatScreen() {
         </View>
       ) : (
         <View className="flex-1">
-          {chat.mode === "word_learning" ? (
+          {/* {chat.mode === "word_learning" ? (
             <WordLearningChat
               chat={chat}
               showLevelPicker={showLevelPicker}
@@ -53,8 +53,8 @@ export default function ChatScreen() {
               onLevelChange={(level) =>
                 updateLevel(id!, level as 1 | 2 | 3 | 4 | 5 | 6)
               }
-            />
-          ) : (
+            /> */}
+
             <StandardChat
               chat={chat}
               history={history}
@@ -64,7 +64,6 @@ export default function ChatScreen() {
                 updateLevel(id!, level as 1 | 2 | 3 | 4 | 5 | 6)
               }
             />
-          )}
         </View>
       )}
     </>

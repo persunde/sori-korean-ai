@@ -4,7 +4,7 @@ export const ChatModeSchema = z.enum([
   "conversation",
   "translation",
   "improve",
-  "word_learning",
+  // "word_learning",
 ]);
 export type ChatMode = z.infer<typeof ChatModeSchema>;
 
@@ -42,14 +42,14 @@ export const ChatModeLabels: Record<ChatMode, string> = {
   conversation: "Conversation",
   translation: "Translation",
   improve: "Improve My Korean",
-  word_learning: "Word Learning",
+  // word_learning: "Word Learning",
 };
 
 export const ChatModeDescriptions: Record<ChatMode, string> = {
   conversation: "Chat freely in Korean at your level",
   translation: "Translate between Korean and English",
   improve: "Write Korean and get corrections",
-  word_learning: "Learn vocabulary with flashcards",
+  // word_learning: "Learn vocabulary with flashcards",
 };
 
 export const LevelDescriptions: Record<number, string> = {
