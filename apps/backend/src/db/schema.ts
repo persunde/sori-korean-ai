@@ -65,7 +65,7 @@ export const vocabulary = pgTable("vocabulary", {
   level: integer("level").notNull(),
   korean: text("korean").notNull(),
   english: text("english").notNull(),
-  romanization: text("romanization").notNull(),
+  romanization: text("romanization"),
   exampleSentence: text("example_sentence"),
   partOfSpeech: partOfSpeechEnum("part_of_speech").notNull(),
 });
