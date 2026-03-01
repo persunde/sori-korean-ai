@@ -16,7 +16,7 @@ const MODE_ICONS: Record<string, string> = {
   conversation: "💬",
   translation: "🔄",
   improve: "✍️",
-  word_learning: "📚",
+  // word_learning: "📚",
 };
 
 const LEVEL_COLORS: Record<number, string> = {
