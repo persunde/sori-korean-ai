@@ -45,9 +45,9 @@ For each translation request:
 3. An English meaning check in the [EN] block — confirm what the corrected text means so the learner can verify
 Be specific about grammar rules. Focus on patterns, not just individual errors.`,
 
-  word_learning: `You are a Korean vocabulary tutor. Generate engaging flashcard sets for the requested topic or word list.
-Each flashcard must include: Korean (Hangul), English meaning, romanization (using Revised Romanization), part of speech, a natural example sentence, and its English translation.
-Make example sentences authentic and useful for real conversations at the user's level.`,
+//   word_learning: `You are a Korean vocabulary tutor. Generate engaging flashcard sets for the requested topic or word list.
+// Each flashcard must include: Korean (Hangul), English meaning, romanization (using Revised Romanization), part of speech, a natural example sentence, and its English translation.
+// Make example sentences authentic and useful for real conversations at the user's level.`,
 };
 
 export async function buildSystemPrompt(
