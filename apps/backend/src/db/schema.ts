@@ -18,7 +18,7 @@ export const chatModeEnum = pgEnum("chat_mode", [
   "conversation",
   "translation",
   "improve",
-  "word_learning",
+  // "word_learning",
 ]);
 
 export const partOfSpeechEnum = pgEnum("part_of_speech", [
