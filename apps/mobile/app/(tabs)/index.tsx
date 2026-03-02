@@ -1,15 +1,14 @@
-import { useCallback, useState } from 'react';
+import { useCallback } from 'react';
 import { View, Text, FlatList, Pressable, ActivityIndicator, RefreshControl } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import type { ChatResponse } from '@language-app/shared';
 import { ChatModeLabels } from '@language-app/shared';
-import { apiClient } from '@/lib/api-client';
+import { useChats } from '@/lib/queries/chats';
 
 const MODE_ICONS: Record<string, string> = {
   conversation: '💬',
   translation: '🔄',
   improve: '✍️',
-  // word_learning: "📚",
 };
 
 const LEVEL_COLORS: Record<number, string> = {
@@ -47,35 +46,16 @@ function ChatCard({ chat }: { chat: ChatResponse }) {
 }
 
 export default function ChatsScreen() {
-  const [chats, setChats] = useState<ChatResponse[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const query = useChats();
 
-  async function loadChats() {
-    try {
-      const result = await apiClient.chats.list();
-      setChats(result.chats);
-      setError(null);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load chats');
-    }
-  }
-
+  const { refetch } = query;
   useFocusEffect(
     useCallback(() => {
-      setLoading(true);
-      loadChats().finally(() => setLoading(false));
-    }, [])
+      refetch();
+    }, [refetch])
   );
 
-  async function handleRefresh() {
-    setRefreshing(true);
-    await loadChats();
-    setRefreshing(false);
-  }
-
-  if (loading) {
+  if (query.isLoading) {
     return (
       <View className="flex-1 items-center justify-center bg-gray-50">
         <ActivityIndicator size="large" color="#0ea5e9" />
@@ -85,17 +65,21 @@ export default function ChatsScreen() {
 
   return (
     <View className="flex-1 bg-gray-50 px-4 pt-4">
-      {error && (
+      {query.error && (
         <View className="bg-red-50 border border-red-200 rounded-xl p-3 mb-4">
-          <Text className="text-red-700 text-sm">{error}</Text>
+          <Text className="text-red-700 text-sm">
+            {query.error instanceof Error ? query.error.message : 'Failed to load chats'}
+          </Text>
         </View>
       )}
 
       <FlatList
-        data={chats}
+        data={query.data?.chats ?? []}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => <ChatCard chat={item} />}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />}
+        refreshControl={
+          <RefreshControl refreshing={query.isRefetching} onRefresh={() => query.refetch()} />
+        }
         ListEmptyComponent={
           <View className="flex-1 items-center justify-center py-20">
             <Text className="text-5xl mb-4">🇰🇷</Text>

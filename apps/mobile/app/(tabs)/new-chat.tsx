@@ -11,7 +11,7 @@ import {
 import { router } from 'expo-router';
 import type { ChatMode, Level } from '@language-app/shared';
 import { ChatModeLabels } from '@language-app/shared';
-import { apiClient } from '@/lib/api-client';
+import { useCreateChat } from '@/lib/queries/chats';
 import { ModePicker } from '@/components/ui/ModePicker';
 import { LevelPicker } from '@/components/ui/LevelPicker';
 
@@ -19,23 +19,16 @@ export default function NewChatScreen() {
   const [title, setTitle] = useState('');
   const [mode, setMode] = useState<ChatMode>('conversation');
   const [level, setLevel] = useState<Level>(2);
-  const [loading, setLoading] = useState(false);
 
-  async function createChat() {
+  const createChat = useCreateChat();
+
+  async function handleCreate() {
     const chatTitle = title.trim() || ChatModeLabels[mode];
-
-    setLoading(true);
     try {
-      const chat = await apiClient.chats.create({
-        title: chatTitle,
-        mode,
-        level,
-      });
+      const chat = await createChat.mutateAsync({ title: chatTitle, mode, level });
       router.push(`/chat/${chat.id}`);
     } catch (err) {
       Alert.alert('Error', err instanceof Error ? err.message : 'Failed to create chat');
-    } finally {
-      setLoading(false);
     }
   }
 
@@ -66,10 +59,10 @@ export default function NewChatScreen() {
 
       <Pressable
         className="bg-primary-600 rounded-xl py-4 items-center"
-        onPress={createChat}
-        disabled={loading}
+        onPress={handleCreate}
+        disabled={createChat.isPending}
       >
-        {loading ? (
+        {createChat.isPending ? (
           <ActivityIndicator color="white" />
         ) : (
           <Text className="text-white font-semibold text-base">Start Chat</Text>

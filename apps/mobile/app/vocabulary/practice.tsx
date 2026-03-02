@@ -19,13 +19,12 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import type { PracticeWord } from '@language-app/shared';
-import { apiClient } from '@/lib/api-client';
+import { usePracticeSession, useCheckSentence, useRecordResult } from '@/lib/queries/practice';
 import { PracticeCard } from '@/components/vocabulary/PracticeCard';
 import { ProgressBar } from '@/components/vocabulary/ProgressBar';
 import { DiffSection } from '@/components/vocabulary/DiffDisplay';
 
 type PracticePhase =
-  | 'loading'
   | 'translation_prompt'
   | 'translation_result'
   | 'sentence_prompt'
@@ -46,20 +45,25 @@ export default function PracticeScreen() {
 
   const title = level != null ? `Level ${level} Practice` : 'Group Practice';
 
+  const sessionParams =
+    level != null ? { level } : groupId ? { groupId } : null;
+
+  const sessionQuery = usePracticeSession(sessionParams);
+  const checkSentence = useCheckSentence();
+  const recordResult = useRecordResult();
+
   const [words, setWords] = useState<PracticeWord[]>([]);
-  const [phase, setPhase] = useState<PracticePhase>('loading');
+  const [phase, setPhase] = useState<PracticePhase | 'loading'>('loading');
   const [wordIndex, setWordIndex] = useState(0);
   const [completed, setCompleted] = useState(0);
 
   const [practiceLevel, setPracticeLevel] = useState(level ?? 3);
   const [showLevelPicker, setShowLevelPicker] = useState(false);
 
-  // Translation phase
   const [showDirection, setShowDirection] = useState<'ko_to_en' | 'en_to_ko'>('ko_to_en');
   const [translationInput, setTranslationInput] = useState('');
   const [translationCorrect, setTranslationCorrect] = useState(false);
 
-  // Sentence phase
   const [sentenceInput, setSentenceInput] = useState('');
   const [sentenceResult, setSentenceResult] = useState<{
     correctedSentence: string;
@@ -67,7 +71,6 @@ export default function PracticeScreen() {
     feedback: string | null;
   } | null>(null);
 
-  // Animations
   const cardBg = useSharedValue('#ffffff');
   const shakeX = useSharedValue(0);
 
@@ -79,27 +82,26 @@ export default function PracticeScreen() {
   }));
 
   useEffect(() => {
-    loadSession();
-  }, []);
-
-  async function loadSession() {
-    setPhase('loading');
-    try {
-      const session = await apiClient.practice.session(level != null ? { level } : { groupId });
-      if (session.words.length === 0) {
+    if (sessionQuery.isLoading) {
+      setPhase('loading');
+      return;
+    }
+    if (sessionQuery.data) {
+      const { words: sessionWords } = sessionQuery.data;
+      if (sessionWords.length === 0) {
         setPhase('done');
         return;
       }
-      setWords(session.words);
+      setWords(sessionWords);
       setWordIndex(0);
       setCompleted(0);
       setPhase('translation_prompt');
       setShowDirection(Math.random() < 0.5 ? 'ko_to_en' : 'en_to_ko');
-    } catch (err) {
-      console.error('Failed to load session', err);
+    }
+    if (sessionQuery.isError) {
       setPhase('done');
     }
-  }
+  }, [sessionQuery.isLoading, sessionQuery.data, sessionQuery.isError]);
 
   const currentWord = words[wordIndex];
 
@@ -119,7 +121,7 @@ export default function PracticeScreen() {
         withTiming('#f0fdf4', { duration: 200 }),
         withTiming('#ffffff', { duration: 600 })
       );
-      recordResult('correct');
+      fireRecord('correct');
     } else {
       shakeX.value = withSequence(
         withTiming(-10, { duration: 60 }),
@@ -132,19 +134,17 @@ export default function PracticeScreen() {
         withTiming('#fef2f2', { duration: 200 }),
         withTiming('#ffffff', { duration: 600 })
       );
-      recordResult('wrong');
+      fireRecord('wrong');
     }
   }
 
-  function recordResult(result: 'correct' | 'wrong' | 'skip') {
+  function fireRecord(result: 'correct' | 'wrong' | 'skip') {
     if (!currentWord) return;
-    apiClient.practice
-      .record({
-        vocabularyId: currentWord.vocabularyId ?? undefined,
-        wordGroupItemId: currentWord.wordGroupItemId ?? undefined,
-        result,
-      })
-      .catch(console.error);
+    recordResult.mutate({
+      vocabularyId: currentWord.vocabularyId ?? undefined,
+      wordGroupItemId: currentWord.wordGroupItemId ?? undefined,
+      result,
+    });
   }
 
   function handleContinueToSentence() {
@@ -157,7 +157,7 @@ export default function PracticeScreen() {
     if (!currentWord || !sentenceInput.trim()) return;
     setPhase('checking_sentence');
     try {
-      const result = await apiClient.practice.checkSentence({
+      const result = await checkSentence.mutateAsync({
         korean: currentWord.korean,
         english: currentWord.english,
         sentence: sentenceInput.trim(),
@@ -165,8 +165,7 @@ export default function PracticeScreen() {
       });
       setSentenceResult(result);
       setPhase('sentence_result');
-    } catch (err) {
-      console.error('Sentence check failed', err);
+    } catch {
       setPhase('sentence_prompt');
     }
   }
@@ -190,8 +189,13 @@ export default function PracticeScreen() {
   }
 
   function handleSkip() {
-    recordResult('skip');
+    fireRecord('skip');
     handleNextWord();
+  }
+
+  function handlePracticeAgain() {
+    setPhase('loading');
+    sessionQuery.refetch();
   }
 
   const levelPickerButton = (
@@ -232,7 +236,7 @@ export default function PracticeScreen() {
               : 'No words available for this group.'}
           </Text>
           <View className="flex-row gap-x-3 mt-6">
-            <Pressable onPress={loadSession} className="bg-primary-600 rounded-xl px-6 py-3">
+            <Pressable onPress={handlePracticeAgain} className="bg-primary-600 rounded-xl px-6 py-3">
               <Text className="text-white font-semibold">Practice Again</Text>
             </Pressable>
             <Pressable onPress={() => router.back()} className="bg-gray-200 rounded-xl px-6 py-3">
@@ -285,15 +289,12 @@ export default function PracticeScreen() {
             </View>
 
             <View className="px-4 flex-1">
-              {/* Skip hint */}
               {phase === 'translation_prompt' && (
                 <Text className="text-gray-400 text-xs text-center mb-2">← Swipe left to skip</Text>
               )}
 
-              {/* Practice card */}
               <PracticeCard state={cardState} onSkip={handleSkip}>
                 <Animated.View style={[cardStyle, shakeStyle]} className="rounded-2xl p-6">
-                  {/* Translation prompt */}
                   {(phase === 'translation_prompt' || phase === 'translation_result') && (
                     <View>
                       <Text className="text-xs text-gray-400 text-center mb-4 uppercase tracking-wide">
@@ -366,7 +367,6 @@ export default function PracticeScreen() {
                     </View>
                   )}
 
-                  {/* Sentence phase */}
                   {(phase === 'sentence_prompt' ||
                     phase === 'checking_sentence' ||
                     phase === 'sentence_result') && (

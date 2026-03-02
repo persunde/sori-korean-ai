@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   View,
   Text,
@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 import { router } from 'expo-router';
 import { LevelDescriptions, type WordGroup } from '@language-app/shared';
-import { apiClient } from '@/lib/api-client';
+import { useWordGroups, useCreateWordGroup, useDeleteWordGroup } from '@/lib/queries/word-groups';
 
 const LEVEL_EMOJIS: Record<number, string> = {
   1: '🌱',
@@ -111,54 +111,28 @@ function GroupCard({ group, onDelete }: { group: WordGroup; onDelete: (id: strin
 }
 
 export default function VocabularyScreen() {
-  const [groups, setGroups] = useState<WordGroup[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [newGroupName, setNewGroupName] = useState('');
-  const [creating, setCreating] = useState(false);
 
-  async function loadGroups() {
-    try {
-      const res = await apiClient.wordGroups.list();
-      setGroups(res.groups);
-    } catch (err) {
-      console.error('Failed to load groups', err);
-    } finally {
-      setLoading(false);
-      setRefreshing(false);
-    }
-  }
-
-  useEffect(() => {
-    loadGroups();
-  }, []);
-
-  const onRefresh = useCallback(() => {
-    setRefreshing(true);
-    loadGroups();
-  }, []);
+  const groupsQuery = useWordGroups();
+  const createGroup = useCreateWordGroup();
+  const deleteGroup = useDeleteWordGroup();
 
   async function handleCreateGroup() {
     if (!newGroupName.trim()) return;
-    setCreating(true);
     try {
-      const group = await apiClient.wordGroups.create(newGroupName.trim());
-      setGroups((prev) => [...prev, { ...group, wordCount: 0 }]);
+      const group = await createGroup.mutateAsync(newGroupName.trim());
       setNewGroupName('');
       setShowCreateModal(false);
       router.push({ pathname: '/vocabulary/group/[id]', params: { id: group.id } });
     } catch (err) {
       Alert.alert('Error', err instanceof Error ? err.message : 'Failed to create group');
-    } finally {
-      setCreating(false);
     }
   }
 
   async function handleDeleteGroup(id: string) {
     try {
-      await apiClient.wordGroups.delete(id);
-      setGroups((prev) => prev.filter((g) => g.id !== id));
+      await deleteGroup.mutateAsync(id);
     } catch (err) {
       Alert.alert('Error', err instanceof Error ? err.message : 'Failed to delete group');
     }
@@ -168,7 +142,12 @@ export default function VocabularyScreen() {
     <ScrollView
       className="flex-1 bg-gray-50"
       contentContainerClassName="px-4 py-6"
-      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+      refreshControl={
+        <RefreshControl
+          refreshing={groupsQuery.isRefetching}
+          onRefresh={() => groupsQuery.refetch()}
+        />
+      }
     >
       <Text className="text-2xl font-bold text-gray-900 mb-1">Vocabulary Practice</Text>
       <Text className="text-gray-500 text-sm mb-6">
@@ -194,9 +173,9 @@ export default function VocabularyScreen() {
         </Pressable>
       </View>
 
-      {loading ? (
+      {groupsQuery.isLoading ? (
         <ActivityIndicator color="#0ea5e9" className="mt-4" />
-      ) : groups.length === 0 ? (
+      ) : (groupsQuery.data?.groups ?? []).length === 0 ? (
         <View className="items-center py-8">
           <Text className="text-3xl mb-2">📝</Text>
           <Text className="text-gray-500 text-sm text-center">
@@ -204,7 +183,7 @@ export default function VocabularyScreen() {
           </Text>
         </View>
       ) : (
-        groups.map((group) => (
+        (groupsQuery.data?.groups ?? []).map((group) => (
           <GroupCard key={group.id} group={group} onDelete={handleDeleteGroup} />
         ))
       )}
@@ -235,10 +214,10 @@ export default function VocabularyScreen() {
             />
             <Pressable
               onPress={handleCreateGroup}
-              disabled={creating || !newGroupName.trim()}
+              disabled={createGroup.isPending || !newGroupName.trim()}
               className="bg-primary-600 rounded-xl py-3 items-center"
             >
-              {creating ? (
+              {createGroup.isPending ? (
                 <ActivityIndicator color="white" />
               ) : (
                 <Text className="text-white font-semibold">Create Group</Text>
