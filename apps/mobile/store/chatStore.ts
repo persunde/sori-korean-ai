@@ -1,6 +1,6 @@
-import { create } from "zustand";
-import type { ChatResponse, MessageResponse } from "@language-app/shared";
-import { apiClient } from "@/lib/api-client";
+import { create } from 'zustand';
+import type { ChatResponse, MessageResponse } from '@language-app/shared';
+import { apiClient } from '@/lib/api-client';
 
 interface ChatState {
   chat: ChatResponse | null;

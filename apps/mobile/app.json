@@ -14,9 +14,7 @@
       "infoPlist": {
         "CFBundleURLTypes": [
           {
-            "CFBundleURLSchemes": [
-              "languageapp"
-            ]
+            "CFBundleURLSchemes": ["languageapp"]
           }
         ]
       }
@@ -41,10 +39,7 @@
               "scheme": "languageapp"
             }
           ],
-          "category": [
-            "BROWSABLE",
-            "DEFAULT"
-          ]
+          "category": ["BROWSABLE", "DEFAULT"]
         }
       ]
     },

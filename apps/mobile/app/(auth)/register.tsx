@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState } from 'react';
 import {
   View,
   Text,
@@ -8,27 +8,27 @@ import {
   Platform,
   ScrollView,
   Alert,
-} from "react-native";
-import { router, Link } from "expo-router";
-import { supabase } from "@/lib/supabase";
+} from 'react-native';
+import { router, Link } from 'expo-router';
+import { supabase } from '@/lib/supabase';
 
 export default function RegisterScreen() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
 
   async function signUp() {
     if (!email || !password) {
-      Alert.alert("Error", "Please fill in all fields.");
+      Alert.alert('Error', 'Please fill in all fields.');
       return;
     }
     if (password !== confirmPassword) {
-      Alert.alert("Error", "Passwords do not match.");
+      Alert.alert('Error', 'Passwords do not match.');
       return;
     }
     if (password.length < 8) {
-      Alert.alert("Error", "Password must be at least 8 characters.");
+      Alert.alert('Error', 'Password must be at least 8 characters.');
       return;
     }
 
@@ -40,12 +40,12 @@ export default function RegisterScreen() {
     setLoading(false);
 
     if (error) {
-      Alert.alert("Sign Up Error", error.message);
+      Alert.alert('Sign Up Error', error.message);
     } else {
       Alert.alert(
-        "Check your email",
-        "We sent you a confirmation link. Please verify your email to continue.",
-        [{ text: "OK", onPress: () => router.replace("/(auth)/login") }]
+        'Check your email',
+        'We sent you a confirmation link. Please verify your email to continue.',
+        [{ text: 'OK', onPress: () => router.replace('/(auth)/login') }]
       );
     }
   }
@@ -53,7 +53,7 @@ export default function RegisterScreen() {
   return (
     <KeyboardAvoidingView
       className="flex-1 bg-white"
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
       <ScrollView
         contentContainerClassName="flex-grow justify-center px-6 py-12"
@@ -106,7 +106,7 @@ export default function RegisterScreen() {
             disabled={loading}
           >
             <Text className="text-white font-semibold text-base">
-              {loading ? "Creating account..." : "Create Account"}
+              {loading ? 'Creating account...' : 'Create Account'}
             </Text>
           </Pressable>
         </View>

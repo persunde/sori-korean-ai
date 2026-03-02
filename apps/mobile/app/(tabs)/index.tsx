@@ -1,36 +1,29 @@
-import { useCallback, useState } from "react";
-import {
-  View,
-  Text,
-  FlatList,
-  Pressable,
-  ActivityIndicator,
-  RefreshControl,
-} from "react-native";
-import { router, useFocusEffect } from "expo-router";
-import type { ChatResponse } from "@language-app/shared";
-import { ChatModeLabels } from "@language-app/shared";
-import { apiClient } from "@/lib/api-client";
+import { useCallback, useState } from 'react';
+import { View, Text, FlatList, Pressable, ActivityIndicator, RefreshControl } from 'react-native';
+import { router, useFocusEffect } from 'expo-router';
+import type { ChatResponse } from '@language-app/shared';
+import { ChatModeLabels } from '@language-app/shared';
+import { apiClient } from '@/lib/api-client';
 
 const MODE_ICONS: Record<string, string> = {
-  conversation: "💬",
-  translation: "🔄",
-  improve: "✍️",
+  conversation: '💬',
+  translation: '🔄',
+  improve: '✍️',
   // word_learning: "📚",
 };
 
 const LEVEL_COLORS: Record<number, string> = {
-  1: "bg-green-100 text-green-700",
-  2: "bg-blue-100 text-blue-700",
-  3: "bg-yellow-100 text-yellow-700",
-  4: "bg-orange-100 text-orange-700",
-  5: "bg-red-100 text-red-700",
-  6: "bg-purple-100 text-purple-700",
+  1: 'bg-green-100 text-green-700',
+  2: 'bg-blue-100 text-blue-700',
+  3: 'bg-yellow-100 text-yellow-700',
+  4: 'bg-orange-100 text-orange-700',
+  5: 'bg-red-100 text-red-700',
+  6: 'bg-purple-100 text-purple-700',
 };
 
 function ChatCard({ chat }: { chat: ChatResponse }) {
-  const levelColor = LEVEL_COLORS[chat.level] ?? "bg-gray-100 text-gray-700";
-  const [bg, textColor] = levelColor.split(" ");
+  const levelColor = LEVEL_COLORS[chat.level] ?? 'bg-gray-100 text-gray-700';
+  const [bg, textColor] = levelColor.split(' ');
 
   return (
     <Pressable
@@ -45,9 +38,7 @@ function ChatCard({ chat }: { chat: ChatResponse }) {
           </Text>
         </View>
         <View className={`${bg} rounded-full px-2 py-0.5`}>
-          <Text className={`${textColor} text-xs font-medium`}>
-            Level {chat.level}
-          </Text>
+          <Text className={`${textColor} text-xs font-medium`}>Level {chat.level}</Text>
         </View>
       </View>
       <Text className="text-gray-400 text-sm">{ChatModeLabels[chat.mode]}</Text>
@@ -67,7 +58,7 @@ export default function ChatsScreen() {
       setChats(result.chats);
       setError(null);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load chats");
+      setError(err instanceof Error ? err.message : 'Failed to load chats');
     }
   }
 
@@ -104,15 +95,11 @@ export default function ChatsScreen() {
         data={chats}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => <ChatCard chat={item} />}
-        refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />
-        }
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />}
         ListEmptyComponent={
           <View className="flex-1 items-center justify-center py-20">
             <Text className="text-5xl mb-4">🇰🇷</Text>
-            <Text className="text-gray-900 text-xl font-semibold mb-2">
-              No chats yet
-            </Text>
+            <Text className="text-gray-900 text-xl font-semibold mb-2">No chats yet</Text>
             <Text className="text-gray-500 text-center">
               Start a new chat to begin your Korean learning journey!
             </Text>

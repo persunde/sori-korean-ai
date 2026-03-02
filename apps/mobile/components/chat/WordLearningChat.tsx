@@ -1,15 +1,15 @@
-import { useState } from "react";
-import { View, Text, ActivityIndicator } from "react-native";
-import { KeyboardAvoidingView } from "react-native-keyboard-controller";
-import { useHeaderHeight } from "@react-navigation/elements";
-import { experimental_useObject } from "@ai-sdk/react";
-import type { ChatResponse } from "@language-app/shared";
-import { FlashcardSetSchema } from "@language-app/shared";
-import { ChatInput } from "@/components/chat/ChatInput";
-import { LevelPickerModal } from "@/components/chat/LevelPickerModal";
-import { FlashcardView } from "@/components/chat/FlashcardView";
-import { useAuthStore } from "@/store/authStore";
-import { ENV } from "@/constants/env";
+import { useState } from 'react';
+import { View, Text, ActivityIndicator } from 'react-native';
+import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
+import { useHeaderHeight } from '@react-navigation/elements';
+import { experimental_useObject } from '@ai-sdk/react';
+import type { ChatResponse } from '@language-app/shared';
+import { FlashcardSetSchema } from '@language-app/shared';
+import { ChatInput } from '@/components/chat/ChatInput';
+import { LevelPickerModal } from '@/components/chat/LevelPickerModal';
+import { FlashcardView } from '@/components/chat/FlashcardView';
+import { useAuthStore } from '@/store/authStore';
+import { ENV } from '@/constants/env';
 
 const BACKEND_URL = ENV.EXPO_PUBLIC_BACKEND_URL!;
 
@@ -26,7 +26,7 @@ export function WordLearningChat({
 }) {
   const { token: accessToken } = useAuthStore();
   const headerHeight = useHeaderHeight();
-  const [topic, setTopic] = useState("");
+  const [topic, setTopic] = useState('');
 
   function handleLevelChange(level: number) {
     onLevelChange(level);
@@ -38,7 +38,7 @@ export function WordLearningChat({
     schema: FlashcardSetSchema,
     headers: { Authorization: `Bearer ${accessToken}` },
     onError: (error) => {
-      console.error("ERROR in experimental_useObject:", error);
+      console.error('ERROR in experimental_useObject:', error);
     },
   });
 
@@ -49,12 +49,12 @@ export function WordLearningChat({
       messages: [
         {
           id: `msg-${Date.now()}`,
-          role: "user" as const,
-          parts: [{ type: "text" as const, text: topic }],
+          role: 'user' as const,
+          parts: [{ type: 'text' as const, text: topic }],
         },
       ],
     });
-    setTopic("");
+    setTopic('');
   }
 
   return (
@@ -85,12 +85,10 @@ export function WordLearningChat({
           {!object && !isLoading && (
             <View className="flex-1 items-center justify-center">
               <Text className="text-5xl mb-4">📚</Text>
-              <Text className="text-gray-900 text-xl font-semibold mb-2">
-                Word Learning
-              </Text>
+              <Text className="text-gray-900 text-xl font-semibold mb-2">Word Learning</Text>
               <Text className="text-gray-500 text-center px-8">
-                Enter a topic below (e.g. "food", "travel", "emotions") to
-                generate flashcards at Level {chat.level}.
+                Enter a topic below (e.g. &quot;food&quot;, &quot;travel&quot;,
+                &quot;emotions&quot;) to generate flashcards at Level {chat.level}.
               </Text>
             </View>
           )}

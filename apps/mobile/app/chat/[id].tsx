@@ -1,11 +1,10 @@
-import { useEffect, useState } from "react";
-import { View, ActivityIndicator, Pressable, Text } from "react-native";
-import { Stack, useLocalSearchParams } from "expo-router";
-import { useAuthStore } from "@/store/authStore";
-import { useChatStore } from "@/store/chatStore";
-import { ChatModeLabels } from "@language-app/shared";
-import { StandardChat } from "@/components/chat/StandardChat";
-import { WordLearningChat } from "@/components/chat/WordLearningChat";
+import { useEffect, useState } from 'react';
+import { View, ActivityIndicator, Pressable, Text } from 'react-native';
+import { Stack, useLocalSearchParams } from 'expo-router';
+import { useAuthStore } from '@/store/authStore';
+import { useChatStore } from '@/store/chatStore';
+import { ChatModeLabels } from '@language-app/shared';
+import { StandardChat } from '@/components/chat/StandardChat';
 
 export default function ChatScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -24,7 +23,7 @@ export default function ChatScreen() {
       <Stack.Screen
         options={{
           headerShown: true,
-          title: chat?.title ?? "",
+          title: chat?.title ?? '',
           headerRight: chat
             ? () => (
                 <Pressable onPress={() => setShowLevelPicker(true)}>
@@ -55,15 +54,13 @@ export default function ChatScreen() {
               }
             /> */}
 
-            <StandardChat
-              chat={chat}
-              history={history}
-              showLevelPicker={showLevelPicker}
-              onLevelPickerClose={() => setShowLevelPicker(false)}
-              onLevelChange={(level) =>
-                updateLevel(id!, level as 1 | 2 | 3 | 4 | 5 | 6)
-              }
-            />
+          <StandardChat
+            chat={chat}
+            history={history}
+            showLevelPicker={showLevelPicker}
+            onLevelPickerClose={() => setShowLevelPicker(false)}
+            onLevelChange={(level) => updateLevel(id!, level as 1 | 2 | 3 | 4 | 5 | 6)}
+          />
         </View>
       )}
     </>

@@ -1,4 +1,4 @@
-export type DiffOp = { op: "equal" | "delete" | "insert"; text: string };
+export type DiffOp = { op: 'equal' | 'delete' | 'insert'; text: string };
 
 // Splits text into word/whitespace tokens, preserving whitespace so the
 // reassembled string is identical to the input.
@@ -14,9 +14,7 @@ export function wordDiff(original: string, corrected: string): DiffOp[] {
   const m = a.length;
   const n = b.length;
 
-  const dp: number[][] = Array.from({ length: m + 1 }, () =>
-    new Array(n + 1).fill(0)
-  );
+  const dp: number[][] = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
 
   for (let i = 1; i <= m; i++) {
     for (let j = 1; j <= n; j++) {
@@ -34,14 +32,14 @@ export function wordDiff(original: string, corrected: string): DiffOp[] {
 
   while (i > 0 || j > 0) {
     if (i > 0 && j > 0 && a[i - 1] === b[j - 1]) {
-      ops.unshift({ op: "equal", text: a[i - 1] });
+      ops.unshift({ op: 'equal', text: a[i - 1] });
       i--;
       j--;
     } else if (j > 0 && (i === 0 || dp[i][j - 1] >= dp[i - 1][j])) {
-      ops.unshift({ op: "insert", text: b[j - 1] });
+      ops.unshift({ op: 'insert', text: b[j - 1] });
       j--;
     } else {
-      ops.unshift({ op: "delete", text: a[i - 1] });
+      ops.unshift({ op: 'delete', text: a[i - 1] });
       i--;
     }
   }
@@ -50,5 +48,5 @@ export function wordDiff(original: string, corrected: string): DiffOp[] {
 }
 
 export function hasDifferences(ops: DiffOp[]): boolean {
-  return ops.some((op) => op.op !== "equal");
+  return ops.some((op) => op.op !== 'equal');
 }

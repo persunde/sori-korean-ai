@@ -1,5 +1,5 @@
-import { create } from "zustand";
-import { supabase } from "@/lib/supabase";
+import { create } from 'zustand';
+import { supabase } from '@/lib/supabase';
 
 interface AuthState {
   token: string | null;

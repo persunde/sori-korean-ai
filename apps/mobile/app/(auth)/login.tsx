@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState } from 'react';
 import {
   View,
   Text,
@@ -8,41 +8,40 @@ import {
   Platform,
   ScrollView,
   Alert,
-} from "react-native";
-import { router, Link } from "expo-router";
-import * as WebBrowser from "expo-web-browser";
-import { makeRedirectUri } from "expo-auth-session";
-import { supabase } from "@/lib/supabase";
+} from 'react-native';
+import { router, Link } from 'expo-router';
+import * as WebBrowser from 'expo-web-browser';
+import { makeRedirectUri } from 'expo-auth-session';
+import { supabase } from '@/lib/supabase';
 
 WebBrowser.maybeCompleteAuthSession();
 
 function friendlyAuthError(error: unknown): string {
-  const msg =
-    error instanceof Error ? error.message : typeof error === "string" ? error : "";
+  const msg = error instanceof Error ? error.message : typeof error === 'string' ? error : '';
   const lower = msg.toLowerCase();
-  if (lower.includes("invalid login credentials") || lower.includes("invalid email or password")) {
-    return "Incorrect email or password. Please try again.";
+  if (lower.includes('invalid login credentials') || lower.includes('invalid email or password')) {
+    return 'Incorrect email or password. Please try again.';
   }
-  if (lower.includes("email not confirmed")) {
-    return "Please verify your email address before signing in.";
+  if (lower.includes('email not confirmed')) {
+    return 'Please verify your email address before signing in.';
   }
-  if (lower.includes("too many requests") || lower.includes("rate limit")) {
-    return "Too many sign-in attempts. Please wait a moment and try again.";
+  if (lower.includes('too many requests') || lower.includes('rate limit')) {
+    return 'Too many sign-in attempts. Please wait a moment and try again.';
   }
-  if (lower.includes("network") || lower.includes("fetch")) {
-    return "Network error. Please check your connection and try again.";
+  if (lower.includes('network') || lower.includes('fetch')) {
+    return 'Network error. Please check your connection and try again.';
   }
-  return "Unable to sign in. Please try again.";
+  return 'Unable to sign in. Please try again.';
 }
 
 export default function LoginScreen() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
 
   async function signInWithEmail() {
     if (!email || !password) {
-      Alert.alert("Error", "Please enter your email and password.");
+      Alert.alert('Error', 'Please enter your email and password.');
       return;
     }
     setLoading(true);
@@ -52,10 +51,10 @@ export default function LoginScreen() {
     });
     setLoading(false);
     if (error) {
-      console.error("[signInWithEmail]", error);
-      Alert.alert("Sign In Error", friendlyAuthError(error));
+      console.error('[signInWithEmail]', error);
+      Alert.alert('Sign In Error', friendlyAuthError(error));
     } else {
-      router.replace("/(tabs)");
+      router.replace('/(tabs)');
     }
   }
 
@@ -63,40 +62,38 @@ export default function LoginScreen() {
     try {
       const redirectTo = makeRedirectUri();
       const { data, error } = await supabase.auth.signInWithOAuth({
-        provider: "google",
+        provider: 'google',
         options: { redirectTo, skipBrowserRedirect: true },
       });
       if (error) throw error;
-      if (!data.url) throw new Error("No OAuth URL returned");
+      if (!data.url) throw new Error('No OAuth URL returned');
 
       const result = await WebBrowser.openAuthSessionAsync(data.url, redirectTo);
-      if (result.type !== "success") return;
+      if (result.type !== 'success') return;
 
       const params = new URLSearchParams(
-        result.url.includes("#")
-          ? result.url.split("#")[1]
-          : result.url.split("?")[1] ?? ""
+        result.url.includes('#') ? result.url.split('#')[1] : (result.url.split('?')[1] ?? '')
       );
-      const accessToken = params.get("access_token");
-      const refreshToken = params.get("refresh_token");
-      if (!accessToken || !refreshToken) throw new Error("No tokens in redirect URL");
+      const accessToken = params.get('access_token');
+      const refreshToken = params.get('refresh_token');
+      if (!accessToken || !refreshToken) throw new Error('No tokens in redirect URL');
 
       const { error: sessionError } = await supabase.auth.setSession({
         access_token: accessToken,
         refresh_token: refreshToken,
       });
       if (sessionError) throw sessionError;
-      router.replace("/(tabs)");
+      router.replace('/(tabs)');
     } catch (error) {
-      console.error("[signInWithGoogle]", error);
-      Alert.alert("Google Sign In Error", friendlyAuthError(error));
+      console.error('[signInWithGoogle]', error);
+      Alert.alert('Google Sign In Error', friendlyAuthError(error));
     }
   }
 
   return (
     <KeyboardAvoidingView
       className="flex-1 bg-white"
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
       <ScrollView
         contentContainerClassName="flex-grow justify-center px-6 py-12"
@@ -139,7 +136,7 @@ export default function LoginScreen() {
             disabled={loading}
           >
             <Text className="text-white font-semibold text-base">
-              {loading ? "Signing in..." : "Sign In"}
+              {loading ? 'Signing in...' : 'Sign In'}
             </Text>
           </Pressable>
 
@@ -153,14 +150,12 @@ export default function LoginScreen() {
             className="border border-gray-300 rounded-xl py-4 items-center flex-row justify-center gap-x-2"
             onPress={signInWithGoogle}
           >
-            <Text className="text-gray-700 font-medium text-base">
-              Continue with Google
-            </Text>
+            <Text className="text-gray-700 font-medium text-base">Continue with Google</Text>
           </Pressable>
         </View>
 
         <View className="flex-row justify-center mt-8">
-          <Text className="text-gray-500">Don't have an account? </Text>
+          <Text className="text-gray-500">Don&apos;t have an account? </Text>
           <Link href="/(auth)/register">
             <Text className="text-primary-600 font-medium">Sign up</Text>
           </Link>

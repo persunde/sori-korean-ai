@@ -1,19 +1,19 @@
-import { View, Text, Pressable, Alert } from "react-native";
-import { router } from "expo-router";
-import { useAuth } from "@/lib/auth-context";
+import { View, Text, Pressable, Alert } from 'react-native';
+import { router } from 'expo-router';
+import { useAuth } from '@/lib/auth-context';
 
 export default function SettingsScreen() {
   const { user, signOut } = useAuth();
 
   async function handleSignOut() {
-    Alert.alert("Sign Out", "Are you sure you want to sign out?", [
-      { text: "Cancel", style: "cancel" },
+    Alert.alert('Sign Out', 'Are you sure you want to sign out?', [
+      { text: 'Cancel', style: 'cancel' },
       {
-        text: "Sign Out",
-        style: "destructive",
+        text: 'Sign Out',
+        style: 'destructive',
         onPress: async () => {
           await signOut();
-          router.replace("/(auth)/login");
+          router.replace('/(auth)/login');
         },
       },
     ]);
