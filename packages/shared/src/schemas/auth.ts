@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from 'zod';
 
 export const AuthUserSchema = z.object({
   supabaseId: z.string().min(1),

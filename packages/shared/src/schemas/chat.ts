@@ -1,5 +1,5 @@
-import { z } from "zod";
-import { ChatModeSchema, LevelSchema } from "./ai";
+import { z } from 'zod';
+import { ChatModeSchema, LevelSchema } from './ai';
 
 export const CreateChatSchema = z.object({
   title: z.string().min(1).max(200),

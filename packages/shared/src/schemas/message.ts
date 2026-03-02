@@ -1,6 +1,6 @@
-import { z } from "zod";
+import { z } from 'zod';
 
-export const MessageRoleSchema = z.enum(["user", "assistant", "system"]);
+export const MessageRoleSchema = z.enum(['user', 'assistant', 'system']);
 export type MessageRole = z.infer<typeof MessageRoleSchema>;
 
 export const UIMessagePartSchema = z.object({ type: z.string() }).passthrough();
