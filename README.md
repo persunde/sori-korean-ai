@@ -4,14 +4,14 @@ An AI-powered Korean language learning app. Chat with an AI tutor, translate, im
 
 ## Stack
 
-| Layer | Technology |
-|---|---|
-| Monorepo | pnpm workspaces + Turborepo |
-| Mobile | Expo 52, React Native, Expo Router v4, NativeWind v4 |
-| Backend | Hono (Node.js), Vercel AI SDK v4, OpenAI / Anthropic |
-| Database | PostgreSQL via Supabase, Drizzle ORM |
-| Auth | Supabase (email/password + Google OAuth) |
-| Shared | `@language-app/shared` — Zod schemas + TypeScript types |
+| Layer    | Technology                                              |
+| -------- | ------------------------------------------------------- |
+| Monorepo | pnpm workspaces + Turborepo                             |
+| Mobile   | Expo 52, React Native, Expo Router v4, NativeWind v4    |
+| Backend  | Hono (Node.js), Vercel AI SDK v4, OpenAI / Anthropic    |
+| Database | PostgreSQL via Supabase, Drizzle ORM                    |
+| Auth     | Supabase (email/password + Google OAuth)                |
+| Shared   | `@language-app/shared` — Zod schemas + TypeScript types |
 
 ## Repository structure
 
@@ -60,14 +60,14 @@ Copy the example env file and fill in your values:
 cp apps/backend/.env.example apps/backend/.env
 ```
 
-| Variable | Where to find it |
-|---|---|
-| `DATABASE_URL` | Supabase Dashboard → Settings → Database → **Connection String** (use the direct connection on port 5432, not the pooler) |
-| `SUPABASE_JWT_SECRET` | Supabase Dashboard → Settings → API → **JWT Secret** |
-| `SUPABASE_PROJECT_URL` | Supabase Dashboard → Settings → API → **Project URL** |
-| `OPENAI_API_KEY` | [platform.openai.com/api-keys](https://platform.openai.com/api-keys) |
-| `ANTHROPIC_API_KEY` | [console.anthropic.com](https://console.anthropic.com) (optional) |
-| `PORT` | Defaults to `3000` |
+| Variable               | Where to find it                                                                                                          |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`         | Supabase Dashboard → Settings → Database → **Connection String** (use the direct connection on port 5432, not the pooler) |
+| `SUPABASE_JWT_SECRET`  | Supabase Dashboard → Settings → API → **JWT Secret**                                                                      |
+| `SUPABASE_PROJECT_URL` | Supabase Dashboard → Settings → API → **Project URL**                                                                     |
+| `OPENAI_API_KEY`       | [platform.openai.com/api-keys](https://platform.openai.com/api-keys)                                                      |
+| `ANTHROPIC_API_KEY`    | [console.anthropic.com](https://console.anthropic.com) (optional)                                                         |
+| `PORT`                 | Defaults to `3000`                                                                                                        |
 
 ### 4. Run database migrations and seed data
 
@@ -88,12 +88,12 @@ pnpm --filter @language-app/backend db:seed
 cp apps/mobile/.env.local.example apps/mobile/.env.local
 ```
 
-| Variable | Where to find it |
-|---|---|
-| `EXPO_PUBLIC_SUPABASE_URL` | Supabase Dashboard → Settings → API → **Project URL** |
-| `EXPO_PUBLIC_SUPABASE_ANON_KEY` | Supabase Dashboard → Settings → API → **anon / public** key |
-| `EXPO_PUBLIC_BACKEND_URL` | `http://localhost:3000` for local dev. Use your machine's LAN IP (e.g. `http://192.168.1.x:3000`) when testing on a physical device. |
-| `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` | Google Cloud Console → Credentials → OAuth 2.0 Client ID (Web) |
+| Variable                           | Where to find it                                                                                                                     |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `EXPO_PUBLIC_SUPABASE_URL`         | Supabase Dashboard → Settings → API → **Project URL**                                                                                |
+| `EXPO_PUBLIC_SUPABASE_ANON_KEY`    | Supabase Dashboard → Settings → API → **anon / public** key                                                                          |
+| `EXPO_PUBLIC_BACKEND_URL`          | `http://localhost:3000` for local dev. Use your machine's LAN IP (e.g. `http://192.168.1.x:3000`) when testing on a physical device. |
+| `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` | Google Cloud Console → Credentials → OAuth 2.0 Client ID (Web)                                                                       |
 
 #### Supabase Auth configuration
 
@@ -106,21 +106,24 @@ In the Supabase Dashboard → Authentication → Providers:
 
 Expo requires image assets before you can start the app. Place the following in `apps/mobile/assets/`:
 
-| File | Size |
-|---|---|
-| `icon.png` | 1024×1024 |
-| `splash.png` | 1284×2778 (or any portrait ratio) |
-| `adaptive-icon.png` | 1024×1024 |
-| `favicon.png` | 48×48 |
+| File                | Size                              |
+| ------------------- | --------------------------------- |
+| `icon.png`          | 1024×1024                         |
+| `splash.png`        | 1284×2778 (or any portrait ratio) |
+| `adaptive-icon.png` | 1024×1024                         |
+| `favicon.png`       | 48×48                             |
 
 #### Google Sign-In (iOS)
 
 Update `apps/mobile/app.json` — replace the `iosUrlScheme` placeholder with your actual reversed iOS client ID from the Google Cloud Console:
 
 ```json
-["@react-native-google-signin/google-signin", {
-  "iosUrlScheme": "com.googleusercontent.apps.YOUR_IOS_CLIENT_ID"
-}]
+[
+  "@react-native-google-signin/google-signin",
+  {
+    "iosUrlScheme": "com.googleusercontent.apps.YOUR_IOS_CLIENT_ID"
+  }
+]
 ```
 
 ---
@@ -305,10 +308,10 @@ Or add it as a pre-deploy step in your CI/CD pipeline.
 The backend's streaming route ([apps/backend/src/routes/stream.ts](apps/backend/src/routes/stream.ts)) uses `openai("gpt-4o")` by default. To switch or add providers:
 
 ```typescript
-import { anthropic } from "@ai-sdk/anthropic";
+import { anthropic } from '@ai-sdk/anthropic';
 
 // Replace or conditionally select:
-const model = useAnthropic ? anthropic("claude-opus-4-7") : openai("gpt-4o");
+const model = useAnthropic ? anthropic('claude-opus-4-7') : openai('gpt-4o');
 ```
 
 The `ANTHROPIC_API_KEY` env var is already wired up in `src/env.ts`.
