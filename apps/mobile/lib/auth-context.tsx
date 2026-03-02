@@ -36,7 +36,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         session,
         user: session?.user ?? null,
         loading,
-        signOut: () => supabase.auth.signOut(),
+        signOut: async () => {
+          supabase.auth.signOut().catch(e => console.error(e))
+        },
       }}
     >
       {children}
