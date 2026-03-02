@@ -1,0 +1,314 @@
+{
+  "source": "Sogang Korean New Series 2A - Student's Book (Grammar & Vocabulary reference booklet)",
+  "section": "목표 문법 (Target Grammar)",
+  "chapters": [
+    {
+      "unit": 1,
+      "grammar_points": [
+        {
+          "form": "존댓말 ② (-으시-)",
+          "meaning": "Honorific forms built with '-으시-' (e.g. -으세요, -으셨어요, -으실 거예요). They show the speaker's respect for the subject of the sentence, used when that person is older or higher in social status, or when the speaker is not familiar with them. '-으시-' attaches to consonant-final stems and '-시-' to vowel-final stems; with nouns, '-이시-' / '-시-' is used. Five verbs have special honorific forms: 있다→계시다, 먹다→드시다/잡수시다, 마시다→드시다, 자다→주무시다, 말하다→말씀하시다.",
+          "examples": [
+            "A 한국 음식 좋아하세요? B 네, 좋아해요. A 어떤 음식을 제일 좋아하세요? B 갈비요.",
+            "아버지가 전화를 받으셨어요. 어머니가 시장에 가셨어요.",
+            "어머니가 집에 계세요. 어머니가 점심을 드세요. 안녕히 주무셨어요?"
+          ]
+        },
+        {
+          "form": "-아/어 드릴게요",
+          "meaning": "Used to offer a service or help to the listener, meaning 'I will do (some action) for you'. It shows more respect to the listener than '-아/어 줄게요'. The subject is always the first person (the speaker). '-아 드릴게요' is used with stems containing 'ㅏ' or 'ㅗ', '-어 드릴게요' with other stems.",
+          "examples": [
+            "같이 점심 먹으러 가요. 오늘 제가 점심을 사 드릴게요.",
+            "A 사무실 전화번호 좀 가르쳐 주세요. B 네, 가르쳐 드릴게요.",
+            "A 학교 사무실이 어디에 있어요? B 제가 안내해 드릴게요. 이쪽으로 오세요."
+          ]
+        },
+        {
+          "form": "한글 자음 이름 (Korean consonant names)",
+          "meaning": "Every Korean consonant has a name (ㄱ 기역, ㄴ 니은, ㄷ 디귿, ㄹ 리을, ㅁ 미음, ㅂ 비읍, ㅅ 시옷, ㅇ 이응, ㅈ 지읒, ㅊ 치읓, ㅋ 키읔, ㅌ 티읕, ㅍ 피읖, ㅎ 히읗, plus double consonants like ㄲ 쌍기역). Using the names lets you check and confirm the spelling of Korean words quickly and correctly.",
+          "examples": [
+            "A '사랑' 이거 맞아요? B 아니요, 받침이 틀렸어요. 니은이 아니에요. 이응이에요.",
+            "A '사랑' 이렇게 써요? B 네, 맞아요."
+          ]
+        },
+        {
+          "form": "-이/가 아니에요",
+          "meaning": "Used to negate a 'noun + 이다' sentence, meaning 'someone/something is not ...'. '아니다' is the negative of '이다' and the subject marker '-이/가' is used together with it: nouns ending in a consonant take '-이 아니다' and nouns ending in a vowel take '-가 아니다'.",
+          "examples": [
+            "A 저분이 미국 사람이에요? B 아니요, 미국 사람이 아니에요. 영국 사람이에요.",
+            "A 이게 앤디 씨 책이에요? B 아니요, 앤디 씨 책이 아니에요. 투안 씨 책이에요.",
+            "A 이게 소라 씨 모자예요? B 아니요, 소라 씨 모자가 아니에요."
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "grammar_points": [
+        {
+          "form": "-고 있다",
+          "meaning": "Expresses an action in progress or a repeated action, like 'to be doing (something)'. It is usually used with '지금' for actions in progress and with '요즘' for repeated/habitual actions. Always attached directly to the end of a verb stem.",
+          "examples": [
+            "완 씨가 지금 친구하고 통화하고 있어요.",
+            "히로미 씨가 요즘 요리 학원에 다니고 있어요.",
+            "수잔 씨가 방에서 컴퓨터로 영화를 보고 있어요."
+          ]
+        },
+        {
+          "form": "-은 다음에",
+          "meaning": "Used to express doing another action after completing one action ('after doing something'). '-은 다음에' is used with verb stems ending in a consonant and '-ㄴ 다음에' with stems ending in a vowel. The tense is shown at the end of the sentence.",
+          "examples": [
+            "점심을 먹은 다음에 커피를 마셔요.",
+            "창문을 닫은 다음에 에어컨을 켜요.",
+            "수업이 끝난 다음에 아르바이트하러 가야 해요."
+          ]
+        },
+        {
+          "form": "-으려고",
+          "meaning": "Expresses the purpose or intention of an action ('in order to do something'). The subjects of both clauses must be the same, the tense appears at the end of the sentence (not with the future tense), and the following clause cannot be a suggestion or a command.",
+          "examples": [
+            "앤디 씨가 빵을 먹으려고 손을 씻어요.",
+            "미나 씨가 친구를 만나려고 학교 앞에서 기다려요.",
+            "한국 노래를 들으려고 CD를 샀어요."
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "grammar_points": [
+        {
+          "form": "-을 때",
+          "meaning": "Expresses the time or occurrence of a particular action or state, like 'when' or 'while'. Used with verbs, adjectives, and '있다/없다'; '-을 때' attaches to consonant-final stems and '-ㄹ 때' to vowel-final stems. Note: '때' combined with certain nouns (저녁, 점심, 방학, 휴가) expresses a set time, e.g. '방학 때'.",
+          "examples": [
+            "보통 학교에 올 때 지하철을 타요.",
+            "중국에서 살 때 여행을 많이 했어요.",
+            "음악을 들을 때 기분이 좋아요."
+          ]
+        },
+        {
+          "form": "-기 전에",
+          "meaning": "Expresses an action that is done or occurs before another action ('before doing something'). Always attached directly to the end of a verb stem; the tense is shown at the end of the sentence.",
+          "examples": [
+            "음식을 먹기 전에 손을 씻어요.",
+            "히로미 씨가 한국에 오기 전에 방송국에서 일했어요.",
+            "놀러 가기 전에 숙제를 끝내요."
+          ]
+        },
+        {
+          "form": "-아/어서 ②",
+          "meaning": "Used to express doing one action and then a second action, where the second action happens after and in connection with the first (e.g. going somewhere and doing something there). Usually used with verbs such as 가다, 오다, 일어나다, 만나다, 전화하다. The tense is shown at the end of the sentence.",
+          "examples": [
+            "집에 가서 숙제해요.",
+            "내일 히로미 씨한테 전화해서 약속 장소를 말해 줄 거예요.",
+            "친구를 만나서 같이 점심 먹어요."
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "grammar_points": [
+        {
+          "form": "-으면",
+          "meaning": "Indicates a condition or supposition, like 'if-then' or 'when-then'. Used with verbs, adjectives, noun+이다, and '있다/없다': '-으면' attaches to consonant-final stems, '-면' to vowel-final stems ('-이면'/'-면' with nouns). If the main clause is in the past, '-을 때' should be used instead of '-으면'.",
+          "examples": [
+            "오랫동안 책을 읽으면 눈이 아파요.",
+            "물건이 싸면 살 거예요. 하지만 비싸면 사지 않을 거예요.",
+            "중학생이면 그 영화를 볼 수 없어요."
+          ]
+        },
+        {
+          "form": "-을까요? ②",
+          "meaning": "Used to ask someone's supposition about a certain matter or fact, like 'Do you think ...?' or 'Will it be ...?'. Used with verbs, adjectives, and '있다/없다'; '-을까요?' with consonant-final stems, '-ㄹ까요?' with vowel-final stems, and 'noun + 일까요?' with nouns.",
+          "examples": [
+            "이따가 책을 사러 가려고 해요. 그런데 서점이 몇 시까지 문을 열까요?",
+            "큰 가방을 하나 사고 싶어요. 어디에서 사면 쌀까요?",
+            "미국 친구한테 전화해야 해요. 미국 뉴욕은 지금 몇 시일까요?"
+          ]
+        },
+        {
+          "form": "-을 거예요 ②",
+          "meaning": "Indicates the speaker's supposition about what something is probably like or what someone else is probably doing, thinking, or feeling ('It will probably be ...' / '(Someone) will probably do ...'). Used with verbs, adjectives, and '있다/없다'; nouns take '-일 거예요'.",
+          "examples": [
+            "A 토요일에 도서관이 몇 시에 문을 닫을까요? B 아마 5시에 닫을 거예요.",
+            "A 두꺼운 코트를 사고 싶어요. 어디에서 사면 쌀까요? B 동대문 시장이 제일 쌀 거예요.",
+            "A 터키 앙카라는 지금 몇 시일까요? B 오후 3시일 거예요."
+          ]
+        },
+        {
+          "form": "-다가 ①",
+          "meaning": "Expresses an action in progress before a change of actions occurs (doing one thing and then switching to another). Always attached to the end of a verb stem; the tense is shown at the end of the sentence.",
+          "examples": [
+            "A 지훈 씨, 이 근처에 은행 있어요? B 네, 이 길로 쭉 가다가 사거리에서 왼쪽으로 가세요.",
+            "어제 저녁에 숙제하다가 친구를 만나러 나갔어요.",
+            "TV 보다가 공부해요."
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "grammar_points": [
+        {
+          "form": "-는 것",
+          "meaning": "Changes verbs into noun-like subjects or objects of a sentence ('doing something'). Always attached directly to the end of a verb stem. In speech, '것이' is usually shortened to '게', '것을' to '걸', and '것은' to '건'.",
+          "examples": [
+            "한국말로 이야기하는 것이 재미있어요.",
+            "좋은 하숙집을 찾는 것이 어려워요.",
+            "저는 밤 늦게 영화 보는 것을 좋아해요."
+          ]
+        },
+        {
+          "form": "-기로 했어요 ①",
+          "meaning": "Expresses an appointment or a promise made with someone else ('to promise to do something'). It is usually in the past tense because it describes an appointment made in the past, although the plan itself will take place in the future. Always attached directly to the end of a verb stem.",
+          "examples": [
+            "주말에 친구들하고 놀기로 했어요.",
+            "오늘 오후에 소라하고 같이 대학로에 가서 연극을 보기로 했어요."
+          ]
+        },
+        {
+          "form": "-으니까 ①",
+          "meaning": "Expresses a reason for an action or state ('since' / 'because'); the first clause gives the reason and the second the result. Unlike '-아/어서', it can combine with the past tense marker ('-았/었으니까') and the following clause can be a command or suggestion.",
+          "examples": [
+            "한스 씨는 매일 신문을 읽으니까 아는 것이 많아요.",
+            "오늘은 바쁘니까 주말에 만나는 게 어때요?",
+            "주중에 너무 바빴으니까 이번 주말에는 푹 쉬고 싶어요."
+          ]
+        },
+        {
+          "form": "-읍시다",
+          "meaning": "Expresses a suggestion or proposition, like 'Let's do (something)'; similar to '-을까요?', '같이 ... -아/어요', or '-는 게 어때요?'. '-읍시다' is used with consonant-final verb stems and '-ㅂ시다' with vowel-final stems. The negative form is '-지 맙시다'. It is also used to accept another person's suggestion.",
+          "examples": [
+            "A 어디에서 만날까요? B 도서관 앞에서 만납시다.",
+            "비가 오니까 밖에 나가지 맙시다.",
+            "A 무슨 영화 볼까요? B 〈태극기〉를 보는 게 어때요? A 좋아요. 〈태극기〉를 봅시다."
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "grammar_points": [
+        {
+          "form": "-아/어도 되다",
+          "meaning": "Used to ask for or give permission to do something, like 'may I do (something)' or '(someone) may do (something)'. '-아도 되다' is used with stems containing 'ㅏ' or 'ㅗ' and '-어도 되다' with other stems. It can also express something which is allowed conventionally or socially.",
+          "examples": [
+            "A 이 사과를 먹어도 돼요? B 그럼요, 먹어도 돼요.",
+            "A 앤디 씨, 집에 늦게 전화해도 돼요? B 네, 늦게 전화해도 돼요.",
+            "한국에서는 찌개 하나를 여러 사람이 같이 먹어도 돼요."
+          ]
+        },
+        {
+          "form": "-으면 안 되다",
+          "meaning": "Expresses a refusal of permission or a prohibition, like '(someone) may not do (something)'. '-으면 안 되다' is used with consonant-final stems and '-면 안 되다' with vowel-final stems. It can also express something not allowed conventionally or socially.",
+          "examples": [
+            "여기 앉으면 안 돼요.",
+            "A 여기에서 담배를 피워도 돼요? B 아니요, 피우면 안 돼요.",
+            "한국 사람 집에 신발을 신고 들어가면 안 돼요."
+          ]
+        },
+        {
+          "form": "-은데요, -는데요",
+          "meaning": "Used to convey information about a situation and wait for the listener's response, or to reject a request politely (it softens a phrase compared with '-아/어요'). '-은데요/-ㄴ데요' is used with adjectives, '-는데요' with verbs and '있다/없다', '-인데요' with nouns, and '-았/었는데요' for the past.",
+          "examples": [
+            "[사무실] 학생: 김 선생님 계세요? 직원: 식사하러 나가셨는데요.",
+            "앤디: 주말 오후에 시간 있어요? 미나: 주말에는 영화 보러 가는데요.",
+            "A 지금 통화할 수 있어요? B 지금 회의 시간인데요."
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 7,
+      "grammar_points": [
+        {
+          "form": "-아/어 드릴까요?",
+          "meaning": "Used to offer help or a favor for the listener ('Would you like me to do ...?' / 'Shall I do ...?'), and to ask what the listener would like the speaker to do. '-아 드릴까요?' is used with stems containing 'ㅏ' or 'ㅗ', '-어 드릴까요?' with other stems. The answer can be '-아/어 주세요'. 'Noun + 드릴까요?' is used to offer something to the listener.",
+          "examples": [
+            "A 가방을 들어 드릴까요? B 네, 좀 들어 주세요. 감사합니다.",
+            "[백화점] 점원: 무엇을 도와 드릴까요? 손님: 긴 치마 있어요? 점원: 무슨 색으로 보여 드릴까요? 손님: 까만색으로 보여 주세요.",
+            "A 커피 드릴까요? B 네, 감사합니다."
+          ]
+        },
+        {
+          "form": "이, 저, 그",
+          "meaning": "Demonstratives used to indicate a person or object: '이' for something close to the speaker, '저' for something away from both speaker and listener, '그' for something close to the listener or something previously mentioned that is not present. Combined with '것' they form 이것/저것/그것, often shortened with markers to 이게/이걸/이건 etc. The same location rule applies to 여기/저기/거기, 이런/저런/그런, 이렇게/저렇게/그렇게.",
+          "examples": [
+            "이것 좀 보세요. 아주 예뻐요. 저것이 뭐예요?",
+            "어제 교실에서 지갑을 잃어버렸어요. 그런데 아직도 그 지갑을 못 찾았어요.",
+            "A 존 씨가 지금 한국에 있어요? B 아니요, 그분은 고향에 돌아갔어요."
+          ]
+        },
+        {
+          "form": "색깔 (Colors)",
+          "meaning": "Color vocabulary and the 'ㅎ irregular' color adjectives (그렇다, 빨갛다, 파랗다, 노랗다, 까맣다, 하얗다). When these stems are followed by '-은, -으면, -을까요?', the 'ㅎ' and the '으' are dropped (빨갛다 → 빨간, 빨가면); when followed by '-아/어요', the 'ㅎ' is deleted and the vowels combine into '-애요/-얘요' (빨개요, 하얘요).",
+          "examples": ["까만색으로 보여 주세요.", "와! 밤에 눈이 왔어요. 밖이 모두 하얘요."]
+        }
+      ]
+    },
+    {
+      "unit": 8,
+      "grammar_points": [
+        {
+          "form": "-아/어 주시겠어요?",
+          "meaning": "Used to ask the listener to perform an action, like 'Would you do (some action) for me, please?'; a more polite version of '-아/어 주세요'. A positive response uses '-아/어 드릴게요'. '-아 주시겠어요?' is used with stems containing 'ㅏ' or 'ㅗ', '-어 주시겠어요?' with other stems. Inserting the adverb '좀' makes the request sound even more polite.",
+          "examples": [
+            "A 문 좀 닫아 주시겠어요? B 네, 닫아 드릴게요.",
+            "A 독일어 좀 가르쳐 주시겠어요? B 네, 가르쳐 드릴게요.",
+            "A 죄송하지만 펜 좀 빌려 주시겠어요? B 네, 여기 있어요."
+          ]
+        },
+        {
+          "form": "간접화법 ① (형용사) -다고 하다",
+          "meaning": "Reported speech form used to quote what someone said when the predicate of the quoted speech is an adjective (or 있다/없다) in the present tense: the adjective stem + '-다고 하다'. '-다고 해요' can also express a well-known fact or rumor.",
+          "examples": [
+            "수잔: \"기분이 좋아요.\" → 수잔 씨가 기분이 좋다고 했어요.",
+            "제니: \"요즘 바쁘지 않아요.\" → 제니 씨가 요즘 바쁘지 않다고 했어요.",
+            "소라: \"지금 시간이 있어요.\" → 소라 씨가 지금 시간이 있다고 했어요."
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 9,
+      "grammar_points": [
+        {
+          "form": "간접화법 ② (동사) -ㄴ/는다고 하다",
+          "meaning": "Reported speech form used to quote what someone said when the predicate of the quoted speech is a verb in the present tense in a statement: '-는다고 하다' with consonant-final verb stems and '-ㄴ다고 하다' with vowel-final stems.",
+          "examples": [
+            "앤디: \"책을 읽어요.\" → 앤디 씨가 책을 읽는다고 했어요.",
+            "소라: \"지금 비가 와요.\" → 소라 씨가 지금 비가 온다고 했어요.",
+            "이리나: \"요즘 밥을 잘 먹지 않아요.\" → 이리나 씨가 요즘 밥을 잘 먹지 않는다고 했어요."
+          ]
+        },
+        {
+          "form": "(명사) -이라고 하다",
+          "meaning": "Reported speech form used to quote what someone said when the predicate of the quoted speech is 'noun + 이다' or '아니다' in the present tense: '-이라고 하다' combines with nouns ending in a consonant, '-라고 하다' with nouns ending in a vowel or with '아니다'.",
+          "examples": [
+            "리엔: \"지금 2시 반이에요.\" → 리엔 씨가 지금 2시 반이라고 했어요.",
+            "데니: \"교포예요.\" → 데니 씨가 교포라고 했어요.",
+            "제임스: \"미국 사람이 아니에요.\" → 제임스 씨가 미국 사람이 아니라고 했어요."
+          ]
+        },
+        {
+          "form": "-았/었다고 하다",
+          "meaning": "Reported speech form used to quote a statement in the past tense; used with verbs, adjectives, noun+이다, and '있다/없다'. '-았다고 하다' is used when the stem contains 'ㅏ' or 'ㅗ', '-었다고 하다' with other stems.",
+          "examples": [
+            "제니: \"어제 헬스클럽에 갔어요.\" → 제니 씨가 어제 헬스클럽에 갔다고 했어요.",
+            "소라: \"점심을 안 먹었어요.\" → 소라 씨가 점심을 안 먹었다고 했어요.",
+            "한스: \"어제 피곤했어요.\" → 한스 씨가 어제 피곤했다고 했어요."
+          ]
+        },
+        {
+          "form": "-을 거라고 하다",
+          "meaning": "Reported speech form used to quote statements about the future: '-을 거라고 하다' is used with stems ending in a consonant and '-ㄹ 거라고 하다' with stems ending in a vowel.",
+          "examples": [
+            "소라: \"지금 신촌에 가면 사람이 많을 거예요.\" → 소라 씨가 지금 신촌에 가면 사람이 많을 거라고 했어요.",
+            "제니: \"오후에 극장에 갈 거예요.\" → 제니 씨가 오후에 극장에 갈 거라고 했어요."
+          ]
+        }
+      ]
+    }
+  ]
+}

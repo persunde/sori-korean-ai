@@ -1,0 +1,618 @@
+{
+  "source": "Sogang Korean New Series 2A - Student's Book (Grammar & Vocabulary reference booklet)",
+  "section": "목표 단어·표현 (Target Vocabulary & Expressions)",
+  "pos_legend": {
+    "noun": "명사",
+    "verb": "동사",
+    "adjective": "형용사",
+    "adverb": "부사",
+    "expression": "기타·표현 (phrase/expression)"
+  },
+  "chapters": [
+    {
+      "unit": 1,
+      "words": [
+        { "korean": "(-에) 다니다", "english": "to attend", "pos": "verb" },
+        { "korean": "알리다", "english": "to inform", "pos": "verb" },
+        { "korean": "연락처", "english": "contact information", "pos": "noun" },
+        { "korean": "이메일 주소", "english": "e-mail address", "pos": "noun" },
+        {
+          "korean": "이름이 어떻게 되세요?",
+          "english": "What is your name? (polite)",
+          "pos": "expression"
+        },
+        {
+          "korean": "어느 나라에서 오셨어요?",
+          "english": "Where are you from?",
+          "pos": "expression"
+        },
+        { "korean": "잠깐만요.", "english": "Just a moment.", "pos": "expression" },
+        { "korean": "처음 뵙겠습니다.", "english": "How do you do? (polite)", "pos": "expression" },
+        {
+          "korean": "무슨 일 하세요?",
+          "english": "What do you do for a living?",
+          "pos": "expression"
+        },
+        { "korean": "농구하다", "english": "to play basketball", "pos": "verb" },
+        { "korean": "사귀다", "english": "to get to know (a person)", "pos": "verb" },
+        { "korean": "전공하다", "english": "to major in, to specialize in", "pos": "verb" },
+        { "korean": "아름답다", "english": "to be beautiful", "pos": "adjective" },
+        { "korean": "친절하다", "english": "to be kind", "pos": "adjective" },
+        {
+          "korean": "편하다",
+          "english": "to be convenient, to be comfortable",
+          "pos": "adjective"
+        },
+        { "korean": "고향", "english": "hometown", "pos": "noun" },
+        { "korean": "도시", "english": "city", "pos": "noun" },
+        { "korean": "모두", "english": "all, every", "pos": "noun" },
+        { "korean": "문화", "english": "culture", "pos": "noun" },
+        { "korean": "이제", "english": "now", "pos": "adverb" },
+        { "korean": "취미", "english": "hobby, interest", "pos": "noun" },
+        { "korean": "다시", "english": "again, repeat", "pos": "adverb" },
+        { "korean": "제일", "english": "the -est (most)", "pos": "adverb" },
+        { "korean": "또", "english": "also, too", "pos": "adverb" },
+        { "korean": "하지만", "english": "but", "pos": "adverb" },
+        {
+          "korean": "아직 잘 못해요.",
+          "english": "I can't do (something) well yet.",
+          "pos": "expression"
+        },
+        { "korean": "참 좋아요.", "english": "It's really good.", "pos": "expression" },
+        { "korean": "구경하다", "english": "to look around", "pos": "verb" },
+        { "korean": "5개월", "english": "five months", "pos": "noun" },
+        { "korean": "한 달", "english": "one month", "pos": "noun" },
+        { "korean": "1주일", "english": "one week", "pos": "noun" },
+        { "korean": "친척", "english": "relative", "pos": "noun" },
+        { "korean": "여기저기", "english": "here and there", "pos": "noun" },
+        { "korean": "들어오세요.", "english": "Come in please.", "pos": "expression" },
+        { "korean": "수고하셨습니다.", "english": "Good job!, Good work!", "pos": "expression" },
+        { "korean": "여기 앉으세요.", "english": "Please sit here.", "pos": "expression" },
+        { "korean": "죄송합니다.", "english": "I'm sorry.", "pos": "expression" }
+      ]
+    },
+    {
+      "unit": 2,
+      "words": [
+        { "korean": "복습하다", "english": "to review", "pos": "verb" },
+        { "korean": "예습하다", "english": "to preview", "pos": "verb" },
+        { "korean": "조깅하다", "english": "to jog", "pos": "verb" },
+        { "korean": "준비하다", "english": "to prepare", "pos": "verb" },
+        { "korean": "통화하다", "english": "to talk on the phone", "pos": "verb" },
+        { "korean": "회의하다", "english": "to have a meeting (for work)", "pos": "verb" },
+        { "korean": "대학원", "english": "graduate school", "pos": "noun" },
+        { "korean": "통역", "english": "interpretation", "pos": "noun" },
+        { "korean": "이따가", "english": "a little later (within a day)", "pos": "adverb" },
+        { "korean": "단어를 외우다", "english": "to memorize words", "pos": "verb" },
+        { "korean": "식당을 하다", "english": "to run a restaurant", "pos": "verb" },
+        { "korean": "이메일을 확인하다", "english": "to check email", "pos": "verb" },
+        { "korean": "일을 다 하다", "english": "to finish all work", "pos": "verb" },
+        { "korean": "회사에 들어가다", "english": "to apply for a job", "pos": "verb" },
+        { "korean": "알겠어요.", "english": "I see.", "pos": "expression" },
+        {
+          "korean": "웬일이세요?",
+          "english": "What brings you here?, What are you doing here?",
+          "pos": "expression"
+        },
+        {
+          "korean": "A 죄송해요. B 아니에요.",
+          "english": "A: I'm sorry. B: That's okay.",
+          "pos": "expression"
+        },
+        { "korean": "그만두다", "english": "to quit (one's job)", "pos": "verb" },
+        { "korean": "놀라다", "english": "to be surprised", "pos": "verb" },
+        { "korean": "알아보다", "english": "to look into", "pos": "verb" },
+        { "korean": "졸리다", "english": "to be sleepy", "pos": "verb" },
+        { "korean": "지각하다", "english": "to be late", "pos": "verb" },
+        { "korean": "화가 나다", "english": "to be angry", "pos": "verb" },
+        { "korean": "사무실", "english": "office", "pos": "noun" },
+        { "korean": "사장님", "english": "the president of a company", "pos": "noun" },
+        { "korean": "스물 아홉 살", "english": "twenty nine years old", "pos": "noun" },
+        { "korean": "알람 소리", "english": "alarm sound", "pos": "noun" },
+        { "korean": "드디어", "english": "finally", "pos": "adverb" },
+        { "korean": "깜짝 놀라다", "english": "to be startled", "pos": "verb" },
+        { "korean": "눈을 뜨다", "english": "to open one's eyes", "pos": "verb" },
+        { "korean": "버스에서 내리다", "english": "to get off the bus", "pos": "verb" },
+        { "korean": "알람시계를 맞추다", "english": "to set an alarm clock", "pos": "verb" },
+        { "korean": "등록하다", "english": "to register", "pos": "verb" },
+        { "korean": "말하기", "english": "speaking", "pos": "noun" },
+        { "korean": "매일", "english": "every day", "pos": "adverb" },
+        { "korean": "아이", "english": "child", "pos": "noun" },
+        { "korean": "어른", "english": "adult", "pos": "noun" },
+        { "korean": "올해", "english": "this year", "pos": "noun" },
+        { "korean": "주중", "english": "weekdays", "pos": "noun" },
+        { "korean": "학원", "english": "academy (private institute)", "pos": "noun" },
+        { "korean": "둘 다", "english": "both", "pos": "expression" },
+        { "korean": "수업을 듣다", "english": "to take a class", "pos": "verb" },
+        { "korean": "그럼요.", "english": "Of course.", "pos": "expression" },
+        { "korean": "저도요.", "english": "Me, too.", "pos": "expression" }
+      ]
+    },
+    {
+      "unit": 3,
+      "words": [
+        { "korean": "놀다", "english": "to play", "pos": "verb" },
+        { "korean": "돌아오다", "english": "to come back", "pos": "verb" },
+        { "korean": "떠나다", "english": "to depart, to leave", "pos": "verb" },
+        { "korean": "빨래하다", "english": "to wash clothes, to do one's laundry", "pos": "verb" },
+        { "korean": "사업하다", "english": "to do business", "pos": "verb" },
+        { "korean": "정리하다", "english": "to put in order", "pos": "verb" },
+        { "korean": "간식", "english": "snack", "pos": "noun" },
+        { "korean": "방송국", "english": "broadcasting company", "pos": "noun" },
+        {
+          "korean": "(-이/가) 고장나다",
+          "english": "to be out of order, to have broken down",
+          "pos": "verb"
+        },
+        { "korean": "대학교에 다니다", "english": "to go to college", "pos": "verb" },
+        { "korean": "한강대교를 지나다", "english": "to go over Han-gang Bridge", "pos": "verb" },
+        { "korean": "길이 막혀요.", "english": "The traffic is jammed.", "pos": "expression" },
+        { "korean": "스트레칭하다", "english": "to stretch, to do some stretching", "pos": "verb" },
+        { "korean": "씻다", "english": "to wash (a part of one's body)", "pos": "verb" },
+        { "korean": "인사하다", "english": "to greet", "pos": "verb" },
+        { "korean": "깨끗하다", "english": "to be clean", "pos": "adjective" },
+        { "korean": "중요하다", "english": "to be important", "pos": "adjective" },
+        { "korean": "손", "english": "hand", "pos": "noun" },
+        { "korean": "여러 가지", "english": "various kinds", "pos": "noun" },
+        { "korean": "언제나", "english": "all the time", "pos": "adverb" },
+        { "korean": "자주", "english": "often", "pos": "adverb" },
+        { "korean": "항상", "english": "always", "pos": "adverb" },
+        { "korean": "계단으로 올라가다", "english": "to go up the stairs", "pos": "verb" },
+        { "korean": "엘리베이터를 타다", "english": "to take an elevator", "pos": "verb" },
+        { "korean": "이를 닦다", "english": "to brush one's teeth", "pos": "verb" },
+        {
+          "korean": "다녀오겠습니다.",
+          "english": "I'll be back. (polite expression used when going out for a period of time)",
+          "pos": "expression"
+        },
+        {
+          "korean": "다녀왔습니다.",
+          "english": "I'm home. (polite expression used when returning after going somewhere)",
+          "pos": "expression"
+        },
+        {
+          "korean": "안녕히 주무세요.",
+          "english": "Good night., Sleep well. (polite)",
+          "pos": "expression"
+        },
+        {
+          "korean": "안녕히 주무셨어요?",
+          "english": "Good morning., Did you sleep well? (polite)",
+          "pos": "expression"
+        },
+        {
+          "korean": "잘 먹겠습니다.",
+          "english": "It looks delicious. (polite expression used before eating; literally 'I will eat well')",
+          "pos": "expression"
+        },
+        {
+          "korean": "잘 먹었습니다.",
+          "english": "That was delicious. (polite expression used after finishing a meal; literally 'I ate well')",
+          "pos": "expression"
+        },
+        { "korean": "나오다", "english": "to come out", "pos": "verb" },
+        { "korean": "뛰어내리다", "english": "to jump down", "pos": "verb" },
+        { "korean": "무섭다", "english": "to be scared, to be scary", "pos": "adjective" },
+        { "korean": "위험하다", "english": "to be dangerous", "pos": "adjective" },
+        { "korean": "놀이공원", "english": "an amusement park", "pos": "noun" },
+        { "korean": "동물원", "english": "zoo", "pos": "noun" },
+        { "korean": "진짜", "english": "really", "pos": "adverb" },
+        {
+          "korean": "문을 열다",
+          "english": "to be open (to commence trading for the day)",
+          "pos": "verb"
+        },
+        {
+          "korean": "주말 잘 보냈어요?",
+          "english": "Did you have a good weekend?",
+          "pos": "expression"
+        },
+        {
+          "korean": "마음에 들다",
+          "english": "to like something, to be of one's taste",
+          "pos": "verb"
+        },
+        { "korean": "마중 나가다", "english": "to go out to greet (someone)", "pos": "verb" },
+        { "korean": "전화를 받다", "english": "to answer a phone call", "pos": "verb" },
+        { "korean": "문제가 생겼습니다.", "english": "A problem came up.", "pos": "expression" }
+      ]
+    },
+    {
+      "unit": 4,
+      "words": [
+        { "korean": "건너편", "english": "the opposite side", "pos": "noun" },
+        { "korean": "꽃집", "english": "flower shop", "pos": "noun" },
+        { "korean": "사거리", "english": "intersection (of four streets)", "pos": "noun" },
+        { "korean": "사진관", "english": "photography studio", "pos": "noun" },
+        { "korean": "주유소", "english": "gas station", "pos": "noun" },
+        { "korean": "주차장", "english": "parking lot", "pos": "noun" },
+        { "korean": "편의점", "english": "convenience store", "pos": "noun" },
+        { "korean": "화장품 가게", "english": "cosmetics store", "pos": "noun" },
+        { "korean": "그러니까", "english": "so", "pos": "adverb" },
+        { "korean": "쭉 가다", "english": "to go straight", "pos": "verb" },
+        { "korean": "저기 죄송한데요.", "english": "I am sorry, but...", "pos": "expression" },
+        { "korean": "차가 밀려요.", "english": "The traffic is heavy.", "pos": "expression" },
+        { "korean": "고민하다", "english": "to fret over, to worry", "pos": "verb" },
+        { "korean": "(-이/가) 생각나다", "english": "to think of (something)", "pos": "verb" },
+        {
+          "korean": "(-에) 초대하다",
+          "english": "to invite (someone to somewhere)",
+          "pos": "verb"
+        },
+        { "korean": "추천하다", "english": "to recommend", "pos": "verb" },
+        { "korean": "선물", "english": "present, gift", "pos": "noun" },
+        { "korean": "스카프", "english": "scarf", "pos": "noun" },
+        { "korean": "향수", "english": "perfume", "pos": "noun" },
+        { "korean": "(-으로) 들어가다", "english": "to go into", "pos": "verb" },
+        { "korean": "세우다", "english": "to stop (a car)", "pos": "verb" },
+        { "korean": "기차역", "english": "train station", "pos": "noun" },
+        { "korean": "신호등", "english": "traffic light", "pos": "noun" },
+        { "korean": "옆길", "english": "side street", "pos": "noun" },
+        { "korean": "정문", "english": "the front gate", "pos": "noun" },
+        { "korean": "첫 번째", "english": "the first", "pos": "noun" },
+        {
+          "korean": "퇴근 시간",
+          "english": "the time one leaves the office for the day, evening rush hour",
+          "pos": "noun"
+        },
+        { "korean": "택시 기사", "english": "taxi driver", "pos": "noun" },
+        { "korean": "횡단보도", "english": "crosswalk, pedestrian crossing", "pos": "noun" },
+        {
+          "korean": "저기",
+          "english": "there, over there (within a visible distance)",
+          "pos": "adverb"
+        },
+        { "korean": "큰길이 나오다", "english": "to come out onto a big street", "pos": "verb" },
+        { "korean": "그 다음은요?", "english": "And then?", "pos": "expression" },
+        {
+          "korean": "다 왔습니다.",
+          "english": "We've arrived. / Here we are.",
+          "pos": "expression"
+        },
+        { "korean": "여기요.", "english": "Here you are.", "pos": "expression" }
+      ]
+    },
+    {
+      "unit": 5,
+      "words": [
+        { "korean": "자전거", "english": "bicycle", "pos": "noun" },
+        { "korean": "전시회", "english": "exhibition", "pos": "noun" },
+        { "korean": "휴일", "english": "holiday", "pos": "noun" },
+        {
+          "korean": "놀이 기구를 타다",
+          "english": "to go on a ride at an amusement park",
+          "pos": "verb"
+        },
+        { "korean": "배드민턴을 치다", "english": "to play badminton", "pos": "verb" },
+        { "korean": "스케이트를 타다", "english": "to skate", "pos": "verb" },
+        { "korean": "할 일이 많다", "english": "to have a lot of work to do", "pos": "expression" },
+        { "korean": "신나다", "english": "to be excited and very happy", "pos": "verb" },
+        { "korean": "동아리", "english": "school club", "pos": "noun" },
+        { "korean": "라틴 댄스", "english": "Latin dance", "pos": "noun" },
+        { "korean": "만화 영화", "english": "animated movie", "pos": "noun" },
+        { "korean": "헬스클럽", "english": "health club, gym", "pos": "noun" },
+        { "korean": "시간이 나다", "english": "to have free time", "pos": "verb" },
+        { "korean": "유명하다", "english": "to be famous", "pos": "adjective" },
+        { "korean": "인기", "english": "popularity (for a person)", "pos": "noun" },
+        { "korean": "포스터", "english": "poster", "pos": "noun" },
+        { "korean": "표", "english": "ticket", "pos": "noun" },
+        { "korean": "회", "english": "showing, show times", "pos": "noun" },
+        {
+          "korean": "그 영화에 누가 나와요?",
+          "english": "Who is in the movie?",
+          "pos": "expression"
+        },
+        { "korean": "다 팔렸어요.", "english": "They are sold out.", "pos": "expression" },
+        { "korean": "뭐라고요?", "english": "What (did you say)?", "pos": "expression" },
+        { "korean": "어떻게 하지요?", "english": "What should I do?", "pos": "expression" }
+      ]
+    },
+    {
+      "unit": 6,
+      "words": [
+        { "korean": "갖다 주다", "english": "to bring/take something to someone", "pos": "verb" },
+        {
+          "korean": "결석하다",
+          "english": "to be absent from class (used for students)",
+          "pos": "verb"
+        },
+        { "korean": "붙이다", "english": "to stick on", "pos": "verb" },
+        { "korean": "사용하다", "english": "to use", "pos": "verb" },
+        { "korean": "연기하다", "english": "to delay, to postpone", "pos": "verb" },
+        { "korean": "광고", "english": "advertisement", "pos": "noun" },
+        { "korean": "그날", "english": "that day", "pos": "noun" },
+        { "korean": "날짜", "english": "date", "pos": "noun" },
+        { "korean": "메모지", "english": "memo pad", "pos": "noun" },
+        { "korean": "안내 책자", "english": "an information guidebook", "pos": "noun" },
+        { "korean": "팩스", "english": "fax", "pos": "noun" },
+        { "korean": "프린터", "english": "printer", "pos": "noun" },
+        { "korean": "휴게실", "english": "lounge, common room", "pos": "noun" },
+        { "korean": "숙제를 내다", "english": "to hand in one's homework", "pos": "verb" },
+        { "korean": "출장을 가다", "english": "to go on a business trip", "pos": "verb" },
+        {
+          "korean": "팩스가 안 되는데요.",
+          "english": "The fax won't go through.",
+          "pos": "expression"
+        },
+        {
+          "korean": "할 수 없지요.",
+          "english": "We have no choice., It can't be helped.",
+          "pos": "expression"
+        },
+        { "korean": "(-이/가) 필요하다", "english": "to need", "pos": "adjective" },
+        { "korean": "개인 접시", "english": "one's own plate", "pos": "noun" },
+        { "korean": "국", "english": "soup", "pos": "noun" },
+        { "korean": "무료", "english": "free of charge", "pos": "noun" },
+        { "korean": "반찬", "english": "side dishes", "pos": "noun" },
+        { "korean": "밥", "english": "boiled rice", "pos": "noun" },
+        { "korean": "숟가락", "english": "spoon", "pos": "noun" },
+        { "korean": "식탁", "english": "(dining) table", "pos": "noun" },
+        { "korean": "예의", "english": "courtesy, etiquette", "pos": "noun" },
+        { "korean": "젓가락", "english": "chopsticks", "pos": "noun" },
+        { "korean": "찌개", "english": "stew", "pos": "noun" },
+        { "korean": "그러면", "english": "then", "pos": "adverb" },
+        { "korean": "나이가 어리다", "english": "to be young", "pos": "adjective" },
+        { "korean": "손에 들다", "english": "to hold in (one's) hand", "pos": "verb" },
+        { "korean": "음식이 나오다", "english": "to bring food out", "pos": "verb" },
+        { "korean": "자리에서 일어나다", "english": "to get up from a seat", "pos": "verb" },
+        { "korean": "코를 풀다", "english": "to blow one's nose", "pos": "verb" },
+        { "korean": "개인 수업", "english": "private tutoring", "pos": "noun" },
+        { "korean": "공연", "english": "performance", "pos": "noun" },
+        { "korean": "규칙", "english": "rule, regulation", "pos": "noun" },
+        { "korean": "분위기", "english": "atmosphere (of a place/person)", "pos": "noun" },
+        { "korean": "선택", "english": "choice, option", "pos": "noun" },
+        { "korean": "스무 시간", "english": "twenty hours", "pos": "noun" },
+        { "korean": "연극", "english": "play", "pos": "noun" },
+        { "korean": "졸업식", "english": "graduation ceremony", "pos": "noun" },
+        { "korean": "수업을 듣다", "english": "to take a class", "pos": "verb" },
+        { "korean": "20% 이상", "english": "more than 20%", "pos": "expression" },
+        {
+          "korean": "분위기가 자유로워요.",
+          "english": "The atmosphere is easy going.",
+          "pos": "expression"
+        }
+      ]
+    },
+    {
+      "unit": 7,
+      "words": [
+        { "korean": "과일", "english": "fruit", "pos": "noun" },
+        { "korean": "당근", "english": "carrot", "pos": "noun" },
+        { "korean": "딸기", "english": "strawberry", "pos": "noun" },
+        { "korean": "마리", "english": "counter for fish or animals", "pos": "noun" },
+        { "korean": "생선", "english": "fish", "pos": "noun" },
+        { "korean": "반바지", "english": "shorts", "pos": "noun" },
+        { "korean": "반팔 티셔츠", "english": "short-sleeved T-shirt", "pos": "noun" },
+        { "korean": "배", "english": "pear", "pos": "noun" },
+        { "korean": "손님", "english": "customer", "pos": "noun" },
+        { "korean": "스웨터", "english": "sweater", "pos": "noun" },
+        { "korean": "아줌마", "english": "title used for a middle-aged woman", "pos": "noun" },
+        { "korean": "야채", "english": "vegetable", "pos": "noun" },
+        { "korean": "오이", "english": "cucumber", "pos": "noun" },
+        { "korean": "오징어", "english": "squid", "pos": "noun" },
+        { "korean": "점원", "english": "salesperson, shop assistant", "pos": "noun" },
+        { "korean": "굽이 높다", "english": "high-heeled", "pos": "adjective" },
+        { "korean": "(-한테) 잘 어울리다", "english": "to suit (a person)", "pos": "verb" },
+        {
+          "korean": "무슨 색으로 보여 드릴까요?",
+          "english": "What color shall I show you?",
+          "pos": "expression"
+        },
+        { "korean": "뭐 찾으세요?", "english": "What are you looking for?", "pos": "expression" },
+        {
+          "korean": "사이즈가 어떻게 되세요?",
+          "english": "What size do you wear?",
+          "pos": "expression"
+        },
+        {
+          "korean": "얼마나 드릴까요?",
+          "english": "How many/much should I give you?",
+          "pos": "expression"
+        },
+        {
+          "korean": "이거 어떠세요?",
+          "english": "How about this one?, How do you like this one?",
+          "pos": "expression"
+        },
+        { "korean": "이걸로 주세요.", "english": "Please give me this one.", "pos": "expression" },
+        { "korean": "이쪽으로 오세요.", "english": "Please come this way.", "pos": "expression" },
+        { "korean": "입어 봐도 돼요?", "english": "May I try this on?", "pos": "expression" },
+        {
+          "korean": "좀 더 보고 올게요.",
+          "english": "I'm going to look around a little more and come back.",
+          "pos": "expression"
+        },
+        { "korean": "고르다", "english": "to choose", "pos": "verb" },
+        { "korean": "(-으로) 바꾸다", "english": "to exchange (for)", "pos": "verb" },
+        { "korean": "버리다", "english": "to throw away", "pos": "verb" },
+        { "korean": "값", "english": "price", "pos": "noun" },
+        { "korean": "다음 날", "english": "next day", "pos": "noun" },
+        { "korean": "단추", "english": "button", "pos": "noun" },
+        { "korean": "며칠", "english": "couple of days", "pos": "noun" },
+        { "korean": "세일", "english": "on sale", "pos": "noun" },
+        { "korean": "쓰레기", "english": "garbage, trash", "pos": "noun" },
+        { "korean": "영수증", "english": "receipt", "pos": "noun" },
+        { "korean": "옷장", "english": "closet, wardrobe", "pos": "noun" },
+        { "korean": "이번", "english": "this time", "pos": "noun" },
+        { "korean": "환불받다", "english": "to get a refund", "pos": "verb" },
+        { "korean": "마음이 가벼웠어요.", "english": "I felt relieved.", "pos": "expression" },
+        { "korean": "튼튼하다", "english": "to be strong", "pos": "adjective" },
+        { "korean": "편리하다", "english": "to be convenient", "pos": "adjective" },
+        { "korean": "배낭", "english": "backpack", "pos": "noun" },
+        { "korean": "주머니", "english": "pocket", "pos": "noun" },
+        { "korean": "주인", "english": "owner, proprietor", "pos": "noun" },
+        { "korean": "크기", "english": "size", "pos": "noun" },
+        { "korean": "그래도", "english": "nevertheless, even though", "pos": "adverb" },
+        { "korean": "방수가 되다", "english": "to be waterproof", "pos": "verb" },
+        {
+          "korean": "더 싼 거 없어요?",
+          "english": "Don't you have anything cheaper?",
+          "pos": "expression"
+        },
+        {
+          "korean": "문제 없어요.",
+          "english": "You have nothing to worry about.",
+          "pos": "expression"
+        },
+        {
+          "korean": "저걸로 하세요.",
+          "english": "Why don't you buy that one?",
+          "pos": "expression"
+        }
+      ]
+    },
+    {
+      "unit": 8,
+      "words": [
+        { "korean": "싱겁다", "english": "to taste bland", "pos": "adjective" },
+        { "korean": "젊다", "english": "to be young", "pos": "adjective" },
+        { "korean": "갈비찜", "english": "beef rib stew (Korean food)", "pos": "noun" },
+        {
+          "korean": "삼계탕",
+          "english": "hot chicken soup with ginseng (Korean food)",
+          "pos": "noun"
+        },
+        { "korean": "일식", "english": "Japanese food", "pos": "noun" },
+        {
+          "korean": "잡채",
+          "english": "mixed vegetables and noodles (Korean food)",
+          "pos": "noun"
+        },
+        { "korean": "파전", "english": "spring onion pancake (Korean food)", "pos": "noun" },
+        { "korean": "파전 만드는 법", "english": "spring onion pancake recipe", "pos": "noun" },
+        { "korean": "한식", "english": "Korean food", "pos": "noun" },
+        { "korean": "기름기가 많다", "english": "to be greasy", "pos": "adjective" },
+        { "korean": "뭐 드시겠어요?", "english": "What will you have?", "pos": "expression" },
+        { "korean": "분위기가 좋아요.", "english": "The atmosphere is nice.", "pos": "expression" },
+        { "korean": "서비스가 좋아요.", "english": "The service is good.", "pos": "expression" },
+        {
+          "korean": "한번 가 볼게요.",
+          "english": "I will go and check it out.",
+          "pos": "expression"
+        },
+        { "korean": "꺼내다", "english": "to take out (of a bag/pocket)", "pos": "verb" },
+        { "korean": "넣다", "english": "to put in", "pos": "verb" },
+        { "korean": "볶다", "english": "to stir-fry (cooking term)", "pos": "verb" },
+        { "korean": "섞다", "english": "to mix", "pos": "verb" },
+        { "korean": "썰다", "english": "to cut, to chop", "pos": "verb" },
+        { "korean": "양념하다", "english": "to season", "pos": "verb" },
+        { "korean": "익다", "english": "to be cooked, done (cooking term)", "pos": "verb" },
+        { "korean": "당면", "english": "noodles made from potatoes", "pos": "noun" },
+        { "korean": "방법", "english": "method", "pos": "noun" },
+        { "korean": "버섯", "english": "mushroom", "pos": "noun" },
+        { "korean": "불", "english": "flame, fire", "pos": "noun" },
+        { "korean": "식용유", "english": "cooking oil", "pos": "noun" },
+        { "korean": "양파", "english": "onion", "pos": "noun" },
+        { "korean": "재료", "english": "ingredients", "pos": "noun" },
+        { "korean": "피망", "english": "bell pepper (vegetable)", "pos": "noun" },
+        { "korean": "물을 끓이다", "english": "to boil water", "pos": "verb" },
+        { "korean": "불을 끄다", "english": "to put out the flame", "pos": "verb" },
+        { "korean": "가져오다", "english": "to bring (something)", "pos": "verb" },
+        {
+          "korean": "개업하다",
+          "english": "to start a business (used to describe opening a store or restaurant)",
+          "pos": "verb"
+        },
+        { "korean": "자르다", "english": "to cut", "pos": "verb" },
+        { "korean": "이웃집", "english": "neighborhood (neighboring house)", "pos": "noun" },
+        { "korean": "자리", "english": "seat", "pos": "noun" },
+        { "korean": "화분", "english": "flower pot", "pos": "noun" },
+        { "korean": "떡을 돌리다", "english": "to give out rice cake", "pos": "verb" },
+        { "korean": "고마워요.", "english": "Thank you.", "pos": "expression" },
+        { "korean": "그걸로 주세요.", "english": "Please give me that one.", "pos": "expression" },
+        {
+          "korean": "맛있게 드세요.",
+          "english": "Enjoy your meal., Bon appetit.",
+          "pos": "expression"
+        },
+        {
+          "korean": "냉면이 시원해요.",
+          "english": "Naengmyeon is refreshing.",
+          "pos": "expression"
+        },
+        { "korean": "어서 와요.", "english": "Welcome.", "pos": "expression" },
+        {
+          "korean": "여기 물냉면 나왔어요.",
+          "english": "Here's your Mulnaengmyeon.",
+          "pos": "expression"
+        },
+        { "korean": "축하 드립니다.", "english": "Congratulations! (polite)", "pos": "expression" }
+      ]
+    },
+    {
+      "unit": 9,
+      "words": [
+        { "korean": "(-에) 늦다", "english": "to be late (for)", "pos": "verb" },
+        { "korean": "전하다", "english": "to pass on (a message)", "pos": "verb" },
+        { "korean": "(-에) 취직하다", "english": "to get a job (at)", "pos": "verb" },
+        { "korean": "곧", "english": "soon, right away", "pos": "adverb" },
+        { "korean": "금방", "english": "in a moment", "pos": "adverb" },
+        { "korean": "학교에 나오다", "english": "to come to school", "pos": "verb" },
+        { "korean": "한 학기를 쉬다", "english": "to take a semester off", "pos": "verb" },
+        {
+          "korean": "교통사고가 났어요.",
+          "english": "There is a traffic accident.",
+          "pos": "expression"
+        },
+        { "korean": "월급이 적어요.", "english": "The salary is low.", "pos": "expression" },
+        { "korean": "계속하다", "english": "to continue", "pos": "verb" },
+        { "korean": "세일하다", "english": "to be on sale", "pos": "verb" },
+        {
+          "korean": "심심하다",
+          "english": "to be bored, to have nothing to do",
+          "pos": "adjective"
+        },
+        { "korean": "고속버스", "english": "express bus", "pos": "noun" },
+        { "korean": "버스 기사", "english": "bus driver", "pos": "noun" },
+        { "korean": "우유", "english": "milk", "pos": "noun" },
+        { "korean": "초콜릿", "english": "chocolate", "pos": "noun" },
+        { "korean": "터미널", "english": "terminal (bus)", "pos": "noun" },
+        { "korean": "바로 그때", "english": "right at that moment", "pos": "adverb" },
+        { "korean": "벌써", "english": "already", "pos": "adverb" },
+        { "korean": "(-한테) 말을 걸다", "english": "to talk to someone", "pos": "verb" },
+        { "korean": "전화를 끊다", "english": "to hang up the phone", "pos": "verb" },
+        {
+          "korean": "드디어 전화를 끊었습니다.",
+          "english": "Finally, he/she hung up the phone.",
+          "pos": "expression"
+        },
+        {
+          "korean": "한 마디도 못 했습니다.",
+          "english": "(Someone) couldn't say anything.",
+          "pos": "expression"
+        },
+        { "korean": "연기되다", "english": "to be delayed", "pos": "verb" },
+        { "korean": "뉴스", "english": "news", "pos": "noun" },
+        { "korean": "전화를 걸다", "english": "to make a phone call", "pos": "verb" },
+        { "korean": "핸드폰을 받다", "english": "to get a call on your cell phone", "pos": "verb" },
+        { "korean": "네, 말씀하세요.", "english": "Yes, go ahead (speak).", "pos": "expression" },
+        {
+          "korean": "메모 좀 전해 주시겠어요?",
+          "english": "Could you please give him/her a message?",
+          "pos": "expression"
+        },
+        {
+          "korean": "몇 번에 거셨어요?",
+          "english": "What number did you dial?",
+          "pos": "expression"
+        },
+        {
+          "korean": "영호 씨 핸드폰 아니에요?",
+          "english": "Isn't this Youngho's cell phone?",
+          "pos": "expression"
+        },
+        { "korean": "오랜만이에요.", "english": "It's been a long time.", "pos": "expression" },
+        {
+          "korean": "잠깐 나갔는데요.",
+          "english": "He/she went out for a little while.",
+          "pos": "expression"
+        },
+        {
+          "korean": "전화 잘못 거셨어요.",
+          "english": "You've got the wrong number.",
+          "pos": "expression"
+        }
+      ]
+    }
+  ]
+}
