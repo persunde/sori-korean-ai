@@ -2,12 +2,11 @@ import { streamText, convertToModelMessages } from 'ai';
 import type { UIMessage } from 'ai';
 import { openai } from '@ai-sdk/openai';
 import { Hono } from 'hono';
-import { and, eq } from 'drizzle-orm';
-import { db } from '../db';
-import { chats, messages } from '../db/schema';
 import { buildSystemPrompt } from '../ai/prompts';
 import { authMiddleware, type AuthVariables } from '../middleware/auth';
 import { chatValidator, type FormalityLevel } from '../middleware/aiChatValidator';
+import * as chatService from '../services/chat.service';
+import * as messageService from '../services/message.service';
 
 const app = new Hono<{
   Variables: AuthVariables & { chatId: string; messages: UIMessage[]; formality: FormalityLevel };
@@ -23,18 +22,10 @@ function getTextFromParts(parts: Array<{ type: string; [key: string]: unknown }>
 app.post('/', authMiddleware, chatValidator, async (c) => {
   const chatId = c.get('chatId');
   const clientMessages = c.get('messages');
-
   const userId = c.get('userId');
 
-  const [chat] = await db
-    .select()
-    .from(chats)
-    .where(and(eq(chats.id, chatId), eq(chats.userId, userId)))
-    .limit(1);
-
-  if (!chat) {
-    return c.json({ error: 'Chat not found' }, 404);
-  }
+  const chat = await chatService.getChat(chatId, userId);
+  if (!chat) return c.json({ error: 'Chat not found' }, 404);
 
   const formality = c.get('formality');
   const systemPrompt = await buildSystemPrompt(chat.mode, chat.level, formality);
@@ -43,35 +34,16 @@ app.post('/', authMiddleware, chatValidator, async (c) => {
   const lastMessageText = lastMessage ? getTextFromParts(lastMessage.parts) : '';
 
   if (lastMessage?.role === 'user' && lastMessageText) {
-    await db.insert(messages).values({
-      chatId,
-      role: 'user',
-      content: lastMessageText,
-    });
+    await messageService.insertMessage(chatId, 'user', lastMessageText);
   }
-
-  // if (chat.mode === "word_learning") {
-  //   const result = streamObject({
-  //     model: openai("gpt-4o"),
-  //     schema: FlashcardSetSchema,
-  //     system: systemPrompt,
-  //     prompt: lastMessageText || "Generate a flashcard set appropriate for my level.",
-  //   });
-  //   return result.toTextStreamResponse();
-  // }
 
   const result = streamText({
     model: openai('gpt-5-mini'),
     system: systemPrompt,
     messages: await convertToModelMessages(clientMessages),
     onFinish: async ({ text }) => {
-      await db.insert(messages).values({
-        chatId,
-        role: 'assistant',
-        content: text,
-      });
-
-      await db.update(chats).set({ updatedAt: new Date() }).where(eq(chats.id, chatId));
+      await messageService.insertMessage(chatId, 'assistant', text);
+      await messageService.touchChatTimestamp(chatId);
     },
   });
 
