@@ -1,22 +1,22 @@
-import { Hono } from "hono";
-import { zValidator } from "@hono/zod-validator";
-import { and, desc, eq } from "drizzle-orm";
+import { Hono } from 'hono';
+import { zValidator } from '@hono/zod-validator';
+import { and, desc, eq } from 'drizzle-orm';
 import {
   CreateChatSchema,
   UpdateChatSchema,
   ChatResponseSchema,
   ChatListResponseSchema,
-} from "@language-app/shared";
-import { db } from "../db";
-import { chats } from "../db/schema";
-import { authMiddleware, type AuthVariables } from "../middleware/auth";
+} from '@language-app/shared';
+import { db } from '../db';
+import { chats } from '../db/schema';
+import { authMiddleware, type AuthVariables } from '../middleware/auth';
 
 const app = new Hono<{ Variables: AuthVariables }>();
 
-app.use("*", authMiddleware);
+app.use('*', authMiddleware);
 
-app.get("/", async (c) => {
-  const userId = c.get("userId");
+app.get('/', async (c) => {
+  const userId = c.get('userId');
 
   const userChats = await db
     .select()
@@ -35,9 +35,9 @@ app.get("/", async (c) => {
   return c.json(validated);
 });
 
-app.post("/", zValidator("json", CreateChatSchema), async (c) => {
-  const userId = c.get("userId");
-  const body = c.req.valid("json");
+app.post('/', zValidator('json', CreateChatSchema), async (c) => {
+  const userId = c.get('userId');
+  const body = c.req.valid('json');
 
   const [chat] = await db
     .insert(chats)
@@ -58,9 +58,9 @@ app.post("/", zValidator("json", CreateChatSchema), async (c) => {
   return c.json(validated, 201);
 });
 
-app.get("/:id", async (c) => {
-  const userId = c.get("userId");
-  const chatId = c.req.param("id");
+app.get('/:id', async (c) => {
+  const userId = c.get('userId');
+  const chatId = c.req.param('id');
 
   const [chat] = await db
     .select()
@@ -69,7 +69,7 @@ app.get("/:id", async (c) => {
     .limit(1);
 
   if (!chat) {
-    return c.json({ error: "Chat not found" }, 404);
+    return c.json({ error: 'Chat not found' }, 404);
   }
 
   const validated = ChatResponseSchema.parse({
@@ -81,10 +81,10 @@ app.get("/:id", async (c) => {
   return c.json(validated);
 });
 
-app.patch("/:id", zValidator("json", UpdateChatSchema), async (c) => {
-  const userId = c.get("userId");
-  const chatId = c.req.param("id");
-  const body = c.req.valid("json");
+app.patch('/:id', zValidator('json', UpdateChatSchema), async (c) => {
+  const userId = c.get('userId');
+  const chatId = c.req.param('id');
+  const body = c.req.valid('json');
 
   const [existing] = await db
     .select()
@@ -93,7 +93,7 @@ app.patch("/:id", zValidator("json", UpdateChatSchema), async (c) => {
     .limit(1);
 
   if (!existing) {
-    return c.json({ error: "Chat not found" }, 404);
+    return c.json({ error: 'Chat not found' }, 404);
   }
 
   const [updated] = await db
@@ -111,9 +111,9 @@ app.patch("/:id", zValidator("json", UpdateChatSchema), async (c) => {
   return c.json(validated);
 });
 
-app.delete("/:id", async (c) => {
-  const userId = c.get("userId");
-  const chatId = c.req.param("id");
+app.delete('/:id', async (c) => {
+  const userId = c.get('userId');
+  const chatId = c.req.param('id');
 
   const [existing] = await db
     .select()
@@ -122,7 +122,7 @@ app.delete("/:id", async (c) => {
     .limit(1);
 
   if (!existing) {
-    return c.json({ error: "Chat not found" }, 404);
+    return c.json({ error: 'Chat not found' }, 404);
   }
 
   await db.delete(chats).where(eq(chats.id, chatId));

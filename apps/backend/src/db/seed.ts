@@ -1,15 +1,15 @@
-import { db } from "./index";
-import { vocabulary, grammarPoints } from "./schema";
-import * as fs from "fs";
-import * as path from "path";
+import { db } from './index';
+import { vocabulary, grammarPoints } from './schema';
+import * as fs from 'fs';
+import * as path from 'path';
 
-const LANGUAGE_INFO_DIR = path.join(__dirname, "../../language_info");
+const LANGUAGE_INFO_DIR = path.join(__dirname, '../../language_info');
 
-type JsonPos = "noun" | "verb" | "adjective" | "adverb" | "expression";
-type DbPos = "noun" | "verb" | "adjective" | "adverb" | "particle" | "other";
+type JsonPos = 'noun' | 'verb' | 'adjective' | 'adverb' | 'expression';
+type DbPos = 'noun' | 'verb' | 'adjective' | 'adverb' | 'particle' | 'other';
 
 function mapPos(pos: JsonPos): DbPos {
-  return pos === "expression" ? "other" : pos;
+  return pos === 'expression' ? 'other' : pos;
 }
 
 interface VocabWord {
@@ -39,7 +39,7 @@ async function seed() {
     .sort();
 
   for (const dirName of levelDirs) {
-    const level = parseInt(dirName.replace("level", ""), 10);
+    const level = parseInt(dirName.replace('level', ''), 10);
     const dirPath = path.join(LANGUAGE_INFO_DIR, dirName);
     const files = fs.readdirSync(dirPath).sort();
 
@@ -48,9 +48,9 @@ async function seed() {
 
     for (const file of files) {
       const filePath = path.join(dirPath, file);
-      const raw = fs.readFileSync(filePath, "utf-8");
+      const raw = fs.readFileSync(filePath, 'utf-8');
 
-      if (file.endsWith("_vocabulary.json")) {
+      if (file.endsWith('_vocabulary.json')) {
         const data: VocabFile = JSON.parse(raw);
         for (const chapter of data.chapters) {
           for (const word of chapter.words) {
@@ -63,7 +63,7 @@ async function seed() {
             });
           }
         }
-      } else if (file.endsWith("_grammar.json")) {
+      } else if (file.endsWith('_grammar.json')) {
         const data: GrammarFile = JSON.parse(raw);
         for (const chapter of data.chapters) {
           for (const gp of chapter.grammar_points) {
@@ -90,7 +90,7 @@ async function seed() {
     }
   }
 
-  console.log("Seed complete.");
+  console.log('Seed complete.');
   process.exit(0);
 }
 

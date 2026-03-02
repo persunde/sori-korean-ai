@@ -15,6 +15,13 @@
       "when": 1780241092796,
       "tag": "0001_salty_lady_deathstrike",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1781176889978,
+      "tag": "0002_tearful_ulik",
+      "breakpoints": true
     }
   ]
 }

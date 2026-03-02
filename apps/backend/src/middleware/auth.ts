@@ -1,13 +1,15 @@
-import { createMiddleware } from "hono/factory";
-import { jwtVerify, createRemoteJWKSet } from "jose";
-import { db } from "../db";
-import { users } from "../db/schema";
-import { env } from "../env";
-import { eq } from "drizzle-orm";
+import { createMiddleware } from 'hono/factory';
+import { jwtVerify, createRemoteJWKSet } from 'jose';
+import { db } from '../db';
+import { users } from '../db/schema';
+import { env } from '../env';
+import { eq } from 'drizzle-orm';
 
 const urlMatch = env.SUPABASE_PROJECT_URL.match(/https:\/\/([^.]+)\.supabase\.co/);
 if (!urlMatch) {
-  throw new Error("Invalid SUPABASE_PROJECT_URL format. Expected: https://<project-ref>.supabase.co");
+  throw new Error(
+    'Invalid SUPABASE_PROJECT_URL format. Expected: https://<project-ref>.supabase.co'
+  );
 }
 
 const PROJECT_REF = urlMatch[1];
@@ -32,9 +34,9 @@ interface SupabaseJwtPayload {
 export const authMiddleware = createMiddleware<{
   Variables: AuthVariables;
 }>(async (c, next) => {
-  const authHeader = c.req.header("Authorization");
-  if (!authHeader?.startsWith("Bearer ")) {
-    return c.json({ error: "Unauthorized" }, 401);
+  const authHeader = c.req.header('Authorization');
+  if (!authHeader?.startsWith('Bearer ')) {
+    return c.json({ error: 'Unauthorized' }, 401);
   }
 
   const token = authHeader.slice(7);
@@ -43,12 +45,12 @@ export const authMiddleware = createMiddleware<{
   try {
     const { payload: decoded } = await jwtVerify(token, JWKS, {
       issuer: `https://${PROJECT_REF}.supabase.co/auth/v1`,
-      audience: "authenticated",
+      audience: 'authenticated',
     });
     payload = decoded as SupabaseJwtPayload;
   } catch (err) {
     console.error(err);
-    return c.json({ error: "Invalid token" }, 401);
+    return c.json({ error: 'Invalid token' }, 401);
   }
 
   const [existingUser] = await db
@@ -64,15 +66,15 @@ export const authMiddleware = createMiddleware<{
       .insert(users)
       .values({
         supabaseId: payload.sub,
-        email: payload.email ?? "",
+        email: payload.email ?? '',
       })
       .returning();
     user = newUser;
   }
 
-  c.set("userId", user.id);
-  c.set("supabaseId", payload.sub);
-  c.set("userEmail", payload.email ?? "");
+  c.set('userId', user.id);
+  c.set('supabaseId', payload.sub);
+  c.set('userEmail', payload.email ?? '');
 
   await next();
 });

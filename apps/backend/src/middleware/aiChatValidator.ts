@@ -1,14 +1,15 @@
-import { safeValidateUIMessages, UIMessage } from "ai";
-import { createMiddleware } from "hono/factory";
-import { z } from "zod";
+import { safeValidateUIMessages } from 'ai';
+import type { UIMessage } from 'ai';
+import { createMiddleware } from 'hono/factory';
+import { z } from 'zod';
 
-export const FORMALITY_VALUES = ["formal", "polite", "casual", "banmal"] as const;
-export type FormalityLevel = typeof FORMALITY_VALUES[number];
+export const FORMALITY_VALUES = ['formal', 'polite', 'casual', 'banmal'] as const;
+export type FormalityLevel = (typeof FORMALITY_VALUES)[number];
 
 const RequestSchema = z.object({
   chatId: z.string(),
   messages: z.array(z.record(z.unknown())),
-  formality: z.enum(FORMALITY_VALUES).optional().default("polite"),
+  formality: z.enum(FORMALITY_VALUES).optional().default('polite'),
 });
 
 export const chatValidator = createMiddleware<{
@@ -31,9 +32,9 @@ export const chatValidator = createMiddleware<{
     return c.json({ error: result.error.message }, 400);
   }
 
-  c.set("chatId", parsed.data.chatId);
-  c.set("messages", result.data);
-  c.set("formality", parsed.data.formality);
+  c.set('chatId', parsed.data.chatId);
+  c.set('messages', result.data);
+  c.set('formality', parsed.data.formality);
 
   await next();
 });
