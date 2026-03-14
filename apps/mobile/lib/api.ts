@@ -1,8 +1,8 @@
-import axios from 'axios';
+import { create } from 'axios';
 import { ENV } from '@/constants/env';
 import { getAccessToken } from './api-client';
 
-export const axiosClient = axios.create({
+export const axiosClient = create({
   baseURL: ENV.EXPO_PUBLIC_BACKEND_URL,
   headers: { 'Content-Type': 'application/json' },
 });
