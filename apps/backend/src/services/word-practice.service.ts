@@ -1,7 +1,6 @@
 import { and, eq, inArray } from 'drizzle-orm';
 import { generateText, Output } from 'ai';
 import { openai } from '@ai-sdk/openai';
-import { z } from 'zod';
 import z4 from 'zod/v4';
 import { db } from '../db';
 import { vocabulary, wordGroups, wordGroupItems, wordProgress } from '../db/schema';
@@ -261,9 +260,9 @@ const LEVEL_LABELS: Record<number, string> = {
 };
 
 const sentenceCheckSchema = z4.object({
-  correctedSentence: z.string(),
-  isAcceptable: z.boolean(),
-  feedback: z.string().optional(),
+  correctedSentence: z4.string(),
+  isAcceptable: z4.boolean(),
+  feedback: z4.string().nullable(),
 });
 
 export async function checkSentence(input: {
