@@ -138,8 +138,8 @@ export default function GroupDetailScreen() {
     try {
       await addWord.mutateAsync({ groupId: id, body: { vocabularyId: vocabId } });
       setShowAddModal(false);
-    } catch (err) {
-      Alert.alert('Error', err instanceof Error ? err.message : 'Failed to add word');
+    } catch {
+      // global MutationCache handler shows the alert and logs to console.error
     }
   }
 
@@ -153,8 +153,8 @@ export default function GroupDetailScreen() {
       setShowAddModal(false);
       setCustomKorean('');
       setCustomEnglish('');
-    } catch (err) {
-      Alert.alert('Error', err instanceof Error ? err.message : 'Failed to add word');
+    } catch {
+      // global MutationCache handler shows the alert and logs to console.error
     }
   }
 
@@ -162,8 +162,8 @@ export default function GroupDetailScreen() {
     if (!id) return;
     try {
       await removeWord.mutateAsync({ groupId: id, itemId });
-    } catch (err) {
-      Alert.alert('Error', err instanceof Error ? err.message : 'Failed to remove word');
+    } catch {
+      // global MutationCache handler shows the alert and logs to console.error
     }
   }
 

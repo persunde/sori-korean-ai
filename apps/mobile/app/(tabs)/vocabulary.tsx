@@ -125,16 +125,16 @@ export default function VocabularyScreen() {
       setNewGroupName('');
       setShowCreateModal(false);
       router.push({ pathname: '/vocabulary/group/[id]', params: { id: group.id } });
-    } catch (err) {
-      Alert.alert('Error', err instanceof Error ? err.message : 'Failed to create group');
+    } catch {
+      // global MutationCache handler shows the alert and logs to console.error
     }
   }
 
   async function handleDeleteGroup(id: string) {
     try {
       await deleteGroup.mutateAsync(id);
-    } catch (err) {
-      Alert.alert('Error', err instanceof Error ? err.message : 'Failed to delete group');
+    } catch {
+      // global MutationCache handler shows the alert and logs to console.error
     }
   }
 

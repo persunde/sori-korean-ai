@@ -5,7 +5,6 @@ import {
   TextInput,
   Pressable,
   ScrollView,
-  Alert,
   ActivityIndicator,
 } from 'react-native';
 import { router } from 'expo-router';
@@ -27,8 +26,8 @@ export default function NewChatScreen() {
     try {
       const chat = await createChat.mutateAsync({ title: chatTitle, mode, level });
       router.push(`/chat/${chat.id}`);
-    } catch (err) {
-      Alert.alert('Error', err instanceof Error ? err.message : 'Failed to create chat');
+    } catch {
+      // global MutationCache handler shows the alert and logs to console.error
     }
   }
 

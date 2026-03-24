@@ -60,5 +60,6 @@ export function useRecordResult() {
     mutationFn: async (body: RecordResultBody) => {
       await axiosClient.post('/words/practice/record', body);
     },
+    meta: { silent: true },
   });
 }
