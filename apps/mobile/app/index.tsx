@@ -1,9 +1,9 @@
 import { Redirect } from 'expo-router';
 import { View, ActivityIndicator } from 'react-native';
-import { useAuth } from '@/lib/auth-context';
+import { useAuthStore } from '@/store/authStore';
 
 export default function Index() {
-  const { session, loading } = useAuth();
+  const { session, loading } = useAuthStore();
 
   if (loading) {
     return (

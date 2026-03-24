@@ -1,9 +1,9 @@
 import { View, Text, Pressable, Alert } from 'react-native';
 import { router } from 'expo-router';
-import { useAuth } from '@/lib/auth-context';
+import { useAuthStore } from '@/store/authStore';
 
 export default function SettingsScreen() {
-  const { user, signOut } = useAuth();
+  const { user, signOut } = useAuthStore();
 
   async function handleSignOut() {
     Alert.alert('Sign Out', 'Are you sure you want to sign out?', [

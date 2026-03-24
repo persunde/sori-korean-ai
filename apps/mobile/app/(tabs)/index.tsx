@@ -4,24 +4,10 @@ import { router, useFocusEffect } from 'expo-router';
 import type { ChatResponse } from '@language-app/shared';
 import { ChatModeLabels } from '@language-app/shared';
 import { useChats } from '@/lib/queries/chats';
-
-const MODE_ICONS: Record<string, string> = {
-  conversation: '💬',
-  translation: '🔄',
-  improve: '✍️',
-};
-
-const LEVEL_COLORS: Record<number, string> = {
-  1: 'bg-green-100 text-green-700',
-  2: 'bg-blue-100 text-blue-700',
-  3: 'bg-yellow-100 text-yellow-700',
-  4: 'bg-orange-100 text-orange-700',
-  5: 'bg-red-100 text-red-700',
-  6: 'bg-purple-100 text-purple-700',
-};
+import { MODE_ICONS, LEVEL_BADGE_COLORS } from '@/constants/ui-lookups';
 
 function ChatCard({ chat }: { chat: ChatResponse }) {
-  const levelColor = LEVEL_COLORS[chat.level] ?? 'bg-gray-100 text-gray-700';
+  const levelColor = LEVEL_BADGE_COLORS[chat.level] ?? 'bg-gray-100 text-gray-700';
   const [bg, textColor] = levelColor.split(' ');
 
   return (

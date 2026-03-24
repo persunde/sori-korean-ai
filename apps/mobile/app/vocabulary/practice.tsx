@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useReducer, useState } from 'react';
 import {
   View,
   Text,
@@ -18,19 +18,11 @@ import Animated, {
   withSequence,
   withTiming,
 } from 'react-native-reanimated';
-import type { PracticeWord } from '@language-app/shared';
 import { usePracticeSession, useCheckSentence, useRecordResult } from '@/lib/queries/practice';
 import { PracticeCard } from '@/components/vocabulary/PracticeCard';
 import { ProgressBar } from '@/components/vocabulary/ProgressBar';
 import { DiffSection } from '@/components/vocabulary/DiffDisplay';
-
-type PracticePhase =
-  | 'translation_prompt'
-  | 'translation_result'
-  | 'sentence_prompt'
-  | 'checking_sentence'
-  | 'sentence_result'
-  | 'done';
+import { practiceReducer, initialPracticeState } from '@/lib/practice-reducer';
 
 const normalize = (s: string) =>
   s
@@ -44,77 +36,54 @@ export default function PracticeScreen() {
   const groupId = params.groupId;
 
   const title = level != null ? `Level ${level} Practice` : 'Group Practice';
-
-  const sessionParams =
-    level != null ? { level } : groupId ? { groupId } : null;
+  const sessionParams = level != null ? { level } : groupId ? { groupId } : null;
 
   const sessionQuery = usePracticeSession(sessionParams);
   const checkSentence = useCheckSentence();
   const recordResult = useRecordResult();
 
-  const [words, setWords] = useState<PracticeWord[]>([]);
-  const [phase, setPhase] = useState<PracticePhase | 'loading'>('loading');
-  const [wordIndex, setWordIndex] = useState(0);
-  const [completed, setCompleted] = useState(0);
-
+  const [state, dispatch] = useReducer(practiceReducer, initialPracticeState);
   const [practiceLevel, setPracticeLevel] = useState(level ?? 3);
   const [showLevelPicker, setShowLevelPicker] = useState(false);
-
-  const [showDirection, setShowDirection] = useState<'ko_to_en' | 'en_to_ko'>('ko_to_en');
-  const [translationInput, setTranslationInput] = useState('');
-  const [translationCorrect, setTranslationCorrect] = useState(false);
-
-  const [sentenceInput, setSentenceInput] = useState('');
-  const [sentenceResult, setSentenceResult] = useState<{
-    correctedSentence: string;
-    isAcceptable: boolean;
-    feedback: string | null;
-  } | null>(null);
 
   const cardBg = useSharedValue('#ffffff');
   const shakeX = useSharedValue(0);
 
-  const cardStyle = useAnimatedStyle(() => ({
-    backgroundColor: cardBg.value,
-  }));
-  const shakeStyle = useAnimatedStyle(() => ({
-    transform: [{ translateX: shakeX.value }],
-  }));
+  const cardStyle = useAnimatedStyle(() => ({ backgroundColor: cardBg.value }));
+  const shakeStyle = useAnimatedStyle(() => ({ transform: [{ translateX: shakeX.value }] }));
 
   useEffect(() => {
     if (sessionQuery.isLoading) {
-      setPhase('loading');
+      dispatch({ type: 'RESTART' });
       return;
     }
     if (sessionQuery.data) {
-      const { words: sessionWords } = sessionQuery.data;
-      if (sessionWords.length === 0) {
-        setPhase('done');
-        return;
-      }
-      setWords(sessionWords);
-      setWordIndex(0);
-      setCompleted(0);
-      setPhase('translation_prompt');
-      setShowDirection(Math.random() < 0.5 ? 'ko_to_en' : 'en_to_ko');
-    }
-    if (sessionQuery.isError) {
-      setPhase('done');
+      dispatch({ type: 'SESSION_LOADED', words: sessionQuery.data.words });
+    } else if (sessionQuery.isError) {
+      dispatch({ type: 'SESSION_ERROR' });
     }
   }, [sessionQuery.isLoading, sessionQuery.data, sessionQuery.isError]);
 
+  const { words, phase, wordIndex, completed, showDirection, translationInput, translationCorrect, sentenceInput, sentenceResult } = state;
   const currentWord = words[wordIndex];
+
+  function fireRecord(result: 'correct' | 'wrong' | 'skip') {
+    if (!currentWord) return;
+    recordResult.mutate({
+      vocabularyId: currentWord.vocabularyId ?? undefined,
+      wordGroupItemId: currentWord.wordGroupItemId ?? undefined,
+      result,
+    });
+  }
 
   function handleCheckTranslation() {
     if (!currentWord || !translationInput.trim()) return;
-
     const correct =
       showDirection === 'ko_to_en'
         ? normalize(translationInput) === normalize(currentWord.english)
         : normalize(translationInput) === normalize(currentWord.korean);
 
-    setTranslationCorrect(correct);
-    setPhase('translation_result');
+    dispatch({ type: 'TRANSLATION_CHECKED', correct });
 
     if (correct) {
       cardBg.value = withSequence(
@@ -138,24 +107,9 @@ export default function PracticeScreen() {
     }
   }
 
-  function fireRecord(result: 'correct' | 'wrong' | 'skip') {
-    if (!currentWord) return;
-    recordResult.mutate({
-      vocabularyId: currentWord.vocabularyId ?? undefined,
-      wordGroupItemId: currentWord.wordGroupItemId ?? undefined,
-      result,
-    });
-  }
-
-  function handleContinueToSentence() {
-    setPhase('sentence_prompt');
-    setSentenceInput('');
-    setSentenceResult(null);
-  }
-
   async function handleCheckSentence() {
     if (!currentWord || !sentenceInput.trim()) return;
-    setPhase('checking_sentence');
+    dispatch({ type: 'SENTENCE_CHECKING' });
     try {
       const result = await checkSentence.mutateAsync({
         korean: currentWord.korean,
@@ -163,39 +117,20 @@ export default function PracticeScreen() {
         sentence: sentenceInput.trim(),
         level: practiceLevel,
       });
-      setSentenceResult(result);
-      setPhase('sentence_result');
+      dispatch({ type: 'SENTENCE_RESULT', result });
     } catch {
-      setPhase('sentence_prompt');
+      dispatch({ type: 'SENTENCE_FAILED' });
     }
   }
 
-  function handleNextWord() {
-    setCompleted((c) => c + 1);
-    setTranslationInput('');
-    setSentenceInput('');
-    setSentenceResult(null);
+  function handleAdvanceWord() {
     cardBg.value = withTiming('#ffffff', { duration: 0 });
-
-    const next = wordIndex + 1;
-    if (next >= words.length) {
-      setCompleted(words.length);
-      setPhase('done');
-    } else {
-      setWordIndex(next);
-      setPhase('translation_prompt');
-      setShowDirection(Math.random() < 0.5 ? 'ko_to_en' : 'en_to_ko');
-    }
+    dispatch({ type: 'ADVANCE_WORD' });
   }
 
   function handleSkip() {
     fireRecord('skip');
-    handleNextWord();
-  }
-
-  function handlePracticeAgain() {
-    setPhase('loading');
-    sessionQuery.refetch();
+    handleAdvanceWord();
   }
 
   const levelPickerButton = (
@@ -236,7 +171,10 @@ export default function PracticeScreen() {
               : 'No words available for this group.'}
           </Text>
           <View className="flex-row gap-x-3 mt-6">
-            <Pressable onPress={handlePracticeAgain} className="bg-primary-600 rounded-xl px-6 py-3">
+            <Pressable
+              onPress={() => sessionQuery.refetch()}
+              className="bg-primary-600 rounded-xl px-6 py-3"
+            >
               <Text className="text-white font-semibold">Practice Again</Text>
             </Pressable>
             <Pressable onPress={() => router.back()} className="bg-gray-200 rounded-xl px-6 py-3">
@@ -320,7 +258,7 @@ export default function PracticeScreen() {
                             className="border border-gray-300 rounded-xl px-4 py-3 text-gray-900 mt-2"
                             placeholder={inputPlaceholder}
                             value={translationInput}
-                            onChangeText={setTranslationInput}
+                            onChangeText={(text) => dispatch({ type: 'SET_TRANSLATION_INPUT', text })}
                             returnKeyType="done"
                             onSubmitEditing={handleCheckTranslation}
                             autoCapitalize="none"
@@ -357,7 +295,7 @@ export default function PracticeScreen() {
                             </View>
                           )}
                           <Pressable
-                            onPress={handleContinueToSentence}
+                            onPress={() => dispatch({ type: 'GO_TO_SENTENCE' })}
                             className="bg-primary-600 rounded-xl py-3 items-center mt-3"
                           >
                             <Text className="text-white font-semibold">Write a sentence →</Text>
@@ -392,7 +330,7 @@ export default function PracticeScreen() {
                             className="border border-gray-300 rounded-xl px-4 py-3 text-gray-900 mt-1"
                             placeholder="Write a sentence in Korean…"
                             value={sentenceInput}
-                            onChangeText={setSentenceInput}
+                            onChangeText={(text) => dispatch({ type: 'SET_SENTENCE_INPUT', text })}
                             multiline
                             numberOfLines={3}
                             style={{ minHeight: 80 }}
@@ -444,7 +382,7 @@ export default function PracticeScreen() {
                           />
 
                           <Pressable
-                            onPress={handleNextWord}
+                            onPress={handleAdvanceWord}
                             className="bg-primary-600 rounded-xl py-3 items-center"
                           >
                             <Text className="text-white font-semibold">Next Word →</Text>

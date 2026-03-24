@@ -13,27 +13,10 @@ import {
 import { router } from 'expo-router';
 import { LevelDescriptions, type WordGroup } from '@language-app/shared';
 import { useWordGroups, useCreateWordGroup, useDeleteWordGroup } from '@/lib/queries/word-groups';
-
-const LEVEL_EMOJIS: Record<number, string> = {
-  1: '🌱',
-  2: '📗',
-  3: '📘',
-  4: '📙',
-  5: '📕',
-  6: '👑',
-};
-
-const LEVEL_COLORS: Record<number, { bg: string; border: string; text: string; bar: string }> = {
-  1: { bg: '#f0fdf4', border: '#86efac', text: '#166534', bar: '#22c55e' },
-  2: { bg: '#eff6ff', border: '#93c5fd', text: '#1e40af', bar: '#3b82f6' },
-  3: { bg: '#fefce8', border: '#fde047', text: '#854d0e', bar: '#eab308' },
-  4: { bg: '#fff7ed', border: '#fdba74', text: '#9a3412', bar: '#f97316' },
-  5: { bg: '#fef2f2', border: '#fca5a5', text: '#991b1b', bar: '#ef4444' },
-  6: { bg: '#faf5ff', border: '#d8b4fe', text: '#6b21a8', bar: '#a855f7' },
-};
+import { LEVEL_EMOJIS, LEVEL_CARD_COLORS } from '@/constants/ui-lookups';
 
 function LevelCard({ level }: { level: number }) {
-  const colors = LEVEL_COLORS[level];
+  const colors = LEVEL_CARD_COLORS[level];
   const emoji = LEVEL_EMOJIS[level];
   const desc = LevelDescriptions[level] ?? '';
 

@@ -1,14 +1,14 @@
 import '../global.css';
 import { Stack } from 'expo-router';
-import { AuthProvider } from '@/lib/auth-context';
 import { StatusBar } from 'expo-status-bar';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { QueryProvider } from '@/providers/QueryProvider';
+import { ErrorBoundary } from '@/components/ErrorBoundary';
 
 export default function RootLayout() {
   return (
-    <QueryProvider>
-      <AuthProvider>
+    <ErrorBoundary>
+      <QueryProvider>
         <KeyboardProvider>
           <StatusBar style="dark" />
           <Stack
@@ -21,7 +21,7 @@ export default function RootLayout() {
             }}
           />
         </KeyboardProvider>
-      </AuthProvider>
-    </QueryProvider>
+      </QueryProvider>
+    </ErrorBoundary>
   );
 }

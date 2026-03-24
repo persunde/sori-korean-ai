@@ -16,7 +16,6 @@ import type { ChatResponse, MessageResponse } from '@language-app/shared';
 
 import { MessageBubble } from '@/components/chat/MessageBubble';
 import { ChatInput } from '@/components/chat/ChatInput';
-import { LevelPickerModal } from '@/components/chat/LevelPickerModal';
 import { ThinkingIndicator } from '@/components/chat/ThinkingIndicator';
 import { FormalitySelector, type FormalityLevel } from '@/components/chat/FormalitySelector';
 import { useAuthStore } from '@/store/authStore';
@@ -49,15 +48,9 @@ function KeyboardBottomSpacer() {
 export function StandardChat({
   chat,
   history,
-  showLevelPicker,
-  onLevelPickerClose,
-  onLevelChange,
 }: {
   chat: ChatResponse;
   history: MessageResponse[];
-  showLevelPicker: boolean;
-  onLevelPickerClose: () => void;
-  onLevelChange: (level: number) => void;
 }) {
   const [inputText, setInputText] = useState('');
   const [formality, setFormality] = useState<FormalityLevel>('polite');
@@ -73,11 +66,6 @@ export function StandardChat({
   useEffect(() => {
     formalityRef.current = formality;
   }, [formality]);
-
-  function handleLevelChange(level: number) {
-    onLevelChange(level);
-    onLevelPickerClose();
-  }
 
   const initialMessages = useMemo(
     () =>
@@ -149,14 +137,6 @@ export function StandardChat({
 
   return (
     <View className="flex-1 bg-gray-50">
-      {showLevelPicker && (
-        <LevelPickerModal
-          currentLevel={chat.level as 1 | 2 | 3 | 4 | 5 | 6}
-          onSelect={handleLevelChange}
-          onCancel={onLevelPickerClose}
-        />
-      )}
-
       <KeyboardGestureArea interpolator="ios" style={{ flex: 1 }} textInputNativeID="chat-input">
         <FlatList
           ref={flatListRef}

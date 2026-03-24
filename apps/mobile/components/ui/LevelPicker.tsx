@@ -1,17 +1,9 @@
 import { View, Text, Pressable } from 'react-native';
 import type { Level } from '@language-app/shared';
 import { LevelDescriptions } from '@language-app/shared';
+import { LEVEL_EMOJIS } from '@/constants/ui-lookups';
 
 const LEVELS: Level[] = [1, 2, 3, 4, 5, 6];
-
-const LEVEL_EMOJIS: Record<Level, string> = {
-  1: '🌱',
-  2: '🌿',
-  3: '🌳',
-  4: '⭐',
-  5: '🔥',
-  6: '👑',
-};
 
 type Props = {
   selected: Level;
