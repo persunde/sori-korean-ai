@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Language App",
-    "slug": "language-app",
+    "slug": "sori-korean-ai-language-learner",
     "version": "1.0.0",
     "scheme": "languageapp",
     "orientation": "portrait",
@@ -14,9 +14,17 @@
       "infoPlist": {
         "CFBundleURLTypes": [
           {
-            "CFBundleURLSchemes": ["languageapp"]
+            "CFBundleURLSchemes": [
+              "languageapp"
+            ]
+          },
+          {
+            "CFBundleURLSchemes": [
+              "languageapp"
+            ]
           }
-        ]
+        ],
+        "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
@@ -39,7 +47,10 @@
               "scheme": "languageapp"
             }
           ],
-          "category": ["BROWSABLE", "DEFAULT"]
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
         }
       ]
     },
@@ -67,6 +78,13 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "d2fbdb10-ec67-4947-be05-3e2da5dc9059"
+      }
+    },
+    "owner": "persunde-dev"
   }
 }
