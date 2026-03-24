@@ -2,6 +2,7 @@
   "name": "language-app",
   "private": true,
   "scripts": {
+    "postinstall": "pnpm --filter @language-app/shared build",
     "dev": "trap 'kill 0' SIGINT; turbo run dev",
     "build": "turbo run build",
     "lint": "turbo run lint",
