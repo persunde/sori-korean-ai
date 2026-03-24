@@ -1,6 +1,11 @@
 import { z } from 'zod';
 import { ChatModeSchema, LevelSchema } from './ai';
 
+const isoDateString = z.union([
+  z.date().transform((d) => d.toISOString()),
+  z.string().datetime(),
+]);
+
 export const CreateChatSchema = z.object({
   title: z.string().min(1).max(200),
   mode: ChatModeSchema,
@@ -21,8 +26,8 @@ export const ChatResponseSchema = z.object({
   title: z.string(),
   mode: ChatModeSchema,
   level: LevelSchema,
-  createdAt: z.string().datetime(),
-  updatedAt: z.string().datetime(),
+  createdAt: isoDateString,
+  updatedAt: isoDateString,
 });
 export type ChatResponse = z.infer<typeof ChatResponseSchema>;
 

@@ -1,6 +1,11 @@
 import { z } from 'zod';
 import { LevelSchema, PartOfSpeechSchema } from './ai';
 
+const isoDateString = z.union([
+  z.date().transform((d) => d.toISOString()),
+  z.string().datetime(),
+]);
+
 export const VocabularyResponseSchema = z.object({
   id: z.string().uuid(),
   level: LevelSchema,
@@ -23,7 +28,7 @@ export const WordGroupSchema = z.object({
   id: z.string().uuid(),
   name: z.string(),
   wordCount: z.number().int(),
-  createdAt: z.string(),
+  createdAt: isoDateString,
 });
 export type WordGroup = z.infer<typeof WordGroupSchema>;
 

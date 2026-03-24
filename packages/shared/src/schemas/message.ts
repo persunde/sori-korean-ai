@@ -1,5 +1,10 @@
 import { z } from 'zod';
 
+const isoDateString = z.union([
+  z.date().transform((d) => d.toISOString()),
+  z.string().datetime(),
+]);
+
 export const MessageRoleSchema = z.enum(['user', 'assistant', 'system']);
 export type MessageRole = z.infer<typeof MessageRoleSchema>;
 
@@ -24,7 +29,7 @@ export const MessageResponseSchema = z.object({
   chatId: z.string().uuid(),
   role: MessageRoleSchema,
   content: z.string(),
-  createdAt: z.string().datetime(),
+  createdAt: isoDateString,
 });
 export type MessageResponse = z.infer<typeof MessageResponseSchema>;
 
