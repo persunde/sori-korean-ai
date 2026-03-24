@@ -293,7 +293,7 @@ export default function PracticeScreen() {
                 <Text className="text-gray-400 text-xs text-center mb-2">← Swipe left to skip</Text>
               )}
 
-              <PracticeCard state={cardState} onSkip={handleSkip}>
+              <PracticeCard key={wordIndex} state={cardState} onSkip={handleSkip}>
                 <Animated.View style={[cardStyle, shakeStyle]} className="rounded-2xl p-6">
                   {(phase === 'translation_prompt' || phase === 'translation_result') && (
                     <View>
