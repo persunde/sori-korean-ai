@@ -9,6 +9,8 @@ const EnvSchema = z.object({
   SUPABASE_PROJECT_URL: z.string().url(),
   OPENAI_API_KEY: z.string().min(1),
   ANTHROPIC_API_KEY: z.string().min(1).optional(),
+  AI_CHAT_MODEL: z.string().default('gpt-5-mini'),
+  AI_PRACTICE_MODEL: z.string().default('gpt-5-nano'),
   PORT: z.coerce.number().default(3000),
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
 });

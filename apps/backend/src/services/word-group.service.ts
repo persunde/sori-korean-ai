@@ -1,25 +1,39 @@
-import { and, count, eq } from 'drizzle-orm';
+import { and, count, eq, inArray } from 'drizzle-orm';
 import { db } from '../db';
 import { wordGroups, wordGroupItems, vocabulary } from '../db/schema';
+
+type Err<T extends string> = { ok: false; code: T };
+type Ok<T = void> = T extends void ? { ok: true } : { ok: true; data: T };
+
+type WordGroupItemShape = {
+  id: string;
+  wordGroupId: string;
+  vocabularyId: string | null;
+  korean: string;
+  english: string;
+  partOfSpeech: string | null;
+  romanization: string | null;
+};
 
 export async function listWordGroups(userId: string) {
   const groups = await db.select().from(wordGroups).where(eq(wordGroups.userId, userId));
 
-  return Promise.all(
-    groups.map(async (group) => {
-      const [{ value }] = await db
-        .select({ value: count() })
-        .from(wordGroupItems)
-        .where(eq(wordGroupItems.wordGroupId, group.id));
+  if (groups.length === 0) return [];
 
-      return {
-        id: group.id,
-        name: group.name,
-        wordCount: Number(value),
-        createdAt: group.createdAt.toISOString(),
-      };
-    })
-  );
+  const counts = await db
+    .select({ groupId: wordGroupItems.wordGroupId, total: count() })
+    .from(wordGroupItems)
+    .where(inArray(wordGroupItems.wordGroupId, groups.map((g) => g.id)))
+    .groupBy(wordGroupItems.wordGroupId);
+
+  const countMap = Object.fromEntries(counts.map((c) => [c.groupId, Number(c.total)]));
+
+  return groups.map((group) => ({
+    id: group.id,
+    name: group.name,
+    wordCount: countMap[group.id] ?? 0,
+    createdAt: group.createdAt.toISOString(),
+  }));
 }
 
 export async function createWordGroup(userId: string, name: string) {
@@ -77,13 +91,17 @@ type AddWordBody =
   | { vocabularyId: string }
   | { korean: string; english: string };
 
-export async function addWordToGroup(groupId: string, userId: string, body: AddWordBody) {
+export async function addWordToGroup(
+  groupId: string,
+  userId: string,
+  body: AddWordBody
+): Promise<Err<'group-not-found' | 'vocab-not-found'> | Ok<WordGroupItemShape>> {
   const [group] = await db
     .select()
     .from(wordGroups)
     .where(and(eq(wordGroups.id, groupId), eq(wordGroups.userId, userId)))
     .limit(1);
-  if (!group) return 'group-not-found' as const;
+  if (!group) return { ok: false, code: 'group-not-found' };
 
   let newItem: typeof wordGroupItems.$inferInsert;
 
@@ -93,7 +111,7 @@ export async function addWordToGroup(groupId: string, userId: string, body: AddW
       .from(vocabulary)
       .where(eq(vocabulary.id, body.vocabularyId))
       .limit(1);
-    if (!vocab) return 'vocab-not-found' as const;
+    if (!vocab) return { ok: false, code: 'vocab-not-found' };
     newItem = { wordGroupId: groupId, vocabularyId: body.vocabularyId };
   } else {
     newItem = { wordGroupId: groupId, korean: body.korean, english: body.english };
@@ -111,31 +129,38 @@ export async function addWordToGroup(groupId: string, userId: string, body: AddW
     : null;
 
   return {
-    id: inserted.id,
-    wordGroupId: inserted.wordGroupId,
-    vocabularyId: inserted.vocabularyId ?? null,
-    korean: vocabRow?.korean ?? inserted.korean ?? '',
-    english: vocabRow?.english ?? inserted.english ?? '',
-    partOfSpeech: vocabRow?.partOfSpeech ?? null,
-    romanization: vocabRow?.romanization ?? null,
+    ok: true,
+    data: {
+      id: inserted.id,
+      wordGroupId: inserted.wordGroupId,
+      vocabularyId: inserted.vocabularyId ?? null,
+      korean: vocabRow?.korean ?? inserted.korean ?? '',
+      english: vocabRow?.english ?? inserted.english ?? '',
+      partOfSpeech: vocabRow?.partOfSpeech ?? null,
+      romanization: vocabRow?.romanization ?? null,
+    },
   };
 }
 
-export async function removeWordFromGroup(groupId: string, itemId: string, userId: string) {
+export async function removeWordFromGroup(
+  groupId: string,
+  itemId: string,
+  userId: string
+): Promise<Err<'group-not-found' | 'item-not-found'> | Ok> {
   const [group] = await db
     .select()
     .from(wordGroups)
     .where(and(eq(wordGroups.id, groupId), eq(wordGroups.userId, userId)))
     .limit(1);
-  if (!group) return 'group-not-found' as const;
+  if (!group) return { ok: false, code: 'group-not-found' };
 
   const [item] = await db
     .select()
     .from(wordGroupItems)
     .where(and(eq(wordGroupItems.id, itemId), eq(wordGroupItems.wordGroupId, groupId)))
     .limit(1);
-  if (!item) return 'item-not-found' as const;
+  if (!item) return { ok: false, code: 'item-not-found' };
 
   await db.delete(wordGroupItems).where(eq(wordGroupItems.id, itemId));
-  return 'ok' as const;
+  return { ok: true };
 }

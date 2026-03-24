@@ -14,66 +14,29 @@ const app = new Hono<{ Variables: AuthVariables }>();
 app.use('*', authMiddleware);
 
 app.get('/', async (c) => {
-  const userId = c.get('userId');
-  const userChats = await chatService.listChats(userId);
-
-  return c.json(
-    ChatListResponseSchema.parse({
-      chats: userChats.map((chat) => ({
-        ...chat,
-        createdAt: chat.createdAt.toISOString(),
-        updatedAt: chat.updatedAt.toISOString(),
-      })),
-    })
-  );
+  const userChats = await chatService.listChats(c.get('userId'));
+  return c.json(ChatListResponseSchema.parse({ chats: userChats }));
 });
 
 app.post('/', zValidator('json', CreateChatSchema), async (c) => {
-  const userId = c.get('userId');
-  const body = c.req.valid('json');
-  const chat = await chatService.createChat(userId, body);
-
-  return c.json(
-    ChatResponseSchema.parse({
-      ...chat,
-      createdAt: chat.createdAt.toISOString(),
-      updatedAt: chat.updatedAt.toISOString(),
-    }),
-    201
-  );
+  const chat = await chatService.createChat(c.get('userId'), c.req.valid('json'));
+  return c.json(ChatResponseSchema.parse(chat), 201);
 });
 
 app.get('/:id', async (c) => {
-  const userId = c.get('userId');
-  const chat = await chatService.getChat(c.req.param('id'), userId);
+  const chat = await chatService.getChat(c.req.param('id'), c.get('userId'));
   if (!chat) return c.json({ error: 'Chat not found' }, 404);
-
-  return c.json(
-    ChatResponseSchema.parse({
-      ...chat,
-      createdAt: chat.createdAt.toISOString(),
-      updatedAt: chat.updatedAt.toISOString(),
-    })
-  );
+  return c.json(ChatResponseSchema.parse(chat));
 });
 
 app.patch('/:id', zValidator('json', UpdateChatSchema), async (c) => {
-  const userId = c.get('userId');
-  const updated = await chatService.updateChat(c.req.param('id'), userId, c.req.valid('json'));
+  const updated = await chatService.updateChat(c.req.param('id'), c.get('userId'), c.req.valid('json'));
   if (!updated) return c.json({ error: 'Chat not found' }, 404);
-
-  return c.json(
-    ChatResponseSchema.parse({
-      ...updated,
-      createdAt: updated.createdAt.toISOString(),
-      updatedAt: updated.updatedAt.toISOString(),
-    })
-  );
+  return c.json(ChatResponseSchema.parse(updated));
 });
 
 app.delete('/:id', async (c) => {
-  const userId = c.get('userId');
-  const deleted = await chatService.deleteChat(c.req.param('id'), userId);
+  const deleted = await chatService.deleteChat(c.req.param('id'), c.get('userId'));
   if (!deleted) return c.json({ error: 'Chat not found' }, 404);
   return c.json({ success: true });
 });

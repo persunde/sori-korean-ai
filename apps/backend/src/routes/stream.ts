@@ -3,6 +3,7 @@ import type { UIMessage } from 'ai';
 import { openai } from '@ai-sdk/openai';
 import { Hono } from 'hono';
 import { buildSystemPrompt } from '../ai/prompts';
+import { env } from '../env';
 import { authMiddleware, type AuthVariables } from '../middleware/auth';
 import { chatValidator, type FormalityLevel } from '../middleware/aiChatValidator';
 import * as chatService from '../services/chat.service';
@@ -38,7 +39,7 @@ app.post('/', authMiddleware, chatValidator, async (c) => {
   }
 
   const result = streamText({
-    model: openai('gpt-5-mini'),
+    model: openai(env.AI_CHAT_MODEL),
     system: systemPrompt,
     messages: await convertToModelMessages(clientMessages),
     onFinish: async ({ text }) => {

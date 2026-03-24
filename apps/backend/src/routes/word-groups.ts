@@ -23,10 +23,7 @@ app.get('/', async (c) => {
 app.post('/', zValidator('json', z.object({ name: z.string().min(1).max(100) })), async (c) => {
   const { name } = c.req.valid('json');
   const group = await wordGroupService.createWordGroup(c.get('userId'), name);
-  return c.json(
-    WordGroupSchema.parse({ ...group, wordCount: 0, createdAt: group.createdAt.toISOString() }),
-    201
-  );
+  return c.json(WordGroupSchema.parse({ ...group, wordCount: 0 }), 201);
 });
 
 app.delete('/:id', async (c) => {
@@ -47,9 +44,11 @@ app.post('/:id/words', zValidator('json', AddWordToGroupBodySchema), async (c) =
     c.get('userId'),
     c.req.valid('json')
   );
-  if (result === 'group-not-found') return c.json({ error: 'Group not found' }, 404);
-  if (result === 'vocab-not-found') return c.json({ error: 'Vocabulary word not found' }, 404);
-  return c.json(WordGroupItemSchema.parse(result), 201);
+  if (!result.ok) {
+    const message = result.code === 'group-not-found' ? 'Group not found' : 'Vocabulary word not found';
+    return c.json({ error: message }, 404);
+  }
+  return c.json(WordGroupItemSchema.parse(result.data), 201);
 });
 
 app.delete('/:id/words/:itemId', async (c) => {
@@ -58,8 +57,10 @@ app.delete('/:id/words/:itemId', async (c) => {
     c.req.param('itemId'),
     c.get('userId')
   );
-  if (result === 'group-not-found') return c.json({ error: 'Group not found' }, 404);
-  if (result === 'item-not-found') return c.json({ error: 'Word not found' }, 404);
+  if (!result.ok) {
+    const message = result.code === 'group-not-found' ? 'Group not found' : 'Word not found';
+    return c.json({ error: message }, 404);
+  }
   return c.body(null, 204);
 });
 

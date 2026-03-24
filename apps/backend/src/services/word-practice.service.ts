@@ -2,6 +2,7 @@ import { and, eq, inArray } from 'drizzle-orm';
 import { generateText, Output } from 'ai';
 import { openai } from '@ai-sdk/openai';
 import z4 from 'zod/v4';
+import { env } from '../env';
 import { db } from '../db';
 import { vocabulary, wordGroups, wordGroupItems, wordProgress } from '../db/schema';
 
@@ -275,7 +276,7 @@ export async function checkSentence(input: {
   const levelLabel = level != null ? (LEVEL_LABELS[level] ?? `Level ${level}`) : null;
 
   const response = await generateText({
-    model: openai('gpt-4o-mini'),
+    model: openai(env.AI_PRACTICE_MODEL),
     output: Output.object({ schema: sentenceCheckSchema }),
     prompt: `You are a Korean language teacher. The student is practicing the word "${korean}" (${english}).
 They wrote this Korean sentence: "${sentence}"
