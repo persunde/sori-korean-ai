@@ -1,7 +1,6 @@
 import type { PracticeWord, SentenceCheckResponse } from '@language-app/shared';
 
 export type PracticePhase =
-  | 'loading'
   | 'translation_prompt'
   | 'translation_result'
   | 'sentence_prompt'
@@ -23,7 +22,6 @@ export type PracticeState = {
 
 export type PracticeAction =
   | { type: 'SESSION_LOADED'; words: PracticeWord[] }
-  | { type: 'SESSION_ERROR' }
   | { type: 'SET_TRANSLATION_INPUT'; text: string }
   | { type: 'TRANSLATION_CHECKED'; correct: boolean }
   | { type: 'GO_TO_SENTENCE' }
@@ -31,12 +29,11 @@ export type PracticeAction =
   | { type: 'SENTENCE_CHECKING' }
   | { type: 'SENTENCE_RESULT'; result: SentenceCheckResponse }
   | { type: 'SENTENCE_FAILED' }
-  | { type: 'ADVANCE_WORD' }
-  | { type: 'RESTART' };
+  | { type: 'ADVANCE_WORD' };
 
 export const initialPracticeState: PracticeState = {
   words: [],
-  phase: 'loading',
+  phase: 'translation_prompt',
   wordIndex: 0,
   completed: 0,
   showDirection: 'ko_to_en',
@@ -62,9 +59,6 @@ export function practiceReducer(state: PracticeState, action: PracticeAction): P
         sentenceResult: null,
         translationCorrect: false,
       };
-
-    case 'SESSION_ERROR':
-      return { ...state, phase: 'done' };
 
     case 'SET_TRANSLATION_INPUT':
       return { ...state, translationInput: action.text };
@@ -104,9 +98,6 @@ export function practiceReducer(state: PracticeState, action: PracticeAction): P
         translationCorrect: false,
       };
     }
-
-    case 'RESTART':
-      return { ...initialPracticeState };
 
     default:
       return state;
