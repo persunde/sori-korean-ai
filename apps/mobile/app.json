@@ -1,26 +1,26 @@
 {
   "expo": {
-    "name": "Language App",
+    "name": "Sori Korean",
     "slug": "sori-korean-ai-language-learner",
     "version": "1.0.0",
-    "scheme": "languageapp",
+    "scheme": "sorikorean",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.languageapp.korean",
+      "bundleIdentifier": "dev.sunde.sorikorean.app",
       "infoPlist": {
         "CFBundleURLTypes": [
           {
             "CFBundleURLSchemes": [
-              "languageapp"
+              "sorikorean"
             ]
           },
           {
             "CFBundleURLSchemes": [
-              "languageapp"
+              "sorikorean"
             ]
           }
         ],
@@ -34,7 +34,7 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "package": "com.languageapp.korean",
+      "package": "dev.sunde.sorikorean.app",
       "softwareKeyboardLayoutMode": "resize",
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
@@ -44,7 +44,7 @@
           "autoVerify": true,
           "data": [
             {
-              "scheme": "languageapp"
+              "scheme": "sorikorean"
             }
           ],
           "category": [
