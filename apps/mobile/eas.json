@@ -6,13 +6,28 @@
   "build": {
     "development": {
       "developmentClient": true,
-      "distribution": "internal"
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_SUPABASE_URL": "https://qmfbmcbhtluvxcpxbbek.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFtZmJtY2JodGx1dnhjcHhiYmVrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjcxNzQsImV4cCI6MjA5NTU0MzE3NH0.6I2pwV15Eww5TxSJgYoFF3gVbllT9YYS3qc3WG0C5NI",
+        "EXPO_PUBLIC_BACKEND_URL": "http://172.30.1.86:3000"
+      }
     },
     "preview": {
-      "distribution": "internal"
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_SUPABASE_URL": "https://qmfbmcbhtluvxcpxbbek.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFtZmJtY2JodGx1dnhjcHhiYmVrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjcxNzQsImV4cCI6MjA5NTU0MzE3NH0.6I2pwV15Eww5TxSJgYoFF3gVbllT9YYS3qc3WG0C5NI",
+        "EXPO_PUBLIC_BACKEND_URL": "https://sori.sunde.dev"
+      }
     },
     "production": {
-      "autoIncrement": true
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_SUPABASE_URL": "https://qmfbmcbhtluvxcpxbbek.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFtZmJtY2JodGx1dnhjcHhiYmVrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjcxNzQsImV4cCI6MjA5NTU0MzE3NH0.6I2pwV15Eww5TxSJgYoFF3gVbllT9YYS3qc3WG0C5NI",
+        "EXPO_PUBLIC_BACKEND_URL": "https://sori.sunde.dev"
+      }
     }
   },
   "submit": {
