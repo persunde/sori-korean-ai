@@ -24,7 +24,6 @@ export type PartOfSpeech = z.infer<typeof PartOfSpeechSchema>;
 export const FlashcardSchema = z.object({
   korean: z.string(),
   english: z.string(),
-  romanization: z.string(),
   partOfSpeech: PartOfSpeechSchema,
   exampleSentence: z.string(),
   exampleTranslation: z.string(),

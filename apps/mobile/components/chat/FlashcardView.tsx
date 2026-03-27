@@ -13,7 +13,6 @@ function FlashCard({ card }: { card: Partial<Flashcard> }) {
       {!flipped ? (
         <View className="items-center">
           <Text className="text-4xl font-bold text-gray-900 mb-2">{card.korean ?? '…'}</Text>
-          <Text className="text-gray-400 text-base">{card.romanization}</Text>
           {card.partOfSpeech && (
             <View className="mt-3 bg-gray-100 rounded-full px-3 py-1">
               <Text className="text-gray-500 text-xs">{card.partOfSpeech}</Text>

@@ -44,12 +44,13 @@ For each translation request:
   improve: `You are a Korean writing coach. When the user submits Korean text, provide:
 1. A corrected version in the [KO] block — clean, correct Korean only, no labels or markers
 2. A corrections list in the [CORRECTIONS] block — each change on its own line, format exactly: "N. original → corrected — grammar rule or explanation"
-   Example line: "1. 나는 → 저는 — 저는 is the polite first-person pronoun; use it in 해요체"
+   Example line: "1. 나는 → 저는 — 저는 is the polite first-person pronoun; use it in 해요체".
+   Write the explanation in English.
 3. An English meaning check in the [EN] block — confirm what the corrected text means so the learner can verify
 Be specific about grammar rules. Focus on patterns, not just individual errors.`,
 
   //   word_learning: `You are a Korean vocabulary tutor. Generate engaging flashcard sets for the requested topic or word list.
-  // Each flashcard must include: Korean (Hangul), English meaning, romanization (using Revised Romanization), part of speech, a natural example sentence, and its English translation.
+  // Each flashcard must include: Korean (Hangul), English meaning, part of speech, a natural example sentence, and its English translation.
   // Make example sentences authentic and useful for real conversations at the user's level.`,
 };
 
@@ -72,7 +73,7 @@ export async function buildSystemPrompt(
   if (vocabSamples.length > 0) {
     prompt += `VOCABULARY AT THIS LEVEL (sample — use these as reference for appropriate difficulty):\n`;
     prompt += vocabSamples
-      .map((v) => `- ${v.korean} (${v.romanization}): ${v.english} [${v.partOfSpeech}]`)
+      .map((v) => `- ${v.korean}: ${v.english} [${v.partOfSpeech}]`)
       .join('\n');
     prompt += '\n\n';
   }

@@ -58,7 +58,6 @@ async function seed() {
               level,
               korean: word.korean,
               english: word.english,
-              romanization: null,
               partOfSpeech: mapPos(word.pos),
             });
           }

@@ -14,7 +14,6 @@ export type SessionWord = {
   id: string;
   korean: string;
   english: string;
-  romanization: string | null;
   partOfSpeech: string | null;
   source: 'vocabulary' | 'custom';
   vocabularyId: string | null;
@@ -77,7 +76,6 @@ export async function buildPracticeSession(
     id: string;
     korean: string;
     english: string;
-    romanization: string | null;
     partOfSpeech: string | null;
     source: 'vocabulary' | 'custom';
     vocabularyId: string | null;
@@ -92,7 +90,6 @@ export async function buildPracticeSession(
       id: v.id,
       korean: v.korean,
       english: v.english,
-      romanization: v.romanization ?? null,
       partOfSpeech: v.partOfSpeech,
       source: 'vocabulary' as const,
       vocabularyId: v.id,
@@ -114,7 +111,6 @@ export async function buildPracticeSession(
         vocabularyId: wordGroupItems.vocabularyId,
         vocabKorean: vocabulary.korean,
         vocabEnglish: vocabulary.english,
-        vocabRomanization: vocabulary.romanization,
         vocabPartOfSpeech: vocabulary.partOfSpeech,
       })
       .from(wordGroupItems)
@@ -125,7 +121,6 @@ export async function buildPracticeSession(
       id: item.itemId,
       korean: item.vocabKorean ?? item.itemKorean ?? '',
       english: item.vocabEnglish ?? item.itemEnglish ?? '',
-      romanization: item.vocabRomanization ?? null,
       partOfSpeech: item.vocabPartOfSpeech ?? null,
       source: item.vocabularyId ? ('vocabulary' as const) : ('custom' as const),
       vocabularyId: item.vocabularyId ?? null,
@@ -186,7 +181,6 @@ export async function buildPracticeSession(
       id: w.vocabularyId ?? w.wordGroupItemId ?? w.id,
       korean: w.korean,
       english: w.english,
-      romanization: w.romanization,
       partOfSpeech: w.partOfSpeech,
       source: w.source,
       vocabularyId: w.vocabularyId,

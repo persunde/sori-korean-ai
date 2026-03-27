@@ -11,7 +11,6 @@ export const VocabularyResponseSchema = z.object({
   level: LevelSchema,
   korean: z.string(),
   english: z.string(),
-  romanization: z.string(),
   exampleSentence: z.string().nullable(),
   partOfSpeech: PartOfSpeechSchema,
 });
@@ -44,7 +43,6 @@ export const WordGroupItemSchema = z.object({
   korean: z.string(),
   english: z.string(),
   partOfSpeech: PartOfSpeechSchema.nullable(),
-  romanization: z.string().nullable(),
 });
 export type WordGroupItem = z.infer<typeof WordGroupItemSchema>;
 
@@ -65,7 +63,6 @@ export const PracticeWordSchema = z.object({
   id: z.string(),
   korean: z.string(),
   english: z.string(),
-  romanization: z.string().nullable(),
   partOfSpeech: PartOfSpeechSchema.nullable(),
   source: z.enum(['vocabulary', 'custom']),
   vocabularyId: z.string().uuid().nullable(),

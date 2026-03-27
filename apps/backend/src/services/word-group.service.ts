@@ -12,7 +12,6 @@ type WordGroupItemShape = {
   korean: string;
   english: string;
   partOfSpeech: string | null;
-  romanization: string | null;
 };
 
 export async function listWordGroups(userId: string) {
@@ -70,7 +69,6 @@ export async function listGroupWords(groupId: string, userId: string) {
       vocabKorean: vocabulary.korean,
       vocabEnglish: vocabulary.english,
       vocabPartOfSpeech: vocabulary.partOfSpeech,
-      vocabRomanization: vocabulary.romanization,
     })
     .from(wordGroupItems)
     .leftJoin(vocabulary, eq(wordGroupItems.vocabularyId, vocabulary.id))
@@ -83,7 +81,6 @@ export async function listGroupWords(groupId: string, userId: string) {
     korean: item.vocabKorean ?? item.itemKorean ?? '',
     english: item.vocabEnglish ?? item.itemEnglish ?? '',
     partOfSpeech: item.vocabPartOfSpeech ?? null,
-    romanization: item.vocabRomanization ?? null,
   }));
 }
 
@@ -137,7 +134,6 @@ export async function addWordToGroup(
       korean: vocabRow?.korean ?? inserted.korean ?? '',
       english: vocabRow?.english ?? inserted.english ?? '',
       partOfSpeech: vocabRow?.partOfSpeech ?? null,
-      romanization: vocabRow?.romanization ?? null,
     },
   };
 }

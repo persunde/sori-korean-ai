@@ -208,11 +208,6 @@ function PracticeSession({
                     <Text className="text-4xl font-bold text-gray-900 text-center mb-1">
                       {prompt}
                     </Text>
-                    {showDirection === 'ko_to_en' && currentWord.romanization && (
-                      <Text className="text-gray-400 text-base text-center mb-2">
-                        {currentWord.romanization}
-                      </Text>
-                    )}
                     {currentWord.partOfSpeech && (
                       <View className="bg-gray-100 rounded-full px-3 py-1 self-center mb-4">
                         <Text className="text-gray-500 text-xs">{currentWord.partOfSpeech}</Text>
