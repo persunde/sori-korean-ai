@@ -194,7 +194,7 @@ function PracticeSession({
           </View>
 
           <View className="px-4 flex-1">
-            {phase === 'translation_prompt' && (
+            {phase === 'translation_prompt' && Platform.OS !== 'web' && (
               <Text className="text-gray-400 text-xs text-center mb-2">← Swipe left to skip</Text>
             )}
 

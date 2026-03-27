@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { View, Text } from 'react-native';
+import { View, Text, Pressable, Platform } from 'react-native';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
@@ -62,6 +62,22 @@ export function PracticeCard({
     transform: [{ translateX: translateX.value }],
     opacity: opacity.value,
   }));
+
+  if (Platform.OS === 'web') {
+    return (
+      <View className="bg-white rounded-2xl shadow-sm border border-gray-100">
+        {children}
+        {state === 'translation_prompt' && (
+          <Pressable
+            onPress={onSkip}
+            className="mx-6 mb-4 py-2 rounded-xl border border-gray-200 items-center"
+          >
+            <Text className="text-gray-400 text-sm">Skip →</Text>
+          </Pressable>
+        )}
+      </View>
+    );
+  }
 
   return (
     <GestureDetector gesture={pan}>

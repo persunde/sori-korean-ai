@@ -60,6 +60,15 @@ export default function LoginScreen() {
 
   async function signInWithGoogle() {
     try {
+      if (Platform.OS === 'web') {
+        const { error } = await supabase.auth.signInWithOAuth({
+          provider: 'google',
+          options: { redirectTo: window.location.origin },
+        });
+        if (error) throw error;
+        return;
+      }
+
       const redirectTo = makeRedirectUri();
       const { data, error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
