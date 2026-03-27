@@ -17,7 +17,7 @@ app.use('*', logger());
 app.use(
   '*',
   cors({
-    origin: ['http://localhost:8081', 'exp://localhost:8081'],
+    origin: ['http://localhost:8081', 'exp://localhost:8081', 'https://soriapp.sunde.dev'],
     allowMethods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
     allowHeaders: ['Content-Type', 'Authorization'],
   })
