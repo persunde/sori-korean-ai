@@ -10,11 +10,12 @@ import {
   Alert,
 } from 'react-native';
 import { router, Link } from 'expo-router';
-import * as WebBrowser from 'expo-web-browser';
-import { makeRedirectUri } from 'expo-auth-session';
+// Google sign-in imports — uncomment to re-enable
+// import * as WebBrowser from 'expo-web-browser';
+// import { makeRedirectUri } from 'expo-auth-session';
 import { supabase } from '@/lib/supabase';
 
-WebBrowser.maybeCompleteAuthSession();
+// WebBrowser.maybeCompleteAuthSession();
 
 function friendlyAuthError(error: unknown): string {
   const msg = error instanceof Error ? error.message : typeof error === 'string' ? error : '';
@@ -58,46 +59,47 @@ export default function LoginScreen() {
     }
   }
 
-  async function signInWithGoogle() {
-    try {
-      if (Platform.OS === 'web') {
-        const { error } = await supabase.auth.signInWithOAuth({
-          provider: 'google',
-          options: { redirectTo: window.location.origin },
-        });
-        if (error) throw error;
-        return;
-      }
-
-      const redirectTo = makeRedirectUri();
-      const { data, error } = await supabase.auth.signInWithOAuth({
-        provider: 'google',
-        options: { redirectTo, skipBrowserRedirect: true },
-      });
-      if (error) throw error;
-      if (!data.url) throw new Error('No OAuth URL returned');
-
-      const result = await WebBrowser.openAuthSessionAsync(data.url, redirectTo);
-      if (result.type !== 'success') return;
-
-      const params = new URLSearchParams(
-        result.url.includes('#') ? result.url.split('#')[1] : (result.url.split('?')[1] ?? '')
-      );
-      const accessToken = params.get('access_token');
-      const refreshToken = params.get('refresh_token');
-      if (!accessToken || !refreshToken) throw new Error('No tokens in redirect URL');
-
-      const { error: sessionError } = await supabase.auth.setSession({
-        access_token: accessToken,
-        refresh_token: refreshToken,
-      });
-      if (sessionError) throw sessionError;
-      router.replace('/(tabs)');
-    } catch (error) {
-      console.error('[signInWithGoogle]', error);
-      Alert.alert('Google Sign In Error', friendlyAuthError(error));
-    }
-  }
+  // Google sign-in — uncomment to re-enable
+  // async function signInWithGoogle() {
+  //   try {
+  //     if (Platform.OS === 'web') {
+  //       const { error } = await supabase.auth.signInWithOAuth({
+  //         provider: 'google',
+  //         options: { redirectTo: window.location.origin },
+  //       });
+  //       if (error) throw error;
+  //       return;
+  //     }
+  //
+  //     const redirectTo = makeRedirectUri();
+  //     const { data, error } = await supabase.auth.signInWithOAuth({
+  //       provider: 'google',
+  //       options: { redirectTo, skipBrowserRedirect: true },
+  //     });
+  //     if (error) throw error;
+  //     if (!data.url) throw new Error('No OAuth URL returned');
+  //
+  //     const result = await WebBrowser.openAuthSessionAsync(data.url, redirectTo);
+  //     if (result.type !== 'success') return;
+  //
+  //     const params = new URLSearchParams(
+  //       result.url.includes('#') ? result.url.split('#')[1] : (result.url.split('?')[1] ?? '')
+  //     );
+  //     const accessToken = params.get('access_token');
+  //     const refreshToken = params.get('refresh_token');
+  //     if (!accessToken || !refreshToken) throw new Error('No tokens in redirect URL');
+  //
+  //     const { error: sessionError } = await supabase.auth.setSession({
+  //       access_token: accessToken,
+  //       refresh_token: refreshToken,
+  //     });
+  //     if (sessionError) throw sessionError;
+  //     router.replace('/(tabs)');
+  //   } catch (error) {
+  //     console.error('[signInWithGoogle]', error);
+  //     Alert.alert('Google Sign In Error', friendlyAuthError(error));
+  //   }
+  // }
 
   return (
     <KeyboardAvoidingView
@@ -149,6 +151,7 @@ export default function LoginScreen() {
             </Text>
           </Pressable>
 
+          {/* Google sign-in hidden — uncomment to re-enable
           <View className="flex-row items-center my-2">
             <View className="flex-1 h-px bg-gray-200" />
             <Text className="px-4 text-gray-400 text-sm">or</Text>
@@ -161,6 +164,7 @@ export default function LoginScreen() {
           >
             <Text className="text-gray-700 font-medium text-base">Continue with Google</Text>
           </Pressable>
+          */}
         </View>
 
         <View className="flex-row justify-center mt-8">
