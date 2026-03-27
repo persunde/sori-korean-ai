@@ -17,7 +17,7 @@ import {
   useAddWordToGroup,
   useRemoveWordFromGroup,
 } from '@/lib/queries/word-groups';
-import { useVocabulary } from '@/lib/queries/vocabulary';
+import { useAllVocabulary } from '@/lib/queries/vocabulary';
 
 function WordItemRow({ item, onRemove }: { item: WordGroupItem; onRemove: (id: string) => void }) {
   return (
@@ -56,21 +56,12 @@ function VocabularySearch({
 }) {
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Fetch all levels eagerly; React Query caches them automatically
-  const level1 = useVocabulary(1);
-  const level2 = useVocabulary(2);
-  const level3 = useVocabulary(3);
-  const level4 = useVocabulary(4);
-  const level5 = useVocabulary(5);
-  const level6 = useVocabulary(6);
-
-  const isLoading = [level1, level2, level3, level4, level5, level6].some((q) => q.isLoading);
-
-  const allWords = useMemo<VocabularyResponse[]>(() => {
-    return [level1, level2, level3, level4, level5, level6].flatMap(
-      (q) => q.data?.vocabulary ?? []
-    );
-  }, [level1.data, level2.data, level3.data, level4.data, level5.data, level6.data]);
+  const vocabQueries = useAllVocabulary();
+  const isLoading = vocabQueries.some((q) => q.isLoading);
+  const allWords = useMemo<VocabularyResponse[]>(
+    () => vocabQueries.flatMap((q) => q.data?.vocabulary ?? []),
+    [vocabQueries]
+  );
 
   const searchResults = useMemo(() => {
     if (!searchQuery.trim()) return [];
