@@ -57,15 +57,12 @@ export function StandardChat({
   // Ref so the fetch closure always reads the latest formality without
   // needing to recreate the DefaultChatTransport on every state change.
   const formalityRef = useRef<FormalityLevel>('polite');
+  formalityRef.current = formality;
   const { token: accessToken } = useAuthStore();
   const flatListRef = useRef<FlatList<UIMessage>>(null);
   const { bottom } = useSafeAreaInsets();
   // isVisible only flips on open/close — far fewer re-renders than height
   const isKeyboardVisible = useKeyboardState((state) => state.isVisible);
-
-  useEffect(() => {
-    formalityRef.current = formality;
-  }, [formality]);
 
   const initialMessages = useMemo(
     () =>
@@ -110,10 +107,6 @@ export function StandardChat({
         (p) =>
           p.type === 'text' && 'text' in p && (p as { type: 'text'; text: string }).text.length > 0
       ));
-
-  useEffect(() => {
-    if (error) console.error('Chat error:', error);
-  }, [error]);
 
   const scrollToBottom = useCallback((animated = true) => {
     requestAnimationFrame(() => {
