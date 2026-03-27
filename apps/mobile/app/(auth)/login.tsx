@@ -173,6 +173,12 @@ export default function LoginScreen() {
             <Text className="text-primary-600 font-medium">Sign up</Text>
           </Link>
         </View>
+
+        {Platform.OS === 'web' && (
+          <Text className="text-center text-sm text-amber-600 mt-6">
+            The web version is a little buggy, try the real app instead
+          </Text>
+        )}
       </ScrollView>
     </KeyboardAvoidingView>
   );
