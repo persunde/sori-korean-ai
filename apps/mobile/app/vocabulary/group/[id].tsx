@@ -10,6 +10,7 @@ import {
   ActivityIndicator,
   RefreshControl,
 } from 'react-native';
+import { KeyboardStickyView } from 'react-native-keyboard-controller';
 import { Stack, useLocalSearchParams, router } from 'expo-router';
 import type { WordGroupItem, VocabularyResponse } from '@language-app/shared';
 import {
@@ -70,8 +71,7 @@ function VocabularySearch({
       .filter(
         (w) =>
           w.korean.includes(searchQuery) ||
-          w.english.toLowerCase().includes(lower) ||
-          (w.romanization?.toLowerCase().includes(lower) ?? false)
+          w.english.toLowerCase().includes(lower)
       )
       .slice(0, 20);
   }, [allWords, searchQuery]);
@@ -230,7 +230,8 @@ export default function GroupDetailScreen() {
       >
         <View className="flex-1 justify-end">
           <Pressable className="flex-1" onPress={() => setShowAddModal(false)} />
-          <View className="bg-white rounded-t-3xl px-4 pt-4 pb-8" style={{ minHeight: 480 }}>
+          <KeyboardStickyView offset={{ closed: 0, opened: 0 }}>
+            <View className="bg-white rounded-t-3xl px-4 pt-4 pb-8" style={{ minHeight: 480 }}>
             <View className="flex-row items-center justify-between mb-4">
               <Text className="text-lg font-semibold text-gray-900">Add Word</Text>
               <Pressable onPress={() => setShowAddModal(false)}>
@@ -289,7 +290,8 @@ export default function GroupDetailScreen() {
                 </Pressable>
               </View>
             )}
-          </View>
+            </View>
+          </KeyboardStickyView>
         </View>
       </Modal>
     </>

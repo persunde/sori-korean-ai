@@ -10,6 +10,7 @@ import {
   ActivityIndicator,
   RefreshControl,
 } from 'react-native';
+import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import { router } from 'expo-router';
 import { LevelDescriptions, type WordGroup } from '@language-app/shared';
 import { useWordGroups, useCreateWordGroup, useDeleteWordGroup } from '@/lib/queries/word-groups';
@@ -177,6 +178,7 @@ export default function VocabularyScreen() {
         animationType="fade"
         onRequestClose={() => setShowCreateModal(false)}
       >
+        <KeyboardAvoidingView behavior="padding" className="flex-1">
         <Pressable
           className="flex-1 bg-black/40 items-center justify-center px-6"
           onPress={() => setShowCreateModal(false)}
@@ -208,6 +210,7 @@ export default function VocabularyScreen() {
             </Pressable>
           </Pressable>
         </Pressable>
+        </KeyboardAvoidingView>
       </Modal>
     </ScrollView>
   );
