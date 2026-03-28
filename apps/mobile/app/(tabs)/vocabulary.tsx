@@ -26,14 +26,13 @@ function LevelCard({ level }: { level: number }) {
       onPress={() =>
         router.push({ pathname: '/vocabulary/practice', params: { level: String(level) } })
       }
-      style={{ backgroundColor: colors.bg, borderColor: colors.border }}
-      className="rounded-2xl border p-4 mb-3"
+      className={`rounded-2xl border p-4 mb-3 ${colors.bg} ${colors.border}`}
     >
       <View className="flex-row items-center justify-between">
         <View className="flex-row items-center gap-x-3 flex-1">
-          <Text style={{ fontSize: 28 }}>{emoji}</Text>
+          <Text className="text-[28px]">{emoji}</Text>
           <View className="flex-1">
-            <Text style={{ color: colors.text }} className="font-semibold text-base">
+            <Text className={`font-semibold text-base ${colors.text}`}>
               Level {level}
             </Text>
             <Text className="text-gray-500 text-xs mt-0.5" numberOfLines={1}>

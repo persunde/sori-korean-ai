@@ -19,14 +19,14 @@ export const LEVEL_BADGE_COLORS: Record<number, string> = {
   6: 'bg-purple-100 text-purple-700',
 };
 
-/** Hex palette used for level cards (backgrounds, borders, text, progress bar). */
+/** Tailwind classes used for level cards (backgrounds, borders, text, progress bar). */
 export const LEVEL_CARD_COLORS: Record<number, { bg: string; border: string; text: string; bar: string }> = {
-  1: { bg: '#f0fdf4', border: '#86efac', text: '#166534', bar: '#22c55e' },
-  2: { bg: '#eff6ff', border: '#93c5fd', text: '#1e40af', bar: '#3b82f6' },
-  3: { bg: '#fefce8', border: '#fde047', text: '#854d0e', bar: '#eab308' },
-  4: { bg: '#fff7ed', border: '#fdba74', text: '#9a3412', bar: '#f97316' },
-  5: { bg: '#fef2f2', border: '#fca5a5', text: '#991b1b', bar: '#ef4444' },
-  6: { bg: '#faf5ff', border: '#d8b4fe', text: '#6b21a8', bar: '#a855f7' },
+  1: { bg: 'bg-green-50',  border: 'border-green-300',  text: 'text-green-800',  bar: 'bg-green-500'  },
+  2: { bg: 'bg-blue-50',   border: 'border-blue-300',   text: 'text-blue-800',   bar: 'bg-blue-500'   },
+  3: { bg: 'bg-yellow-50', border: 'border-yellow-300', text: 'text-yellow-800', bar: 'bg-yellow-500' },
+  4: { bg: 'bg-orange-50', border: 'border-orange-300', text: 'text-orange-800', bar: 'bg-orange-500' },
+  5: { bg: 'bg-red-50',    border: 'border-red-300',    text: 'text-red-800',    bar: 'bg-red-500'    },
+  6: { bg: 'bg-purple-50', border: 'border-purple-300', text: 'text-purple-800', bar: 'bg-purple-500' },
 };
 
 export const MODE_ICONS: Record<ChatMode, string> = {

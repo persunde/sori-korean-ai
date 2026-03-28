@@ -17,15 +17,15 @@ export function DiffDisplay({ original, corrected }: { original: string; correct
     <Text className="text-sm leading-6" selectable>
       {ops.map((op, i) =>
         op.op === 'delete' ? (
-          <Text key={i} style={{ color: '#dc2626', textDecorationLine: 'line-through' }}>
+          <Text key={i} className="text-red-600 line-through">
             {op.text}
           </Text>
         ) : op.op === 'insert' ? (
-          <Text key={i} style={{ color: '#16a34a', backgroundColor: '#dcfce7' }}>
+          <Text key={i} className="text-green-600 bg-green-100">
             {op.text}
           </Text>
         ) : (
-          <Text key={i} style={{ color: '#374151' }}>
+          <Text key={i} className="text-gray-700">
             {op.text}
           </Text>
         )
