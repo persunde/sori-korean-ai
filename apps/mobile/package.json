@@ -12,7 +12,9 @@
     "lint": "expo lint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "reset-project": "node ./scripts/reset-project.js"
+    "build:android": "npx eas-cli@latest workflow:run create-production-builds.yml",
+    "submit:android": "npx eas-cli@latest submit --platform android --latest",
+    "release:android": "pnpm build:android && pnpm submit:android"
   },
   "dependencies": {
     "@ai-sdk/react": "^3.0.0",
