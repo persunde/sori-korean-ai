@@ -1,4 +1,4 @@
-import { View, Text, Pressable, Alert } from 'react-native';
+import { View, Text, Pressable, Alert, Platform } from 'react-native';
 import { router } from 'expo-router';
 import { useAuthStore } from '@/store/authStore';
 
@@ -6,6 +6,13 @@ export default function SettingsScreen() {
   const { user, signOut } = useAuthStore();
 
   async function handleSignOut() {
+    if (Platform.OS === 'web') {
+      if (!window.confirm('Are you sure you want to sign out?')) return;
+      await signOut();
+      router.replace('/(auth)/login');
+      return;
+    }
+
     Alert.alert('Sign Out', 'Are you sure you want to sign out?', [
       { text: 'Cancel', style: 'cancel' },
       {
