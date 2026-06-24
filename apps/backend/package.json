@@ -23,7 +23,7 @@
     "@language-app/shared": "workspace:*",
     "ai": "^6.0.0",
     "dotenv": "^16.4.0",
-    "drizzle-orm": "^0.38.0",
+    "drizzle-orm": "^0.45.2",
     "hono": "^4.6.0",
     "jose": "^6.2.3",
     "jsonwebtoken": "^9.0.2",
